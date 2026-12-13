@@ -1,0 +1,130 @@
+# Core 1000 daily-life vocabulary. Format:
+# @deck slug | English name | Japanese name | icon | JLPT level | description
+# kanji | kana | meaning | part of speech | JLPT level | example (ja) | example (en)
+# Leave kanji empty for words normally written in kana. Romaji is generated from kana.
+
+@deck core-greetings | Greetings & Set Phrases | あいさつ・決まり文句 | 🙇 | N5 | The phrases you hear and say every single day in Japan.
+||おはようございます|good morning|expression|N5|先生、おはようございます。|Good morning, teacher.
+||こんにちは|hello; good afternoon|expression|N5|こんにちは、お元気ですか。|Hello, how are you?
+||こんばんは|good evening|expression|N5|こんばんは、寒いですね。|Good evening, it's cold, isn't it?
+||さようなら|goodbye|expression|N5|さようなら、また明日。|Goodbye, see you tomorrow.
+||おやすみなさい|good night|expression|N5|もう寝ます。おやすみなさい。|I'm going to bed now. Good night.
+||ありがとうございます|thank you very much|expression|N5|手伝ってくれてありがとうございます。|Thank you very much for helping me.
+||どういたしまして|you're welcome|expression|N5|「ありがとう。」「どういたしまして。」|"Thanks." "You're welcome."
+||すみません|excuse me; I'm sorry|expression|N5|すみません、トイレはどこですか。|Excuse me, where is the toilet?
+||ごめんなさい|I'm sorry|expression|N5|遅れてごめんなさい。|Sorry for being late.
+||いただきます|let's eat (said before meals)|expression|N5|では、いただきます。|Well then, let's eat.
+||ごちそうさまでした|thank you for the meal|expression|N5|おいしかったです。ごちそうさまでした。|It was delicious. Thank you for the meal.
+||いってきます|I'm off (leaving home)|expression|N5|学校へいってきます。|I'm off to school.
+||いってらっしゃい|have a good day (to someone leaving)|expression|N5|気をつけて、いってらっしゃい。|Take care, have a good day.
+||ただいま|I'm home|expression|N5|ただいま。今帰りました。|I'm home. I just got back.
+||おかえりなさい|welcome home|expression|N5|おかえりなさい。疲れたでしょう。|Welcome home. You must be tired.
+||はじめまして|nice to meet you|expression|N5|はじめまして、田中です。|Nice to meet you, I'm Tanaka.
+||よろしくおねがいします|please treat me well; nice to meet you|expression|N5|これからよろしくおねがいします。|I look forward to working with you.
+||おねがいします|please (requesting)|expression|N5|コーヒーをおねがいします。|Coffee, please.
+||ください|please give me|expression|N5|水をください。|Water, please.
+||どうぞ|please; go ahead|expression|N5|どうぞ、座ってください。|Please, have a seat.
+||どうも|thanks; very|expression|N5|どうもありがとう。|Thanks a lot.
+||はい|yes|expression|N5|はい、わかりました。|Yes, I understand.
+||いいえ|no|expression|N5|いいえ、違います。|No, that's wrong.
+||ええ|yes (casual)|expression|N5|ええ、そうです。|Yeah, that's right.
+||そうですね|that's right; let me see|expression|N5|そうですね、いい天気ですね。|Indeed, it's nice weather.
+||もしもし|hello (on the phone)|expression|N5|もしもし、山田さんですか。|Hello, is this Mr. Yamada?
+|お元気ですか|おげんきですか|how are you?|expression|N5|お久しぶりです。お元気ですか。|Long time no see. How are you?
+||おかげさまで|thanks to you; I'm fine|expression|N4|おかげさまで、元気です。|I'm well, thank you.
+|お久しぶりです|おひさしぶりです|long time no see|expression|N4|田中さん、お久しぶりです。|Mr. Tanaka, long time no see.
+||おめでとうございます|congratulations|expression|N5|誕生日おめでとうございます。|Happy birthday.
+|失礼します|しつれいします|excuse me (entering/leaving)|expression|N4|お先に失礼します。|Excuse me for leaving before you.
+|お疲れさまでした|おつかれさまでした|thanks for your hard work|expression|N4|今日もお疲れさまでした。|Thanks for your hard work today too.
+|大丈夫|だいじょうぶ|okay; all right|na-adjective|N5|大丈夫ですか。|Are you okay?
+|気をつけて|きをつけて|take care|expression|N4|雪だから気をつけて。|It's snowing, so take care.
+||ちょっと|a little; just a moment|adverb|N5|ちょっと待ってください。|Please wait a moment.
+||じゃあね|see you (casual)|expression|N5|じゃあね、また来週。|See you, next week.
+|また明日|またあした|see you tomorrow|expression|N5|じゃあ、また明日。|Well then, see you tomorrow.
+||わかりました|understood; I see|expression|N5|はい、わかりました。|Yes, understood.
+||ようこそ|welcome|expression|N4|日本へようこそ。|Welcome to Japan.
+||いらっしゃいませ|welcome (to a shop)|expression|N4|いらっしゃいませ、何名様ですか。|Welcome, how many people?
+
+@deck core-pronouns | Pronouns & Question Words | 代名詞・疑問詞 | ❓ | N5 | Who, what, where, this and that: the glue of every sentence.
+|私|わたし|I; me|pronoun|N5|私は学生です。|I am a student.
+||あなた|you|pronoun|N5|あなたの名前は何ですか。|What is your name?
+|僕|ぼく|I (male, casual)|pronoun|N5|僕はサッカーが好きです。|I like soccer.
+|彼|かれ|he; boyfriend|pronoun|N4|彼は医者です。|He is a doctor.
+|彼女|かのじょ|she; girlfriend|pronoun|N4|彼女は歌が上手です。|She is good at singing.
+|私たち|わたしたち|we; us|pronoun|N5|私たちは友達です。|We are friends.
+|皆さん|みなさん|everyone|pronoun|N5|皆さん、おはようございます。|Good morning, everyone.
+||これ|this (near me)|pronoun|N5|これは私の本です。|This is my book.
+||それ|that (near you)|pronoun|N5|それは何ですか。|What is that?
+||あれ|that (over there)|pronoun|N5|あれは富士山です。|That over there is Mt. Fuji.
+||どれ|which one|pronoun|N5|あなたの傘はどれですか。|Which one is your umbrella?
+||この|this ~|pronoun|N5|この本はおもしろいです。|This book is interesting.
+||その|that ~|pronoun|N5|そのかばんは高いです。|That bag is expensive.
+||あの|that ~ (over there)|pronoun|N5|あの人はだれですか。|Who is that person?
+||どの|which ~|pronoun|N5|どの電車に乗りますか。|Which train will you take?
+||ここ|here|pronoun|N5|ここは静かです。|It's quiet here.
+||そこ|there|pronoun|N5|そこに座ってください。|Please sit there.
+||あそこ|over there|pronoun|N5|あそこに駅があります。|There's a station over there.
+||どこ|where|pronoun|N5|駅はどこですか。|Where is the station?
+|何|なに|what|pronoun|N5|何を食べますか。|What will you eat?
+|誰|だれ|who|pronoun|N5|あの人は誰ですか。|Who is that person?
+||いつ|when|pronoun|N5|誕生日はいつですか。|When is your birthday?
+||どう|how|adverb|N5|日本の生活はどうですか。|How is life in Japan?
+||どうして|why|adverb|N5|どうして遅れたんですか。|Why were you late?
+||なぜ|why|adverb|N4|なぜ日本語を勉強しますか。|Why do you study Japanese?
+||いくら|how much (price)|noun|N5|このりんごはいくらですか。|How much is this apple?
+||いくつ|how many; how old|noun|N5|お子さんはいくつですか。|How old is your child?
+||どんな|what kind of|pronoun|N5|どんな音楽が好きですか。|What kind of music do you like?
+||どちら|which (polite); where (polite)|pronoun|N5|お国はどちらですか。|Where are you from?
+|自分|じぶん|oneself|noun|N4|自分で料理を作ります。|I cook by myself.
+
+@deck core-people | People & Family | 人・家族 | 👨‍👩‍👧 | N5 | Family members, friends and the people around you.
+|人|ひと|person|noun|N5|あの人は親切です。|That person is kind.
+|男の人|おとこのひと|man|noun|N5|男の人が立っています。|A man is standing.
+|女の人|おんなのひと|woman|noun|N5|女の人が歌っています。|A woman is singing.
+|男の子|おとこのこ|boy|noun|N5|男の子が公園で遊んでいます。|A boy is playing in the park.
+|女の子|おんなのこ|girl|noun|N5|女の子が本を読んでいます。|A girl is reading a book.
+|子供|こども|child|noun|N5|子供が二人います。|I have two children.
+|大人|おとな|adult|noun|N5|大人は千円です。|Adults are 1,000 yen.
+|友達|ともだち|friend|noun|N5|友達と映画を見ました。|I watched a movie with a friend.
+|家族|かぞく|family|noun|N5|家族は四人です。|There are four people in my family.
+|両親|りょうしん|parents|noun|N5|両親は大阪に住んでいます。|My parents live in Osaka.
+|父|ちち|(my) father|noun|N5|父は会社員です。|My father is an office worker.
+|母|はは|(my) mother|noun|N5|母は料理が上手です。|My mother is good at cooking.
+|お父さん|おとうさん|father (someone's / addressing)|noun|N5|お父さんはお元気ですか。|Is your father well?
+|お母さん|おかあさん|mother (someone's / addressing)|noun|N5|お母さん、ただいま。|Mom, I'm home.
+|兄|あに|(my) older brother|noun|N5|兄は東京にいます。|My older brother is in Tokyo.
+|姉|あね|(my) older sister|noun|N5|姉は先生です。|My older sister is a teacher.
+|弟|おとうと|(my) younger brother|noun|N5|弟は高校生です。|My younger brother is a high school student.
+|妹|いもうと|(my) younger sister|noun|N5|妹はピアノを弾きます。|My younger sister plays the piano.
+|お兄さん|おにいさん|older brother (someone's)|noun|N5|お兄さんは何歳ですか。|How old is your older brother?
+|お姉さん|おねえさん|older sister (someone's)|noun|N5|お姉さんはきれいですね。|Your older sister is pretty.
+|兄弟|きょうだい|siblings|noun|N5|兄弟はいますか。|Do you have any siblings?
+|祖父|そふ|(my) grandfather|noun|N4|祖父は八十歳です。|My grandfather is eighty.
+|祖母|そぼ|(my) grandmother|noun|N4|祖母の家は田舎にあります。|My grandmother's house is in the countryside.
+|おじいさん|おじいさん|grandfather; old man|noun|N5|おじいさんは毎朝散歩します。|Grandpa takes a walk every morning.
+|おばあさん|おばあさん|grandmother; old woman|noun|N5|おばあさんに席をゆずりました。|I gave my seat to an old woman.
+|夫|おっと|(my) husband|noun|N4|夫は料理が好きです。|My husband likes cooking.
+|妻|つま|(my) wife|noun|N4|妻と旅行に行きました。|I went on a trip with my wife.
+|主人|しゅじん|husband; owner|noun|N4|主人は今出かけています。|My husband is out right now.
+|奥さん|おくさん|(someone's) wife|noun|N4|奥さんはお元気ですか。|Is your wife well?
+|息子|むすこ|son|noun|N4|息子は大学生です。|My son is a university student.
+|娘|むすめ|daughter|noun|N4|娘は五歳です。|My daughter is five.
+|赤ちゃん|あかちゃん|baby|noun|N4|赤ちゃんが寝ています。|The baby is sleeping.
+|親|おや|parent|noun|N4|親に電話しました。|I called my parents.
+|恋人|こいびと|boyfriend; girlfriend; lover|noun|N4|恋人と食事をしました。|I had dinner with my partner.
+|先生|せんせい|teacher; doctor|noun|N5|先生に質問しました。|I asked the teacher a question.
+|学生|がくせい|student|noun|N5|私は大学の学生です。|I am a university student.
+|生徒|せいと|pupil (school)|noun|N5|生徒が三十人います。|There are thirty pupils.
+|医者|いしゃ|doctor|noun|N5|医者に行ったほうがいいです。|You should go to a doctor.
+|警官|けいかん|police officer|noun|N5|警官に道を聞きました。|I asked a police officer for directions.
+|店員|てんいん|shop clerk|noun|N4|店員さんに聞いてください。|Please ask the clerk.
+|会社員|かいしゃいん|company employee|noun|N4|兄は会社員です。|My older brother is a company employee.
+|客|きゃく|guest; customer|noun|N4|今日はお客さんが多いです。|There are many customers today.
+|外国人|がいこくじん|foreigner|noun|N5|この町には外国人が多いです。|There are many foreigners in this town.
+|日本人|にほんじん|Japanese person|noun|N5|彼女は日本人です。|She is Japanese.
+|名前|なまえ|name|noun|N5|ここに名前を書いてください。|Please write your name here.
+|自己紹介|じこしょうかい|self-introduction|noun|N4|自己紹介をしてください。|Please introduce yourself.
+|近所|きんじょ|neighborhood|noun|N4|近所にスーパーがあります。|There's a supermarket in the neighborhood.
+|隣|となり|next to; neighbor|noun|N5|隣の人は親切です。|My neighbor is kind.
+|皆|みんな|everyone; all|noun|N5|みんなで写真を撮りましょう。|Let's take a photo together.
+|方|かた|person (polite)|noun|N4|あの方はどなたですか。|Who is that person?

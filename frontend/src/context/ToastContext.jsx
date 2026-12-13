@@ -24,18 +24,18 @@ export function ToastProvider({ children }) {
     <ToastContext.Provider value={{ showToast, removeToast }}>
       {children}
       {/* Toast container */}
-      <div className="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm pointer-events-none">
+      <div className="fixed bottom-20 md:bottom-5 right-5 z-[20000] flex flex-col gap-2 max-w-sm pointer-events-none">
         {toasts.map((toast) => {
           const bgColors = {
-            success: 'bg-emerald-600 text-white border-emerald-500',
-            error: 'bg-nobunaga-red text-white border-red-500',
-            warning: 'bg-amber-600 text-white border-amber-500',
-            info: 'bg-slate-800 text-slate-100 border-slate-700'
+            success: 'bg-white text-nobunaga-dark border-emerald-600',
+            error: 'bg-nobunaga-red text-white border-nobunaga-crimson',
+            warning: 'bg-amber-50 text-nobunaga-dark border-amber-500',
+            info: 'bg-nobunaga-dark text-white border-nobunaga-red'
           };
           return (
             <div
               key={toast.id}
-              className={`pointer-events-auto px-4 py-3 rounded-lg shadow-xl border text-sm font-medium flex items-center justify-between gap-3 animate-fade-in ${
+              className={`pointer-events-auto px-4 py-3 shadow-xl border-l-4 border text-sm font-medium flex items-center justify-between gap-3 animate-fade-in ${
                 bgColors[toast.type] || bgColors.info
               }`}
             >

@@ -1,0 +1,167 @@
+@deck core-school-work | School & Work | 学校・仕事 | 💼 | N5 | Classes, homework, jobs and life at the office.
+|勉強|べんきょう|study|noun|N5|毎晩二時間勉強します。|I study two hours every night.
+|授業|じゅぎょう|class; lesson|noun|N5|授業は九時に始まります。|Class starts at nine.
+|宿題|しゅくだい|homework|noun|N5|宿題を忘れました。|I forgot my homework.
+|試験|しけん|exam|noun|N4|来週試験があります。|There's an exam next week.
+|テスト|テスト|test|noun|N5|テストは難しかったです。|The test was difficult.
+|質問|しつもん|question|noun|N5|質問がありますか。|Do you have any questions?
+|答え|こたえ|answer|noun|N5|答えを書いてください。|Please write the answer.
+|問題|もんだい|problem; question|noun|N5|この問題は簡単です。|This problem is easy.
+|言葉|ことば|word; language|noun|N5|この言葉の意味は何ですか。|What does this word mean?
+|意味|いみ|meaning|noun|N5|意味がわかりません。|I don't understand the meaning.
+|日本語|にほんご|Japanese language|noun|N5|日本語を勉強しています。|I'm studying Japanese.
+|英語|えいご|English language|noun|N5|英語が話せますか。|Can you speak English?
+|漢字|かんじ|kanji; Chinese characters|noun|N5|漢字は難しいです。|Kanji are difficult.
+|ひらがな|ひらがな|hiragana|noun|N5|ひらがなで書いてください。|Please write it in hiragana.
+|辞書|じしょ|dictionary|noun|N5|辞書で調べます。|I'll look it up in the dictionary.
+|教科書|きょうかしょ|textbook|noun|N5|教科書の十ページを開いてください。|Please open your textbook to page ten.
+|ノート|ノート|notebook|noun|N5|ノートに書いてください。|Please write it in your notebook.
+|教室|きょうしつ|classroom|noun|N5|教室に学生がいます。|There are students in the classroom.
+|クラス|クラス|class|noun|N5|クラスに留学生が三人います。|There are three exchange students in the class.
+|練習|れんしゅう|practice|noun|N5|毎日ピアノを練習します。|I practice piano every day.
+|復習|ふくしゅう|review (of lessons)|noun|N4|毎晩復習します。|I review every night.
+|説明|せつめい|explanation|noun|N4|もう一度説明してください。|Please explain once more.
+|留学|りゅうがく|study abroad|noun|N4|日本に留学したいです。|I want to study abroad in Japan.
+|留学生|りゅうがくせい|international student|noun|N5|彼は留学生です。|He is an international student.
+|卒業|そつぎょう|graduation|noun|N4|来年大学を卒業します。|I'll graduate from university next year.
+|入学|にゅうがく|school admission|noun|N4|四月に入学しました。|I entered school in April.
+|仕事|しごと|work; job|noun|N5|仕事は何ですか。|What's your job?
+|会議|かいぎ|meeting|noun|N4|三時から会議があります。|There's a meeting from three.
+|会議室|かいぎしつ|meeting room|noun|N4|会議室はどこですか。|Where is the meeting room?
+|社長|しゃちょう|company president|noun|N4|社長は今出張中です。|The president is on a business trip now.
+|部長|ぶちょう|department manager|noun|N4|部長に報告します。|I'll report to the manager.
+|同僚|どうりょう|colleague|noun|N4|同僚と昼ご飯を食べます。|I eat lunch with my colleagues.
+|給料|きゅうりょう|salary|noun|N4|給料は毎月二十五日です。|Payday is the 25th of every month.
+|残業|ざんぎょう|overtime|noun|N4|今日は残業します。|I'm working overtime today.
+|出張|しゅっちょう|business trip|noun|N4|来週大阪へ出張します。|I'm going on a business trip to Osaka next week.
+|資料|しりょう|documents; materials|noun|N4|会議の資料を作ります。|I'll prepare the meeting materials.
+|書類|しょるい|paperwork; documents|noun|N4|この書類にサインしてください。|Please sign this document.
+|連絡|れんらく|contact; communication|noun|N4|後で連絡します。|I'll contact you later.
+|経験|けいけん|experience|noun|N4|仕事の経験がありますか。|Do you have work experience?
+|面接|めんせつ|interview|noun|N4|明日、面接があります。|I have an interview tomorrow.
+|アルバイト|アルバイト|part-time job|noun|N4|週末にアルバイトをしています。|I work a part-time job on weekends.
+|働く|はたらく|to work|verb|N5|銀行で働いています。|I work at a bank.
+|休憩|きゅうけい|break; rest|noun|N4|十分休憩しましょう。|Let's take a ten-minute break.
+|計画|けいかく|plan|noun|N4|旅行の計画を立てました。|I made plans for the trip.
+|準備|じゅんび|preparation|noun|N4|会議の準備をします。|I'll prepare for the meeting.
+|役に立つ|やくにたつ|to be useful|expression|N4|この本は役に立ちます。|This book is useful.
+|調べる|しらべる|to look up; to investigate|verb|N4|インターネットで調べます。|I'll look it up online.
+|教える|おしえる|to teach; to tell|verb|N5|日本語を教えています。|I teach Japanese.
+|習う|ならう|to learn (from someone)|verb|N5|ピアノを習っています。|I'm taking piano lessons.
+|覚える|おぼえる|to memorize; to remember|verb|N5|新しい言葉を覚えます。|I memorize new words.
+|忘れる|わすれる|to forget|verb|N5|宿題を忘れました。|I forgot my homework.
+|わかる|わかる|to understand|verb|N5|日本語が少しわかります。|I understand a little Japanese.
+|知る|しる|to know|verb|N5|彼の電話番号を知っていますか。|Do you know his phone number?
+|始める|はじめる|to begin (something)|verb|N4|仕事を始めましょう。|Let's start work.
+|終わる|おわる|to end; to finish|verb|N5|授業は四時に終わります。|Class ends at four.
+
+@deck core-shopping | Shopping & Money | 買い物・お金 | 🛍️ | N5 | Prices, paying, sizes and everything at the checkout.
+|お金|おかね|money|noun|N5|お金がありません。|I don't have money.
+|買い物|かいもの|shopping|noun|N5|デパートで買い物をしました。|I went shopping at the department store.
+|買う|かう|to buy|verb|N5|新しい靴を買いました。|I bought new shoes.
+|売る|うる|to sell|verb|N5|この店は古い本を売っています。|This shop sells old books.
+|払う|はらう|to pay|verb|N4|カードで払えますか。|Can I pay by card?
+|値段|ねだん|price|noun|N4|値段はいくらですか。|What's the price?
+|安い|やすい|cheap|i-adjective|N5|この店は安いです。|This shop is cheap.
+|高い|たかい|expensive; tall; high|i-adjective|N5|このかばんは高いです。|This bag is expensive.
+|お釣り|おつり|change (money)|noun|N4|お釣りは三百円です。|Your change is 300 yen.
+|レシート|レシート|receipt|noun|N4|レシートをください。|A receipt, please.
+|現金|げんきん|cash|noun|N4|現金で払います。|I'll pay in cash.
+|カード|カード|card; credit card|noun|N5|カードは使えますか。|Can I use a card?
+|財布|さいふ|wallet|noun|N5|財布にお金が入っていません。|There's no money in my wallet.
+|～屋|～や|~ shop|suffix|N5|八百屋で野菜を買います。|I buy vegetables at the greengrocer.
+|セール|セール|sale|noun|N4|今デパートでセールをしています。|There's a sale at the department store now.
+|割引|わりびき|discount|noun|N4|学生割引はありますか。|Is there a student discount?
+|サイズ|サイズ|size|noun|N4|Mサイズはありますか。|Do you have a medium?
+|試着|しちゃく|trying on clothes|noun|N4|試着してもいいですか。|May I try it on?
+|袋|ふくろ|bag (plastic/paper)|noun|N4|袋はいりません。|I don't need a bag.
+|売り場|うりば|sales floor; counter|noun|N4|靴の売り場は三階です。|The shoe department is on the third floor.
+|レジ|レジ|cash register|noun|N4|レジはあちらです。|The register is over there.
+|品物|しなもの|goods; article|noun|N4|この品物は人気があります。|This item is popular.
+|商品|しょうひん|product; merchandise|noun|N4|新しい商品が入りました。|New products have arrived.
+|貯金|ちょきん|savings|noun|N4|毎月貯金しています。|I save money every month.
+|借りる|かりる|to borrow; to rent|verb|N5|図書館で本を借りました。|I borrowed a book from the library.
+|貸す|かす|to lend|verb|N5|傘を貸してください。|Please lend me an umbrella.
+|返す|かえす|to return (something)|verb|N5|本を返しました。|I returned the book.
+|選ぶ|えらぶ|to choose|verb|N4|好きな色を選んでください。|Please choose a color you like.
+|足りる|たりる|to be enough|verb|N4|お金が足りません。|I don't have enough money.
+|要る|いる|to need|verb|N5|袋は要りますか。|Do you need a bag?
+|欲しい|ほしい|to want (a thing)|i-adjective|N5|新しいパソコンが欲しいです。|I want a new computer.
+|無料|むりょう|free of charge|noun|N4|入場は無料です。|Admission is free.
+|税金|ぜいきん|tax|noun|N4|税金を払います。|I pay taxes.
+|開く|あく|to open (shop opens)|verb|N5|店は十時に開きます。|The shop opens at ten.
+|閉まる|しまる|to close (shop closes)|verb|N5|銀行は三時に閉まります。|The bank closes at three.
+
+@deck core-hobbies | Hobbies & Free Time | 趣味・余暇 | 🎮 | N5 | Sports, music, movies and how you spend your weekends.
+|趣味|しゅみ|hobby|noun|N4|趣味は何ですか。|What are your hobbies?
+|映画|えいが|movie|noun|N5|週末に映画を見ます。|I watch movies on weekends.
+|音楽|おんがく|music|noun|N5|音楽を聞くのが好きです。|I like listening to music.
+|歌|うた|song|noun|N5|日本の歌を歌います。|I sing Japanese songs.
+|歌う|うたう|to sing|verb|N5|カラオケで歌いました。|I sang at karaoke.
+|踊る|おどる|to dance|verb|N4|一緒に踊りましょう。|Let's dance together.
+|スポーツ|スポーツ|sports|noun|N5|どんなスポーツが好きですか。|What sports do you like?
+|サッカー|サッカー|soccer|noun|N5|公園でサッカーをします。|We play soccer in the park.
+|野球|やきゅう|baseball|noun|N5|野球を見に行きました。|I went to see a baseball game.
+|水泳|すいえい|swimming|noun|N4|水泳が得意です。|I'm good at swimming.
+|泳ぐ|およぐ|to swim|verb|N5|海で泳ぎました。|I swam in the sea.
+|遊ぶ|あそぶ|to play; to hang out|verb|N5|友達と遊びました。|I hung out with friends.
+|ゲーム|ゲーム|game|noun|N5|弟はゲームが好きです。|My younger brother likes games.
+|読書|どくしょ|reading (books)|noun|N4|趣味は読書です。|My hobby is reading.
+|絵|え|picture; painting|noun|N5|絵を描くのが好きです。|I like drawing pictures.
+|描く|かく|to draw; to paint|verb|N4|猫の絵を描きました。|I drew a picture of a cat.
+|写真|しゃしん|photograph|noun|N5|旅行の写真を見せてください。|Please show me your travel photos.
+|撮る|とる|to take (a photo)|verb|N5|ここで写真を撮りましょう。|Let's take a photo here.
+|散歩|さんぽ|walk; stroll|noun|N5|犬と散歩します。|I walk with my dog.
+|料理|りょうり|cooking|noun|N5|趣味は料理です。|My hobby is cooking.
+|釣り|つり|fishing|noun|N4|父と釣りに行きます。|I go fishing with my father.
+|登山|とざん|mountain climbing|noun|N4|夏は登山をします。|I go mountain climbing in summer.
+|旅行|りょこう|travel|noun|N5|旅行が大好きです。|I love traveling.
+|祭り|まつり|festival|noun|N4|夏祭りに行きました。|I went to the summer festival.
+|花見|はなみ|cherry-blossom viewing|noun|N4|公園で花見をしました。|We had a cherry-blossom picnic in the park.
+|ピアノ|ピアノ|piano|noun|N5|ピアノを弾きます。|I play the piano.
+|弾く|ひく|to play (an instrument)|verb|N5|ギターを弾くことができます。|I can play the guitar.
+|漫画|まんが|manga; comics|noun|N4|電車で漫画を読みます。|I read manga on the train.
+|アニメ|アニメ|anime|noun|N5|日本のアニメが好きです。|I like Japanese anime.
+|ドラマ|ドラマ|TV drama|noun|N4|毎晩ドラマを見ます。|I watch a drama every night.
+|試合|しあい|match; game|noun|N4|明日サッカーの試合があります。|There's a soccer match tomorrow.
+|興味|きょうみ|interest|noun|N4|日本の文化に興味があります。|I'm interested in Japanese culture.
+|楽しむ|たのしむ|to enjoy|verb|N4|旅行を楽しんでください。|Enjoy your trip.
+|暇|ひま|free time; free (not busy)|na-adjective|N5|今週末は暇です。|I'm free this weekend.
+|パーティー|パーティー|party|noun|N5|誕生日パーティーをしました。|We had a birthday party.
+
+@deck core-clothes-colors | Clothes & Colors | 服・色 | 👘 | N5 | What you wear, how you wear it, and every basic color.
+|服|ふく|clothes|noun|N5|新しい服を買いました。|I bought new clothes.
+|洋服|ようふく|Western clothes|noun|N5|洋服を着ます。|I wear Western clothes.
+|着物|きもの|kimono|noun|N4|お正月に着物を着ました。|I wore a kimono at New Year.
+|シャツ|シャツ|shirt|noun|N5|白いシャツを着ています。|I'm wearing a white shirt.
+|ズボン|ズボン|trousers|noun|N5|黒いズボンをはいています。|I'm wearing black trousers.
+|スカート|スカート|skirt|noun|N5|長いスカートが好きです。|I like long skirts.
+|靴|くつ|shoes|noun|N5|ここで靴を脱いでください。|Please take off your shoes here.
+|靴下|くつした|socks|noun|N5|靴下に穴があります。|There's a hole in my sock.
+|帽子|ぼうし|hat; cap|noun|N5|帽子をかぶってください。|Please put on a hat.
+|コート|コート|coat|noun|N5|寒いのでコートを着ます。|It's cold, so I'll wear a coat.
+|セーター|セーター|sweater|noun|N5|母がセーターを編みました。|My mother knitted a sweater.
+|上着|うわぎ|jacket|noun|N5|上着を脱いでください。|Please take off your jacket.
+|ネクタイ|ネクタイ|necktie|noun|N5|ネクタイを締めます。|I put on a tie.
+|着る|きる|to wear (upper body)|verb|N5|シャツを着ます。|I put on a shirt.
+|はく|はく|to wear (lower body, shoes)|verb|N5|靴をはきます。|I put on shoes.
+|かぶる|かぶる|to wear (on the head)|verb|N5|帽子をかぶります。|I put on a hat.
+|脱ぐ|ぬぐ|to take off (clothes)|verb|N5|コートを脱ぎます。|I take off my coat.
+|かける|かける|to wear (glasses)|verb|N5|眼鏡をかけます。|I put on glasses.
+|似合う|にあう|to suit; to look good on|verb|N4|その服はよく似合います。|Those clothes suit you well.
+|指輪|ゆびわ|ring|noun|N4|指輪をもらいました。|I received a ring.
+|色|いろ|color|noun|N5|何色が好きですか。|What color do you like?
+|赤い|あかい|red|i-adjective|N5|赤いりんごを買いました。|I bought red apples.
+|青い|あおい|blue; green (traffic light)|i-adjective|N5|青い空がきれいです。|The blue sky is beautiful.
+|白い|しろい|white|i-adjective|N5|白い犬がいます。|There's a white dog.
+|黒い|くろい|black|i-adjective|N5|黒いかばんを持っています。|I have a black bag.
+|黄色い|きいろい|yellow|i-adjective|N5|黄色い花が咲いています。|Yellow flowers are blooming.
+|茶色|ちゃいろ|brown|noun|N5|茶色の靴を買いました。|I bought brown shoes.
+|緑|みどり|green|noun|N5|緑が多い公園です。|It's a park with lots of greenery.
+|ピンク|ピンク|pink|noun|N5|ピンクのシャツを着ています。|I'm wearing a pink shirt.
+|紫|むらさき|purple|noun|N4|紫の花がきれいです。|The purple flowers are pretty.
+|灰色|はいいろ|gray|noun|N4|灰色の空です。|It's a gray sky.
+|金色|きんいろ|gold (color)|noun|N4|金色の時計です。|It's a gold watch.
+|派手|はで|flashy; showy|na-adjective|N4|その服は派手ですね。|Those clothes are flashy.
+|地味|じみ|plain; subdued|na-adjective|N4|地味な色が好きです。|I like subdued colors.
+|おしゃれ|おしゃれ|fashionable; stylish|na-adjective|N4|彼女はおしゃれです。|She is stylish.

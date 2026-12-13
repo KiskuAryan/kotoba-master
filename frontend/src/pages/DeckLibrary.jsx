@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import { Search, Sparkles, BookOpen, Layers, CheckCircle, Clock, GraduationCap, Check, Lock, ArrowRight, X } from 'lucide-react';
+import { Search, Sparkles, BookOpen, CheckCircle, Clock, GraduationCap, Lock, ArrowRight, X, Library } from 'lucide-react';
 import { api } from '../api';
 import { useToast } from '../context/ToastContext';
 import DeckDetailModal from './DeckDetailModal';
@@ -25,89 +25,58 @@ function LockedLessonModal({ lesson, allLessons, isOpen, onClose, onStudyPrerequ
 
   if (!isOpen || !lesson) return null;
 
-  const prevLessonNum = lesson.lesson_number - 1;
+  const prevLessonNum = lesson.prerequisite_lesson ?? lesson.lesson_number - 1;
   const prevLesson = allLessons?.find((c) => c.lesson_number === prevLessonNum);
   const prevMastery = lesson.prev_lesson_mastery ?? prevLesson?.mastery_percentage ?? 0;
-  const reqMastery = lesson.required_mastery || 70;
+  const reqMastery = lesson.required_mastery || 50;
   const progressRatio = Math.min(100, Math.round((prevMastery / reqMastery) * 100));
 
   const modalJSX = (
     <div
-      className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in"
+      className="modal-backdrop z-[9999]"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="relative w-full max-w-md bg-slate-900 border border-slate-700 rounded-3xl p-6 sm:p-8 shadow-2xl text-slate-100 flex flex-col text-center my-auto">
-        {/* Close Button */}
-        <button
-          type="button"
-          onClick={onClose}
-          className="absolute top-5 right-5 p-2 text-slate-400 hover:text-white rounded-xl hover:bg-slate-800 transition-colors"
-        >
-          <X size={18} />
-        </button>
+      <div className="modal-panel max-w-md p-6 sm:p-8 overflow-hidden">
+        <button type="button" onClick={onClose} className="modal-close" aria-label="Close"><X size={18} /></button>
+        <div className="absolute -left-4 -bottom-10 font-kanji text-[150px] font-black text-nobunaga-red/[0.07] leading-none select-none pointer-events-none">錠</div>
 
-        <div className="mx-auto w-16 h-16 rounded-3xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 mb-4 shadow-lg shadow-amber-500/5">
-          <Lock size={32} />
-        </div>
+        <div className="relative">
+          <div className="icon-box w-14 h-14 mb-4"><Lock size={26} /></div>
+          <div className="label !text-nobunaga-red mb-1">Progression locked</div>
+          <h3 className="h-display text-3xl mb-2">Lesson {lesson.lesson_number} is locked</h3>
+          <p className="text-sm text-slate-600 mb-6 leading-relaxed">
+            Lessons unlock in order. Review Lesson {prevLessonNum}'s words until its mastery reaches {reqMastery}% (about 3★ on average) and this lesson opens automatically.
+          </p>
 
-        <span className="text-[11px] font-bold tracking-widest uppercase text-amber-400 font-mono mb-1">
-          PROGRESSION LOCKED
-        </span>
-        <h3 className="font-display text-2xl font-black text-white mb-2">
-          Lesson {lesson.lesson_number} is Locked
-        </h3>
-        <p className="text-xs text-slate-400 max-w-sm mx-auto mb-6 leading-relaxed">
-          In the Minna no Nihongo curriculum, subsequent lessons require moderate-to-high mastery of earlier concepts before unlocking.
-        </p>
-
-        {/* Prerequisite Progress Box */}
-        <div className="bg-slate-950/80 border border-slate-800 rounded-2xl p-4 text-left space-y-2 mb-6">
-          <div className="flex justify-between items-center text-xs">
-            <span className="text-slate-300 font-semibold flex items-center gap-1.5">
-              <span>Prerequisite: Lesson {prevLessonNum}</span>
-            </span>
-            <span className="font-mono font-bold text-amber-400">
-              {prevMastery}% / {reqMastery}%
-            </span>
+          <div className="panel p-4 space-y-2 mb-6">
+            <div className="flex justify-between items-center text-xs">
+              <span className="font-bold">Prerequisite: Lesson {prevLessonNum}</span>
+              <span className="font-mono font-bold text-nobunaga-red">{prevMastery}% / {reqMastery}%</span>
+            </div>
+            <div className="bar"><div className="bar-fill" style={{ width: `${progressRatio}%` }} /></div>
+            <div className="text-[11px] text-slate-500 text-right">
+              Needs {Math.max(0, Math.round(reqMastery - prevMastery))}% more to unlock
+            </div>
           </div>
 
-          <div className="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
-            <div
-              className="bg-amber-400 h-full rounded-full transition-all duration-500"
-              style={{ width: `${progressRatio}%` }}
-            />
+          <div className="flex flex-col sm:flex-row gap-2">
+            {prevLesson && prevLesson.is_unlocked && (
+              <button
+                type="button"
+                onClick={() => {
+                  onClose();
+                  onStudyPrerequisite?.(prevLesson);
+                }}
+                className="btn-red flex-1"
+              >
+                <span>Study Lesson {prevLessonNum}</span>
+                <ArrowRight size={14} />
+              </button>
+            )}
+            <button type="button" onClick={onClose} className="btn-outline">Got it</button>
           </div>
-
-          <div className="flex justify-between text-[10px] text-slate-500">
-            <span>Current Mastery</span>
-            <span>Needs {Math.max(0, Math.round(reqMastery - prevMastery))}% more to unlock</span>
-          </div>
-        </div>
-
-        {/* Buttons */}
-        <div className="flex flex-col sm:flex-row gap-2">
-          {prevLesson && (
-            <button
-              type="button"
-              onClick={() => {
-                onClose();
-                onStudyPrerequisite?.(prevLesson);
-              }}
-              className="flex-1 py-3 px-4 bg-nobunaga-red hover:bg-nobunaga-crimson text-white text-xs font-bold rounded-xl transition-all shadow-md shadow-nobunaga-red/25 flex items-center justify-center gap-2"
-            >
-              <span>Study Lesson {prevLessonNum}</span>
-              <ArrowRight size={14} />
-            </button>
-          )}
-          <button
-            type="button"
-            onClick={onClose}
-            className="py-3 px-4 bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-xs font-bold rounded-xl transition-all"
-          >
-            Got it
-          </button>
         </div>
       </div>
     </div>
@@ -116,8 +85,8 @@ function LockedLessonModal({ lesson, allLessons, isOpen, onClose, onStudyPrerequ
   return createPortal(modalJSX, document.body);
 }
 
-export default function DeckLibrary() {
-  const [activeTab, setActiveTab] = useState('themed'); // 'themed' | 'minna'
+export default function DeckLibrary({ onQueueChanged }) {
+  const [activeTab, setActiveTab] = useState('core'); // 'core' | 'themed' | 'minna'
   const [decks, setDecks] = useState([]);
   const [chapters, setChapters] = useState([]);
   const [selectedLevel, setSelectedLevel] = useState('ALL');
@@ -127,18 +96,22 @@ export default function DeckLibrary() {
   const [activeLesson, setActiveLesson] = useState(null);
   const [activeWordId, setActiveWordId] = useState(null);
   const [lockedLessonTarget, setLockedLessonTarget] = useState(null);
+  const [deckReloadKey, setDeckReloadKey] = useState(0);
+  const [corePlan, setCorePlan] = useState(null);
 
   const { showToast } = useToast();
 
-  const loadData = async () => {
-    setLoading(true);
+  const loadData = async (showSpinner = true) => {
+    if (showSpinner) setLoading(true);
     try {
-      const [decksData, chaptersData] = await Promise.all([
+      const [decksData, chaptersData, planData] = await Promise.all([
         api.getDecks(selectedLevel === 'ALL' ? undefined : selectedLevel),
-        api.getChapters()
+        api.getChapters(),
+        api.getStudyToday().catch(() => null)
       ]);
       setDecks(decksData || []);
       setChapters(chaptersData || []);
+      setCorePlan(planData);
     } catch (err) {
       showToast('Failed to load decks: ' + err.message, 'error');
     } finally {
@@ -150,18 +123,12 @@ export default function DeckLibrary() {
     loadData();
   }, [selectedLevel]);
 
-  // Pastel accent palette for themed cards
-  const pastelStyles = [
-    { card: 'bg-rose-950/20 border-rose-500/40 hover:border-rose-400', iconBg: 'bg-rose-500/10 text-rose-300' },
-    { card: 'bg-amber-950/20 border-amber-500/40 hover:border-amber-400', iconBg: 'bg-amber-500/10 text-amber-300' },
-    { card: 'bg-emerald-950/20 border-emerald-500/40 hover:border-emerald-400', iconBg: 'bg-emerald-500/10 text-emerald-300' },
-    { card: 'bg-sky-950/20 border-sky-500/40 hover:border-sky-400', iconBg: 'bg-sky-500/10 text-sky-300' },
-    { card: 'bg-indigo-950/20 border-indigo-500/40 hover:border-indigo-400', iconBg: 'bg-indigo-500/10 text-indigo-300' },
-    { card: 'bg-purple-950/20 border-purple-500/40 hover:border-purple-400', iconBg: 'bg-purple-500/10 text-purple-300' },
-    { card: 'bg-teal-950/20 border-teal-500/40 hover:border-teal-400', iconBg: 'bg-teal-500/10 text-teal-300' }
-  ];
+  const isCore = (deck) => (deck.slug || '').startsWith('core-');
+  const coreDecks = decks.filter(isCore);
+  const themedDecks = decks.filter((d) => !isCore(d));
+  const tabDecks = activeTab === 'core' ? coreDecks : themedDecks;
 
-  const filteredDecks = decks.filter((deck) => {
+  const filteredDecks = tabDecks.filter((deck) => {
     const q = searchQuery.toLowerCase().trim();
     if (!q) return true;
     const title = (deck.title || deck.name || '').toLowerCase();
@@ -169,6 +136,10 @@ export default function DeckLibrary() {
     const desc = (deck.description || '').toLowerCase();
     return title.includes(q) || jaTitle.includes(q) || desc.includes(q);
   });
+
+  // Course-wide totals (some Core words live in the older themed decks, so deck sums undercount)
+  const coreWords = corePlan?.core_total ?? coreDecks.reduce((n, d) => n + (d.word_count ?? d.total_words ?? 0), 0);
+  const coreActive = corePlan?.core_introduced ?? coreDecks.reduce((n, d) => n + (d.words_in_review || 0), 0);
 
   const filteredChapters = chapters.filter((chap) => {
     const q = searchQuery.toLowerCase().trim();
@@ -179,296 +150,218 @@ export default function DeckLibrary() {
     return title.includes(q) || desc.includes(q) || num === q;
   });
 
+  const TABS = [
+    { id: 'core', label: 'Core 1000', jp: '千語', count: coreDecks.length, icon: Library },
+    { id: 'themed', label: 'Themed Decks', jp: 'テーマ', count: themedDecks.length, icon: Sparkles },
+    { id: 'minna', label: 'Minna Lessons', jp: 'みんな', count: chapters.length, icon: GraduationCap },
+  ];
+
+  const deckGrid = (
+    filteredDecks.length === 0 ? (
+      <div className="py-16 text-center text-slate-500 text-sm panel-paper">No decks match your filter.</div>
+    ) : (
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {filteredDecks.map((deck, idx) => {
+          const mastery = deck.mastery_percentage || 0;
+          const title = deck.title || deck.name || 'Untitled Deck';
+          const jaTitle = deck.japanese_title || deck.name_ja || '';
+          const level = deck.level || deck.jlpt_level || 'N5';
+          const wordsCount = deck.word_count ?? deck.total_words ?? 0;
+          const inReview = deck.words_in_review || 0;
+
+          return (
+            <button
+              type="button"
+              key={deck.id}
+              onClick={() => setActiveDeckId(deck.id)}
+              className="panel panel-hover p-6 text-left flex flex-col justify-between group relative overflow-hidden"
+            >
+              <div className="absolute -right-2 -top-5 font-display text-[90px] leading-none text-nobunaga-dark/[0.04] select-none pointer-events-none">
+                {String(idx + 1).padStart(2, '0')}
+              </div>
+              <div className="relative w-full">
+                <div className="flex items-center justify-between mb-5">
+                  <div className="w-12 h-12 border border-nobunaga-dark/15 bg-nobunaga-cream flex items-center justify-center text-2xl">
+                    {deck.icon || '🌸'}
+                  </div>
+                  <span className="chip-ink">JLPT {level}</span>
+                </div>
+                <h3 className="font-display text-xl uppercase tracking-wide group-hover:text-nobunaga-red transition-colors leading-tight">
+                  {title}
+                </h3>
+                {jaTitle && <p className="text-xs font-kanji text-nobunaga-red mt-0.5 mb-2">{jaTitle}</p>}
+                <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed">{deck.description}</p>
+              </div>
+
+              <div className="relative w-full pt-4 mt-5 border-t border-nobunaga-dark/10 space-y-2">
+                <div className="flex justify-between items-center text-xs text-slate-600">
+                  <span className="font-semibold">{wordsCount} words{inReview > 0 ? ` • ${inReview} in reviews` : ''}</span>
+                  {deck.due_count > 0 ? (
+                    <span className="text-nobunaga-red font-bold flex items-center gap-1"><Clock size={12} />{deck.due_count} due</span>
+                  ) : inReview === 0 ? (
+                    <span className="text-slate-400">Not started</span>
+                  ) : null}
+                </div>
+                <div className="flex items-center gap-2">
+                  <div className="bar flex-1"><div className="bar-fill" style={{ width: `${mastery}%` }} /></div>
+                  <span className="text-[11px] font-bold w-10 text-right">{mastery}%</span>
+                </div>
+              </div>
+            </button>
+          );
+        })}
+      </div>
+    )
+  );
+
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-6 animate-fade-in pb-24 md:pb-12 text-slate-100">
-      {/* Header and Controls */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 pb-4 border-b border-slate-800">
-        <div>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-nobunaga-red/20 border border-nobunaga-red/40 text-red-300 rounded-full text-xs font-bold uppercase tracking-wider mb-2">
-            <Sparkles size={13} />
-            <span>Spaced Repetition Deck Catalog</span>
-          </div>
-          <h1 className="font-display text-3xl font-black text-white">DECK LIBRARY</h1>
-          <p className="text-xs text-slate-400">
-            Study via thematic life topics or follow the classic Minna no Nihongo textbook syllabus.
+    <div className="page-wrap space-y-8 animate-fade-in">
+      {/* Header */}
+      <section className="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-6 border-b border-nobunaga-dark/15 pb-8">
+        <div className="space-y-4">
+          <div className="kicker"><Library size={13} /> Vocabulary library</div>
+          <h1 className="h-display text-5xl sm:text-7xl">The <span className="text-nobunaga-red">Decks</span>.</h1>
+          <p className="text-slate-700 font-medium max-w-xl">
+            The Core 1000 course feeds your daily Learn session automatically. Open any deck to browse its words, or add a whole deck to your reviews at once.
           </p>
         </div>
-
-        {/* Tab switch between Themed Decks and Minna no Nihongo Lessons */}
-        <div className="flex items-center gap-2 bg-slate-900 p-1 rounded-2xl border border-slate-800">
-          <button
-            type="button"
-            onClick={() => setActiveTab('themed')}
-            className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-all ${
-              activeTab === 'themed'
-                ? 'bg-nobunaga-red text-white shadow-md shadow-nobunaga-red/30'
-                : 'text-slate-400 hover:text-white'
-            }`}
-          >
-            <Sparkles size={14} />
-            <span>Themed Decks ({decks.length})</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setActiveTab('minna')}
-            className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-all ${
-              activeTab === 'minna'
-                ? 'bg-nobunaga-red text-white shadow-md shadow-nobunaga-red/30'
-                : 'text-slate-400 hover:text-white'
-            }`}
-          >
-            <GraduationCap size={14} />
-            <span>Minna no Nihongo (25 Lessons)</span>
-          </button>
-        </div>
-      </div>
-
-      {/* Filter and Search Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 bg-slate-900/60 border border-slate-800 p-3 rounded-2xl">
-        {activeTab === 'themed' ? (
-          <div className="flex bg-slate-900 border border-slate-800 rounded-xl p-1">
-            {['ALL', 'N5', 'N4'].map((lvl) => (
-              <button
-                key={lvl}
-                onClick={() => setSelectedLevel(lvl)}
-                className={`px-3 py-1 text-xs font-bold rounded-lg transition-all ${
-                  selectedLevel === lvl
-                    ? 'bg-nobunaga-red text-white'
-                    : 'text-slate-400 hover:text-white'
-                }`}
-              >
-                {lvl === 'ALL' ? 'All Levels' : `JLPT ${lvl}`}
-              </button>
-            ))}
-          </div>
-        ) : (
-          <div className="text-xs font-bold text-amber-400 flex items-center gap-2 px-2">
-            <BookOpen size={15} />
-            <span>みんなの日本語 初級 I • Progressive Syllabus (Lessons 1–25)</span>
+        {activeTab === 'core' && !loading && (
+          <div className="panel-ink px-6 py-4 shrink-0">
+            <div className="label !text-slate-400">Core 1000 in your reviews</div>
+            <div className="font-display text-4xl text-white mt-1">{coreActive}<span className="text-lg text-slate-400"> / {coreWords}</span></div>
           </div>
         )}
+      </section>
 
-        <div className="relative flex-1 sm:max-w-xs">
-          <Search className="absolute left-3 top-2.5 text-slate-500" size={14} />
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder={activeTab === 'themed' ? "Search themes, kanji, meaning..." : "Search lesson, topic, words..."}
-            className="w-full pl-9 pr-3 py-1.5 bg-slate-900 border border-slate-800 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-nobunaga-red"
-          />
+      {/* Tabs */}
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b-2 border-nobunaga-dark/10">
+        <div className="flex overflow-x-auto -mb-0.5">
+          {TABS.map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              onClick={() => { setActiveTab(t.id); setSearchQuery(''); }}
+              className={`tab flex items-center gap-2 whitespace-nowrap ${activeTab === t.id ? 'tab-active' : ''}`}
+            >
+              <span className="font-kanji text-[11px] opacity-70 normal-case">{t.jp}</span>
+              <span>{t.label}</span>
+              <span className={`px-1.5 text-[10px] ${activeTab === t.id ? 'bg-nobunaga-red text-white' : 'bg-nobunaga-dark/10'}`}>{t.count}</span>
+            </button>
+          ))}
+        </div>
+        <div className="flex items-center gap-3 pb-2">
+          {activeTab !== 'minna' && (
+            <div className="flex border border-nobunaga-dark/20 bg-white">
+              {['ALL', 'N5', 'N4'].map((lvl) => (
+                <button
+                  key={lvl}
+                  onClick={() => setSelectedLevel(lvl)}
+                  className={`px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider transition-colors ${
+                    selectedLevel === lvl ? 'bg-nobunaga-dark text-white' : 'text-slate-600 hover:text-nobunaga-red'
+                  }`}
+                >
+                  {lvl === 'ALL' ? 'All' : lvl}
+                </button>
+              ))}
+            </div>
+          )}
+          <div className="relative flex-1 md:w-64">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={14} />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder={activeTab === 'minna' ? 'Lesson number or topic…' : 'Search decks…'}
+              className="field !py-1.5 !pl-9 text-xs"
+            />
+          </div>
         </div>
       </div>
 
-      {/* Content Section */}
       {loading ? (
         <div className="py-20 flex flex-col items-center justify-center">
-          <div className="w-10 h-10 border-4 border-nobunaga-red border-t-transparent rounded-full animate-spin mb-3" />
-          <p className="text-xs text-slate-400">Loading catalog...</p>
+          <div className="w-10 h-10 border-4 border-nobunaga-red border-t-transparent animate-spin mb-3" />
+          <p className="label">Loading catalog…</p>
         </div>
-      ) : activeTab === 'themed' ? (
-        // ==================== THEMED DECKS VIEW ====================
-        filteredDecks.length === 0 ? (
-          <div className="py-16 text-center text-slate-400 text-sm bg-slate-900/30 rounded-3xl border border-slate-800">
-            No themed decks found matching your filter.
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {filteredDecks.map((deck, idx) => {
-              const style = pastelStyles[idx % pastelStyles.length];
-              const mastery = deck.mastery_percentage || 0;
-              const title = deck.title || deck.name || 'Untitled Deck';
-              const jaTitle = deck.japanese_title || deck.name_ja || '';
-              const level = deck.level || deck.jlpt_level || 'N5';
-              const wordsCount = deck.word_count ?? deck.total_words ?? 0;
-
-              return (
-                <div
-                  key={deck.id}
-                  onClick={() => setActiveDeckId(deck.id)}
-                  className={`border-2 rounded-3xl p-6 transition-all duration-200 cursor-pointer hover:-translate-y-1 hover:shadow-xl flex flex-col justify-between group ${style.card}`}
-                >
-                  <div>
-                    {/* Top Bar with Emoji & Level */}
-                    <div className="flex items-center justify-between mb-4">
-                      <div className={`w-14 h-14 rounded-2xl flex items-center justify-center text-3xl shadow-sm border border-white/10 ${style.iconBg}`}>
-                        {deck.icon || '🌸'}
-                      </div>
-                      <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-900/80 border border-slate-700/80 text-slate-200">
-                        {level}
-                      </span>
-                    </div>
-
-                    <h3 className="font-display text-xl font-bold text-white group-hover:text-nobunaga-red transition-colors">
-                      {title}
-                    </h3>
-                    {jaTitle && <p className="text-xs font-kanji text-amber-300/90 mb-2">{jaTitle}</p>}
-                    <p className="text-xs text-slate-400 line-clamp-2 leading-relaxed">
-                      {deck.description}
-                    </p>
-                  </div>
-
-                  <div className="pt-6 mt-4 border-t border-slate-800/80 space-y-3">
-                    {/* Words & Due stats */}
-                    <div className="flex justify-between items-center text-xs text-slate-400">
-                      <span>{wordsCount} words</span>
-                      {deck.due_count > 0 ? (
-                        <span className="text-nobunaga-red font-bold flex items-center gap-1">
-                          <Clock size={12} />
-                          {deck.due_count} due now
-                        </span>
-                      ) : (
-                        <span className="text-slate-500">Ready to learn</span>
-                      )}
-                    </div>
-
-                    {/* Mastery Progress Bar */}
-                    <div>
-                      <div className="flex justify-between text-[11px] text-slate-400 mb-1">
-                        <span>Retention Mastery</span>
-                        <span className="font-bold text-slate-200">{mastery}%</span>
-                      </div>
-                      <div className="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
-                        <div
-                          className="bg-emerald-400 h-full rounded-full transition-all duration-300"
-                          style={{ width: `${mastery}%` }}
-                        />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        )
+      ) : activeTab !== 'minna' ? (
+        deckGrid
+      ) : filteredChapters.length === 0 ? (
+        <div className="py-16 text-center text-slate-500 text-sm panel-paper">No Minna no Nihongo lessons match your search.</div>
       ) : (
-        // ==================== MINNA NO NIHONGO LESSONS VIEW (AHA LAB PROGRESSION) ====================
-        filteredChapters.length === 0 ? (
-          <div className="py-16 text-center text-slate-400 text-sm bg-slate-900/30 rounded-3xl border border-slate-800">
-            No Minna no Nihongo lessons found matching your search.
+        <>
+          <div className="flex items-center gap-2 text-xs font-bold text-slate-600">
+            <BookOpen size={14} className="text-nobunaga-red" />
+            <span className="font-kanji">みんなの日本語 初級 I</span>
+            <span>• Lessons unlock in order once the previous one reaches 50% mastery</span>
           </div>
-        ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {filteredChapters.map((chap) => {
               const isUnlocked = chap.is_unlocked;
               const mastery = chap.mastery_percentage || 0;
-              const isMastered = mastery >= 70;
+              const reqMastery = chap.required_mastery || 50;
+              const isMastered = chap.total_words > 0 && mastery >= reqMastery;
+              const isEmpty = chap.total_words === 0;
               const prevMastery = chap.prev_lesson_mastery ?? 0;
-              const reqMastery = chap.required_mastery || 70;
+              const prereqLesson = chap.prerequisite_lesson ?? chap.lesson_number - 1;
 
               return (
-                <div
+                <button
+                  type="button"
                   key={chap.lesson_number}
-                  onClick={() => {
-                    if (isUnlocked) {
-                      setActiveLesson(chap);
-                    } else {
-                      setLockedLessonTarget(chap);
-                    }
-                  }}
-                  className={`border-2 rounded-3xl p-6 transition-all duration-200 cursor-pointer flex flex-col justify-between group ${
+                  onClick={() => (isUnlocked ? setActiveLesson(chap) : setLockedLessonTarget(chap))}
+                  className={`p-6 text-left flex flex-col justify-between group border transition-all ${
                     isUnlocked
-                      ? 'border-slate-800 bg-slate-900/60 hover:bg-slate-900 hover:border-nobunaga-red/60 hover:-translate-y-1 hover:shadow-xl'
-                      : 'border-slate-800/80 bg-slate-950/60 hover:bg-slate-900/80 hover:border-amber-500/40 opacity-90'
+                      ? 'panel panel-hover'
+                      : 'bg-nobunaga-parchment/40 border-dashed border-nobunaga-dark/25 hover:border-nobunaga-dark/50'
                   }`}
                 >
-                  <div>
-                    {/* Top Bar with Lesson Pill & Unlock Status */}
+                  <div className="w-full">
                     <div className="flex items-center justify-between mb-3">
-                      <div className={`px-3 py-1 rounded-xl font-display text-sm font-bold flex items-center gap-1.5 ${
-                        isUnlocked
-                          ? 'bg-amber-500/10 border border-amber-500/30 text-amber-300'
-                          : 'bg-slate-800/80 border border-slate-700 text-slate-400'
-                      }`}>
-                        {!isUnlocked && <Lock size={12} className="text-amber-400" />}
-                        <span>第{chap.lesson_number}課</span>
-                      </div>
-
-                      {isUnlocked ? (
-                        isMastered ? (
-                          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-950/60 border border-emerald-600/60 text-emerald-300 flex items-center gap-1">
-                            <CheckCircle size={11} />
-                            <span>Mastered</span>
-                          </span>
-                        ) : (
-                          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-800 border border-slate-700 text-slate-300">
-                            Lesson {chap.lesson_number}
-                          </span>
-                        )
-                      ) : (
-                        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/10 border border-amber-500/30 text-amber-300 flex items-center gap-1">
-                          <Lock size={10} />
-                          <span>Locked</span>
-                        </span>
-                      )}
+                      <span className={`font-kanji text-lg font-black ${isUnlocked ? 'text-nobunaga-red' : 'text-slate-400'}`}>
+                        {!isUnlocked && <Lock size={13} className="inline mr-1 -mt-1" />}
+                        第{chap.lesson_number}課
+                      </span>
+                      {!isUnlocked ? (
+                        <span className="chip-ink"><Lock size={10} /> Locked</span>
+                      ) : isEmpty ? (
+                        <span className="chip-ink !text-slate-400">Coming soon</span>
+                      ) : isMastered ? (
+                        <span className="chip-green"><CheckCircle size={11} /> Next open</span>
+                      ) : null}
                     </div>
-
-                    <h3 className={`font-display text-lg font-bold transition-colors line-clamp-1 ${
-                      isUnlocked ? 'text-white group-hover:text-nobunaga-red' : 'text-slate-300 group-hover:text-amber-300'
+                    <h3 className={`font-display text-lg uppercase tracking-wide line-clamp-1 transition-colors ${
+                      isUnlocked ? 'group-hover:text-nobunaga-red' : 'text-slate-500'
                     }`}>
                       {chap.title}
                     </h3>
-                    <p className="text-xs text-slate-400 mt-1 line-clamp-2 leading-relaxed">
-                      {chap.description}
-                    </p>
+                    <p className="text-xs text-slate-600 mt-1 line-clamp-2 leading-relaxed">{chap.description}</p>
                   </div>
 
-                  {/* Locked vs Unlocked Footer */}
                   {isUnlocked ? (
-                    <div className="pt-5 mt-4 border-t border-slate-800 space-y-3">
-                      <div className="flex justify-between items-center text-xs text-slate-400">
-                        <span>{chap.total_words} vocabulary words</span>
-                        <span className="text-emerald-400 font-medium">
-                          {chap.words_in_review || 0} active
-                        </span>
+                    <div className="w-full pt-4 mt-4 border-t border-nobunaga-dark/10 space-y-2">
+                      <div className="flex justify-between items-center text-xs text-slate-600">
+                        <span className="font-semibold">{isEmpty ? 'No vocabulary yet' : `${chap.total_words} words`}</span>
+                        {!isEmpty && <span>{chap.words_in_review || 0} in reviews</span>}
                       </div>
-
-                      {/* Mastery Bar */}
-                      <div>
-                        <div className="flex justify-between text-[11px] text-slate-400 mb-1">
-                          <span>Lesson Mastery</span>
-                          <span className="font-bold text-slate-200">{mastery}%</span>
-                        </div>
-                        <div className="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
-                          <div
-                            className={`h-full rounded-full transition-all duration-300 ${
-                              isMastered ? 'bg-amber-400' : 'bg-emerald-400'
-                            }`}
-                            style={{ width: `${mastery}%` }}
-                          />
-                        </div>
+                      <div className="flex items-center gap-2">
+                        <div className="bar flex-1"><div className="bar-fill" style={{ width: `${mastery}%` }} /></div>
+                        <span className="text-[11px] font-bold w-10 text-right">{mastery}%</span>
                       </div>
                     </div>
                   ) : (
-                    <div className="pt-4 mt-4 border-t border-slate-800/80 space-y-2">
-                      <div className="p-2.5 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-1.5">
-                        <div className="flex justify-between items-center text-[11px]">
-                          <span className="text-amber-400 font-medium flex items-center gap-1">
-                            <Lock size={11} />
-                            <span>Unlock Requirement</span>
-                          </span>
-                          <span className="font-mono text-slate-400">
-                            {prevMastery}% / {reqMastery}%
-                          </span>
-                        </div>
-                        <div className="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
-                          <div
-                            className="bg-amber-400/80 h-full rounded-full transition-all duration-300"
-                            style={{ width: `${Math.min(100, (prevMastery / reqMastery) * 100)}%` }}
-                          />
-                        </div>
-                        <p className="text-[10px] text-slate-400">
-                          Reach {reqMastery}% mastery in Lesson {chap.lesson_number - 1} to unlock
-                        </p>
+                    <div className="w-full pt-4 mt-4 border-t border-nobunaga-dark/10 space-y-1.5">
+                      <div className="flex justify-between items-center text-[11px]">
+                        <span className="font-bold text-slate-600">Unlock at {reqMastery}% in Lesson {prereqLesson}</span>
+                        <span className="font-mono text-slate-500">{prevMastery}%</span>
                       </div>
+                      <div className="bar"><div className="h-full bg-nobunaga-dark/40" style={{ width: `${Math.min(100, (prevMastery / reqMastery) * 100)}%` }} /></div>
                     </div>
                   )}
-                </div>
+                </button>
               );
             })}
           </div>
-        )
+        </>
       )}
 
       {/* Locked Lesson Info Dialog */}
@@ -493,8 +386,11 @@ export default function DeckLibrary() {
         }}
         onWordClick={(wordId) => setActiveWordId(wordId)}
         onDeckQueued={() => {
-          loadData();
+          loadData(false);
+          onQueueChanged?.();
         }}
+        escapeDisabled={!!activeWordId}
+        reloadKey={deckReloadKey}
       />
 
       {/* Word Detail Modal */}
@@ -503,7 +399,9 @@ export default function DeckLibrary() {
         isOpen={!!activeWordId}
         onClose={() => setActiveWordId(null)}
         onWordUpdated={() => {
-          loadData();
+          loadData(false);
+          setDeckReloadKey((k) => k + 1);
+          onQueueChanged?.();
         }}
       />
     </div>

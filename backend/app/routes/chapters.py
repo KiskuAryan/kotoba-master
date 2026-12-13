@@ -1,4 +1,4 @@
-from typing import List, Optional
+from typing import List, Optional, Dict
 from datetime import datetime, timezone
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
@@ -8,28 +8,103 @@ from app.models import Word, UserProgress, ChapterProgress, User
 from app.auth import get_current_user_optional
 from app.schemas import ChapterOut, WordOut, ProgressOut, ToggleReviewRequest, ToggleReviewResponse
 from app.routes.auth import init_user_chapters
+from app.algorithm import compute_mastery_percentage
 
 router = APIRouter(prefix="/chapters", tags=["Chapters & Lessons"])
 
-MASTERY_THRESHOLD_PERCENT = 70.0  # 70% star mastery in previous lesson unlocks next lesson
+MASTERY_THRESHOLD_PERCENT = 50.0  # Previous lesson must average ~3★ (Solidifying) to unlock the next
+
 
 def calculate_chapter_mastery(db: Session, lesson_number: int, user_id: int = 1) -> float:
     """
-    Computes chapter mastery percentage for a specific user:
-    (total stars earned) / (total words * 5) * 100.
+    Chapter mastery for one user: each word counts 0% at 1★ (or never studied)
+    up to 100% at 5★, averaged over every word in the lesson.
     """
-    words = db.query(Word.id).filter(Word.lesson_number == lesson_number).all()
-    if not words:
+    word_ids = [w[0] for w in db.query(Word.id).filter(Word.lesson_number == lesson_number).all()]
+    if not word_ids:
         return 0.0
+    stars = [
+        r[0] for r in db.query(UserProgress.star_rating).filter(
+            UserProgress.user_id == user_id,
+            UserProgress.word_id.in_(word_ids)
+        ).all()
+    ]
+    return compute_mastery_percentage(stars, len(word_ids))
 
-    word_ids = [w[0] for w in words]
-    total_stars = db.query(func.sum(UserProgress.star_rating)).filter(
-        UserProgress.user_id == user_id,
-        UserProgress.word_id.in_(word_ids)
-    ).scalar() or 0
 
-    max_possible_stars = len(word_ids) * 5
-    return round((total_stars / max_possible_stars) * 100, 1)
+def compute_lesson_states(db: Session, user_id: int) -> Dict[int, dict]:
+    """
+    Walks the 25 lessons in order and decides which are unlocked.
+
+    Rules:
+      - Lesson 1 is always unlocked.
+      - Lesson N unlocks once the closest earlier lesson *that has words* reaches the
+        mastery threshold. Lessons without vocabulary yet never block progression.
+      - Once unlocked, a lesson stays unlocked (stored in chapter_progress).
+    """
+    chapters = db.query(ChapterProgress).filter_by(user_id=user_id).order_by(ChapterProgress.lesson_number).all()
+    if not chapters:
+        init_user_chapters(db, user_id)
+        chapters = db.query(ChapterProgress).filter_by(user_id=user_id).order_by(ChapterProgress.lesson_number).all()
+
+    word_counts = dict(
+        db.query(Word.lesson_number, func.count(Word.id)).group_by(Word.lesson_number).all()
+    )
+
+    states: Dict[int, dict] = {}
+    gate_open = True           # whether the next lesson is allowed to unlock
+    prereq_lesson = None       # closest earlier lesson with words
+    prereq_mastery = None
+    now = datetime.now(timezone.utc)
+    changed = False
+
+    for chap in chapters:
+        n = chap.lesson_number
+        total = word_counts.get(n, 0)
+        mastery = calculate_chapter_mastery(db, n, user_id) if total else 0.0
+        can_unlock = (n == 1) or gate_open
+
+        if can_unlock and not chap.is_unlocked:
+            chap.is_unlocked = True
+            chap.unlocked_at = now
+            changed = True
+
+        states[n] = {
+            "chapter": chap,
+            "total_words": total,
+            "mastery": mastery,
+            "can_unlock": can_unlock,
+            "prereq_lesson": prereq_lesson,
+            "prereq_mastery": prereq_mastery,
+        }
+
+        if total > 0:
+            gate_open = chap.is_unlocked and mastery >= MASTERY_THRESHOLD_PERCENT
+            prereq_lesson = n
+            prereq_mastery = mastery
+        else:
+            # Empty lessons pass the gate through unchanged
+            gate_open = gate_open and chap.is_unlocked
+
+    if changed:
+        db.commit()
+    return states
+
+
+def ensure_lesson_unlocked(db: Session, user_id: int, lesson_number: int) -> ChapterProgress:
+    states = compute_lesson_states(db, user_id)
+    st = states.get(lesson_number)
+    if not st:
+        raise HTTPException(status_code=404, detail="Chapter not found.")
+    chap = st["chapter"]
+    if not chap.is_unlocked:
+        prereq = st["prereq_lesson"] or (lesson_number - 1)
+        current = st["prereq_mastery"] or 0.0
+        raise HTTPException(
+            status_code=403,
+            detail=f"Lesson {lesson_number} is locked! Bring Lesson {prereq} to at least {int(MASTERY_THRESHOLD_PERCENT)}% mastery first (current: {current}%)."
+        )
+    return chap
 
 
 @router.get("", response_model=List[ChapterOut])
@@ -38,56 +113,34 @@ def list_chapters(
     db: Session = Depends(get_db)
 ):
     """
-    Lists all 25 Minna no Nihongo chapters with AHA Lab style progression:
-    Lesson 1 unlocked by default; Lesson N unlocks once Lesson N-1 reaches 70% mastery.
+    Lists all 25 Minna no Nihongo chapters with progression state.
     """
-    chapters = db.query(ChapterProgress).filter_by(user_id=user.id).order_by(ChapterProgress.lesson_number).all()
-    if not chapters:
-        init_user_chapters(db, user.id)
-        chapters = db.query(ChapterProgress).filter_by(user_id=user.id).order_by(ChapterProgress.lesson_number).all()
+    states = compute_lesson_states(db, user.id)
 
-    # Precompute masteries to evaluate progression
-    masteries = {}
-    for chap in chapters:
-        masteries[chap.lesson_number] = calculate_chapter_mastery(db, chap.lesson_number, user_id=user.id)
+    in_review_counts = dict(
+        db.query(Word.lesson_number, func.count(UserProgress.id)).join(
+            UserProgress, UserProgress.word_id == Word.id
+        ).filter(
+            UserProgress.user_id == user.id,
+            UserProgress.is_in_review == True
+        ).group_by(Word.lesson_number).all()
+    )
 
     out = []
-    now = datetime.now(timezone.utc)
-    for chap in chapters:
-        words = db.query(Word).filter(Word.lesson_number == chap.lesson_number).all()
-        total_words = len(words)
-        
-        words_in_review = 0
-        if total_words > 0:
-            word_ids = [w.id for w in words]
-            words_in_review = db.query(UserProgress).filter(
-                UserProgress.user_id == user.id,
-                UserProgress.word_id.in_(word_ids),
-                UserProgress.is_in_review == True
-            ).count()
-
-        mastery_pct = masteries[chap.lesson_number]
-        prev_mastery = masteries.get(chap.lesson_number - 1, 100.0) if chap.lesson_number > 1 else None
-
-        # Check progression: Lesson 1 always unlocked; Lesson N unlocked if Lesson N-1 >= 70%
-        can_unlock = (chap.lesson_number == 1) or (prev_mastery is not None and prev_mastery >= MASTERY_THRESHOLD_PERCENT)
-        
-        if can_unlock and not chap.is_unlocked:
-            chap.is_unlocked = True
-            chap.unlocked_at = now
-            db.commit()
-
+    for n, st in states.items():
+        chap = st["chapter"]
         out.append(ChapterOut(
-            lesson_number=chap.lesson_number,
+            lesson_number=n,
             title=chap.title,
             description=chap.description,
             is_unlocked=chap.is_unlocked,
-            total_words=total_words,
-            words_in_review=words_in_review,
-            mastery_percentage=mastery_pct,
-            can_unlock=can_unlock,
+            total_words=st["total_words"],
+            words_in_review=in_review_counts.get(n, 0),
+            mastery_percentage=st["mastery"],
+            can_unlock=st["can_unlock"],
             required_mastery=MASTERY_THRESHOLD_PERCENT,
-            prev_lesson_mastery=prev_mastery
+            prev_lesson_mastery=st["prereq_mastery"],
+            prerequisite_lesson=st["prereq_lesson"]
         ))
     return out
 
@@ -101,23 +154,7 @@ def get_chapter_words(
     """
     Returns all vocabulary words for a given lesson, populated with the current user's progress.
     """
-    chap = db.query(ChapterProgress).filter_by(user_id=user.id, lesson_number=lesson_number).first()
-    if not chap:
-        chap = db.query(ChapterProgress).filter_by(lesson_number=lesson_number).first()
-    if not chap:
-        raise HTTPException(status_code=404, detail="Chapter not found.")
-
-    if lesson_number > 1 and not chap.is_unlocked:
-        prev_mastery = calculate_chapter_mastery(db, lesson_number - 1, user_id=user.id)
-        if prev_mastery >= MASTERY_THRESHOLD_PERCENT:
-            chap.is_unlocked = True
-            chap.unlocked_at = datetime.now(timezone.utc)
-            db.commit()
-        else:
-            raise HTTPException(
-                status_code=403,
-                detail=f"Lesson {lesson_number} is locked! Master Lesson {lesson_number - 1} to at least {int(MASTERY_THRESHOLD_PERCENT)}% to unlock."
-            )
+    ensure_lesson_unlocked(db, user.id, lesson_number)
 
     words = db.query(Word).filter(Word.lesson_number == lesson_number).order_by(Word.id).all()
     out = []
@@ -164,27 +201,14 @@ def add_all_chapter_words_to_review(
     """
     Batch adds all words from this chapter into the active review queue for this user.
     """
-    chap = db.query(ChapterProgress).filter_by(user_id=user.id, lesson_number=lesson_number).first()
+    ensure_lesson_unlocked(db, user.id, lesson_number)
     now = datetime.now(timezone.utc)
-    if not chap:
-        chap = ChapterProgress(user_id=user.id, lesson_number=lesson_number, title=f"Lesson {lesson_number}", is_unlocked=(lesson_number == 1), unlocked_at=now if lesson_number == 1 else None)
-        db.add(chap)
-        db.flush()
-
-    if lesson_number > 1 and not chap.is_unlocked:
-        prev_mastery = calculate_chapter_mastery(db, lesson_number - 1, user_id=user.id)
-        if prev_mastery < MASTERY_THRESHOLD_PERCENT:
-            raise HTTPException(
-                status_code=403,
-                detail=f"Lesson {lesson_number} is locked! Master Lesson {lesson_number - 1} to at least {int(MASTERY_THRESHOLD_PERCENT)}% first (Current: {prev_mastery}%)."
-            )
-        chap.is_unlocked = True
-        chap.unlocked_at = now
 
     words = db.query(Word.id).filter(Word.lesson_number == lesson_number).all()
     word_ids = [w[0] for w in words]
     if not word_ids:
-        return {"status": "ok", "added_count": 0}
+        return {"status": "ok", "lesson_number": lesson_number, "added_count": 0,
+                "message": f"Lesson {lesson_number} has no vocabulary yet."}
 
     added_count = 0
     for wid in word_ids:
@@ -193,7 +217,7 @@ def add_all_chapter_words_to_review(
             up = UserProgress(user_id=user.id, word_id=wid, star_rating=1, is_in_review=True, learned_at=now, next_review_due=now)
             db.add(up)
             added_count += 1
-        else:
+        elif not up.is_in_review:
             up.is_in_review = True
             if not up.learned_at:
                 up.learned_at = now
@@ -202,7 +226,12 @@ def add_all_chapter_words_to_review(
             added_count += 1
 
     db.commit()
-    return {"status": "ok", "lesson_number": lesson_number, "added_count": added_count}
+    return {
+        "status": "ok",
+        "lesson_number": lesson_number,
+        "added_count": added_count,
+        "message": f"Added {added_count} new words from Lesson {lesson_number} to your review queue!"
+    }
 
 
 @router.post("/toggle-review", response_model=ToggleReviewResponse)
@@ -221,13 +250,16 @@ def toggle_word_review(
             word_id=payload.word_id,
             star_rating=1,
             is_in_review=payload.is_in_review,
-            learned_at=datetime.now(timezone.utc) if payload.is_in_review else None
+            learned_at=datetime.now(timezone.utc) if payload.is_in_review else None,
+            next_review_due=datetime.now(timezone.utc) if payload.is_in_review else None
         )
         db.add(progress)
     else:
         progress.is_in_review = payload.is_in_review
         if payload.is_in_review and not progress.learned_at:
             progress.learned_at = datetime.now(timezone.utc)
+        if payload.is_in_review and progress.next_review_due is None:
+            progress.next_review_due = datetime.now(timezone.utc)
 
     db.commit()
     status_str = "added to review" if payload.is_in_review else "removed from review"
@@ -245,26 +277,23 @@ def check_and_unlock_next_chapter(
     db: Session = Depends(get_db)
 ):
     """
-    Checks if chapter has met the 75% mastery threshold and unlocks the next chapter for this user.
+    Checks if chapter has met the mastery threshold and unlocks the next chapter for this user.
     """
+    before = {
+        c.lesson_number: c.is_unlocked
+        for c in db.query(ChapterProgress).filter_by(user_id=user.id).all()
+    }
+    states = compute_lesson_states(db, user.id)
     mastery_pct = calculate_chapter_mastery(db, lesson_number, user_id=user.id)
-    next_lesson_number = lesson_number + 1
+    next_state = states.get(lesson_number + 1)
+    if not next_state:
+        return {"status": "no_next_chapter", "current_lesson": lesson_number, "mastery_percentage": mastery_pct}
 
-    next_chap = db.query(ChapterProgress).filter_by(user_id=user.id, lesson_number=next_lesson_number).first()
-    if not next_chap:
-        return {"status": "no_next_chapter", "mastery_percentage": mastery_pct}
-
-    unlocked_now = False
-    if mastery_pct >= MASTERY_THRESHOLD_PERCENT and not next_chap.is_unlocked:
-        next_chap.is_unlocked = True
-        next_chap.unlocked_at = datetime.now(timezone.utc)
-        db.commit()
-        unlocked_now = True
-
+    next_unlocked = next_state["chapter"].is_unlocked
     return {
         "current_lesson": lesson_number,
         "mastery_percentage": mastery_pct,
         "threshold_required": MASTERY_THRESHOLD_PERCENT,
-        "next_lesson_unlocked": next_chap.is_unlocked,
-        "newly_unlocked": unlocked_now
+        "next_lesson_unlocked": next_unlocked,
+        "newly_unlocked": next_unlocked and not before.get(lesson_number + 1, False)
     }

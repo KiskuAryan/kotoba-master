@@ -34,9 +34,23 @@ CHAPTER_METADATA = [
     (25, "Lesson 25: Hypothetical & Concessive", "仮定・逆接 (〜たら、〜ても)")
 ]
 
+from sqlalchemy import text
+
 def init_db():
-    """Create all tables."""
+    """Create all tables and run safe column migrations."""
     Base.metadata.create_all(bind=engine)
+    with engine.connect() as conn:
+        for table, col_name, col_type, default_val in [
+            ("user_settings", "onboarding_completed", "BOOLEAN", "0"),
+            ("user_settings", "preferred_level", "VARCHAR(10)", "'N5'"),
+            ("user_settings", "daily_new_words", "INTEGER", "10"),
+            ("words", "core_rank", "INTEGER", "NULL"),
+        ]:
+            try:
+                conn.execute(text(f"ALTER TABLE {table} ADD COLUMN {col_name} {col_type} DEFAULT {default_val}"))
+                conn.commit()
+            except Exception:
+                conn.rollback()
 
 def seed_chapters(db: Session, user_id: int = 1) -> int:
     """Initialize all 25 Minna no Nihongo chapters for the given user. Chapter 1 is unlocked by default."""

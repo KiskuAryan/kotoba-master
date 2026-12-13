@@ -1,0 +1,185 @@
+@deck core-adjectives | Describing Words | 形容詞 | 🎨 | N5 | i- and na-adjectives to describe people, places, things and feelings.
+|大きい|おおきい|big|i-adjective|N5|大きい家に住みたいです。|I want to live in a big house.
+|小さい|ちいさい|small|i-adjective|N5|小さい犬が好きです。|I like small dogs.
+|新しい|あたらしい|new|i-adjective|N5|新しい靴を買いました。|I bought new shoes.
+|古い|ふるい|old (things)|i-adjective|N5|この建物は古いです。|This building is old.
+|いい|いい|good|i-adjective|N5|今日はいい天気です。|It's nice weather today.
+|悪い|わるい|bad|i-adjective|N5|天気が悪いです。|The weather is bad.
+|長い|ながい|long|i-adjective|N5|この川は長いです。|This river is long.
+|短い|みじかい|short (length)|i-adjective|N5|夏休みは短いです。|Summer vacation is short.
+|低い|ひくい|low; short (height)|i-adjective|N5|この椅子は低いです。|This chair is low.
+|広い|ひろい|wide; spacious|i-adjective|N5|この部屋は広いです。|This room is spacious.
+|狭い|せまい|narrow; cramped|i-adjective|N5|私のアパートは狭いです。|My apartment is cramped.
+|近い|ちかい|near; close|i-adjective|N5|駅は家から近いです。|The station is close to my house.
+|重い|おもい|heavy|i-adjective|N5|このかばんは重いです。|This bag is heavy.
+|軽い|かるい|light (weight)|i-adjective|N5|このパソコンは軽いです。|This computer is light.
+|早い|はやい|early|i-adjective|N5|朝早い時間に出かけます。|I go out early in the morning.
+|速い|はやい|fast|i-adjective|N5|新幹線は速いです。|The bullet train is fast.
+|遅い|おそい|late; slow|i-adjective|N5|もう遅いから帰りましょう。|It's late, let's go home.
+|明るい|あかるい|bright; cheerful|i-adjective|N5|この部屋は明るいです。|This room is bright.
+|暗い|くらい|dark; gloomy|i-adjective|N5|外はもう暗いです。|It's already dark outside.
+|強い|つよい|strong|i-adjective|N5|風が強いです。|The wind is strong.
+|弱い|よわい|weak|i-adjective|N5|私はお酒に弱いです。|I can't hold my liquor.
+|難しい|むずかしい|difficult|i-adjective|N5|漢字は難しいです。|Kanji are difficult.
+|易しい|やさしい|easy; simple|i-adjective|N5|この本は易しいです。|This book is easy.
+|優しい|やさしい|kind; gentle|i-adjective|N5|彼女はとても優しいです。|She is very kind.
+|面白い|おもしろい|interesting; funny|i-adjective|N5|この映画は面白いです。|This movie is interesting.
+|つまらない|つまらない|boring|i-adjective|N5|その番組はつまらないです。|That program is boring.
+|楽しい|たのしい|fun; enjoyable|i-adjective|N5|旅行は楽しかったです。|The trip was fun.
+|忙しい|いそがしい|busy|i-adjective|N5|今週は忙しいです。|I'm busy this week.
+|可愛い|かわいい|cute|i-adjective|N5|この猫は可愛いです。|This cat is cute.
+|若い|わかい|young|i-adjective|N5|先生は若いです。|The teacher is young.
+|汚い|きたない|dirty|i-adjective|N5|部屋が汚いです。|The room is dirty.
+|うるさい|うるさい|noisy; annoying|i-adjective|N5|隣の部屋がうるさいです。|The next room is noisy.
+|危ない|あぶない|dangerous|i-adjective|N5|危ないですから気をつけて。|It's dangerous, so be careful.
+|太い|ふとい|thick; fat|i-adjective|N5|太いペンで書いてください。|Please write with a thick pen.
+|細い|ほそい|thin; slender|i-adjective|N5|この道は細いです。|This road is narrow.
+|厚い|あつい|thick (books, etc.)|i-adjective|N5|厚い辞書を買いました。|I bought a thick dictionary.
+|薄い|うすい|thin; weak (taste)|i-adjective|N5|このお茶は薄いです。|This tea is weak.
+|丸い|まるい|round|i-adjective|N5|丸いテーブルを買いました。|I bought a round table.
+|すごい|すごい|amazing; great|i-adjective|N4|すごいですね。|That's amazing!
+|嬉しい|うれしい|happy; glad|i-adjective|N4|会えて嬉しいです。|I'm glad to see you.
+|悲しい|かなしい|sad|i-adjective|N4|その映画は悲しかったです。|That movie was sad.
+|寂しい|さびしい|lonely|i-adjective|N4|一人で寂しいです。|I'm lonely by myself.
+|恥ずかしい|はずかしい|embarrassing; shy|i-adjective|N4|人前で話すのは恥ずかしいです。|Speaking in public is embarrassing.
+|怖い|こわい|scary; afraid|i-adjective|N4|地震が怖いです。|I'm afraid of earthquakes.
+|正しい|ただしい|correct|i-adjective|N4|正しい答えを選んでください。|Please choose the correct answer.
+|珍しい|めずらしい|rare; unusual|i-adjective|N4|珍しい鳥を見ました。|I saw a rare bird.
+|細かい|こまかい|small; detailed|i-adjective|N4|細かいお金がありません。|I don't have small change.
+|厳しい|きびしい|strict; severe|i-adjective|N4|父は厳しいです。|My father is strict.
+|素晴らしい|すばらしい|wonderful|i-adjective|N4|素晴らしい景色です。|It's a wonderful view.
+|ひどい|ひどい|terrible; cruel|i-adjective|N4|ひどい雨ですね。|What terrible rain.
+|きれい|きれい|pretty; clean|na-adjective|N5|この部屋はきれいです。|This room is clean.
+|静か|しずか|quiet|na-adjective|N5|図書館は静かです。|The library is quiet.
+|賑やか|にぎやか|lively; bustling|na-adjective|N5|この通りは賑やかです。|This street is lively.
+|有名|ゆうめい|famous|na-adjective|N5|この店は有名です。|This shop is famous.
+|親切|しんせつ|kind; helpful|na-adjective|N5|日本人は親切です。|Japanese people are kind.
+|便利|べんり|convenient|na-adjective|N5|地下鉄は便利です。|The subway is convenient.
+|不便|ふべん|inconvenient|na-adjective|N5|この町は少し不便です。|This town is a bit inconvenient.
+|好き|すき|liked; to like|na-adjective|N5|日本料理が好きです。|I like Japanese food.
+|嫌い|きらい|disliked; to hate|na-adjective|N5|虫が嫌いです。|I hate bugs.
+|大好き|だいすき|love; really like|na-adjective|N5|猫が大好きです。|I love cats.
+|上手|じょうず|skillful; good at|na-adjective|N5|歌が上手ですね。|You're good at singing.
+|下手|へた|unskillful; bad at|na-adjective|N5|私は料理が下手です。|I'm bad at cooking.
+|得意|とくい|strong point; good at|na-adjective|N4|数学が得意です。|I'm good at math.
+|苦手|にがて|weak point; not good at|na-adjective|N4|辛い物が苦手です。|I'm not good with spicy food.
+|大切|たいせつ|important; precious|na-adjective|N5|家族は大切です。|Family is important.
+|大事|だいじ|important|na-adjective|N4|大事な話があります。|I have something important to tell you.
+|大変|たいへん|tough; terrible; very|na-adjective|N5|仕事は大変です。|Work is tough.
+|簡単|かんたん|easy; simple|na-adjective|N4|この問題は簡単です。|This problem is easy.
+|丈夫|じょうぶ|sturdy; healthy|na-adjective|N5|このかばんは丈夫です。|This bag is sturdy.
+|安全|あんぜん|safe|na-adjective|N4|日本は安全な国です。|Japan is a safe country.
+|危険|きけん|dangerous|na-adjective|N4|この川で泳ぐのは危険です。|Swimming in this river is dangerous.
+|自由|じゆう|free (freedom)|na-adjective|N4|週末は自由な時間があります。|I have free time on weekends.
+|特別|とくべつ|special|na-adjective|N4|今日は特別な日です。|Today is a special day.
+|必要|ひつよう|necessary|na-adjective|N4|パスポートが必要です。|A passport is necessary.
+|無理|むり|impossible; unreasonable|na-adjective|N4|無理をしないでください。|Please don't overdo it.
+|残念|ざんねん|unfortunate; too bad|na-adjective|N4|行けなくて残念です。|It's too bad I can't go.
+|十分|じゅうぶん|enough|na-adjective|N4|時間は十分あります。|There's enough time.
+|色々|いろいろ|various|na-adjective|N5|色々な国に行きました。|I've been to various countries.
+|同じ|おなじ|same|na-adjective|N5|私たちは同じクラスです。|We are in the same class.
+|変|へん|strange; weird|na-adjective|N4|変な音がします。|There's a strange sound.
+|楽|らく|easy; comfortable|na-adjective|N4|この椅子は楽です。|This chair is comfortable.
+|素敵|すてき|lovely; nice|na-adjective|N4|素敵な服ですね。|What lovely clothes.
+|真面目|まじめ|serious; diligent|na-adjective|N4|彼は真面目な学生です。|He is a diligent student.
+|熱心|ねっしん|enthusiastic|na-adjective|N4|彼女は熱心に勉強しています。|She studies enthusiastically.
+|丁寧|ていねい|polite; careful|na-adjective|N4|丁寧に書いてください。|Please write carefully.
+
+@deck core-adverbs | Adverbs & Connectors | 副詞・接続詞 | 🔗 | N5 | Very, often, maybe, but, so: the words that make speech flow naturally.
+|とても|とても|very|adverb|N5|このケーキはとてもおいしいです。|This cake is very delicious.
+|あまり|あまり|not very (with negative)|adverb|N5|あまり時間がありません。|I don't have much time.
+|全然|ぜんぜん|not at all (with negative)|adverb|N5|全然わかりません。|I don't understand at all.
+|よく|よく|often; well|adverb|N5|よく映画を見ます。|I often watch movies.
+|たいてい|たいてい|usually|adverb|N5|たいてい七時に起きます。|I usually get up at seven.
+|たまに|たまに|occasionally|adverb|N4|たまに外食します。|I eat out occasionally.
+|もっと|もっと|more|adverb|N5|もっとゆっくり話してください。|Please speak more slowly.
+|一番|いちばん|most; number one|adverb|N5|一番好きな食べ物は寿司です。|My favorite food is sushi.
+|ゆっくり|ゆっくり|slowly; leisurely|adverb|N5|ゆっくり休んでください。|Please rest well.
+|一緒に|いっしょに|together|adverb|N5|一緒に行きましょう。|Let's go together.
+|また|また|again; also|adverb|N5|また来てください。|Please come again.
+|もう一度|もういちど|once more|adverb|N5|もう一度お願いします。|Once more, please.
+|まっすぐ|まっすぐ|straight|adverb|N5|まっすぐ家に帰ります。|I'm going straight home.
+|多分|たぶん|probably; maybe|adverb|N5|多分明日は雨でしょう。|It will probably rain tomorrow.
+|きっと|きっと|surely|adverb|N4|きっと大丈夫です。|I'm sure it'll be fine.
+|もちろん|もちろん|of course|adverb|N4|もちろんいいですよ。|Of course, that's fine.
+|本当に|ほんとうに|really; truly|adverb|N5|本当にありがとうございます。|Thank you so much.
+|ちょうど|ちょうど|exactly; just|adverb|N5|ちょうど十二時です。|It's exactly twelve o'clock.
+|だんだん|だんだん|gradually|adverb|N5|だんだん寒くなります。|It's gradually getting colder.
+|やっと|やっと|finally; at last|adverb|N4|やっと宿題が終わりました。|I finally finished my homework.
+|なかなか|なかなか|quite; not easily|adverb|N4|なかなか上手ですね。|You're quite good.
+|ずっと|ずっと|all along; much more|adverb|N4|ずっと待っていました。|I've been waiting all this time.
+|ほとんど|ほとんど|almost; mostly|adverb|N4|宿題はほとんど終わりました。|My homework is almost done.
+|必ず|かならず|without fail|adverb|N4|必ず連絡します。|I'll contact you without fail.
+|特に|とくに|especially|adverb|N4|特に問題はありません。|There's no particular problem.
+|急に|きゅうに|suddenly|adverb|N4|急に雨が降ってきました。|It suddenly started to rain.
+|初めて|はじめて|for the first time|adverb|N5|初めて日本に来ました。|I came to Japan for the first time.
+|先に|さきに|ahead; first|adverb|N4|お先に失礼します。|Excuse me for leaving first.
+|一生懸命|いっしょうけんめい|with all one's effort|adverb|N4|一生懸命勉強しました。|I studied as hard as I could.
+|しっかり|しっかり|firmly; properly|adverb|N4|しっかり休んでください。|Please rest properly.
+|はっきり|はっきり|clearly|adverb|N4|はっきり言ってください。|Please say it clearly.
+|そろそろ|そろそろ|soon; it's about time|adverb|N4|そろそろ帰りましょう。|It's about time we went home.
+|さっき|さっき|a little while ago|adverb|N4|さっき駅に着きました。|I arrived at the station a moment ago.
+|後で|あとで|later|adverb|N5|後でメールします。|I'll email you later.
+|まず|まず|first of all|adverb|N4|まず手を洗ってください。|First, please wash your hands.
+|でも|でも|but; however|conjunction|N5|行きたいです。でも、時間がありません。|I want to go. But I don't have time.
+|しかし|しかし|however|conjunction|N4|しかし、それは難しいです。|However, that is difficult.
+|そして|そして|and then; and|conjunction|N5|朝ご飯を食べました。そして、学校へ行きました。|I ate breakfast. Then I went to school.
+|それから|それから|after that|conjunction|N5|買い物をして、それから映画を見ました。|I went shopping, and after that I watched a movie.
+|だから|だから|so; therefore|conjunction|N5|雨です。だから、家にいます。|It's raining. So I'm staying home.
+|それで|それで|and so; then|conjunction|N4|それで、どうなりましたか。|And then what happened?
+|じゃあ|じゃあ|well then|conjunction|N5|じゃあ、また明日。|Well then, see you tomorrow.
+|では|では|well then (formal)|conjunction|N5|では、始めましょう。|Well then, let's begin.
+|例えば|たとえば|for example|adverb|N4|例えば、寿司や天ぷらが好きです。|For example, I like sushi and tempura.
+|もし|もし|if|adverb|N4|もし雨なら、行きません。|If it rains, I won't go.
+|～から|～から|because; from|particle|N5|暑いから窓を開けます。|It's hot, so I'll open the window.
+|～けど|～けど|but; although|particle|N5|高いけど、買います。|It's expensive, but I'll buy it.
+|～ので|～ので|because (polite)|particle|N4|病気なので休みます。|I'm sick, so I'll take the day off.
+|～ながら|～ながら|while doing|particle|N4|音楽を聞きながら勉強します。|I study while listening to music.
+|～たい|～たい|want to (do)|suffix|N5|日本に行きたいです。|I want to go to Japan.
+|～方|～かた|way of doing|suffix|N4|漢字の読み方を教えてください。|Please teach me how to read the kanji.
+|～すぎる|～すぎる|too much|suffix|N4|食べすぎました。|I ate too much.
+|～やすい|～やすい|easy to (do)|suffix|N4|このペンは書きやすいです。|This pen is easy to write with.
+|～にくい|～にくい|hard to (do)|suffix|N4|この漢字は覚えにくいです。|This kanji is hard to remember.
+|～さん|～さん|Mr./Ms. (polite suffix)|suffix|N5|田中さんはいますか。|Is Mr. Tanaka here?
+
+@deck core-social | Feelings & Social Life | 気持ち・人付き合い | 💬 | N4 | Emotions, relationships, opinions and keeping a conversation going.
+|気持ち|きもち|feeling|noun|N4|気持ちがいいです。|It feels good.
+|愛|あい|love|noun|N4|家族への愛は大切です。|Love for family is important.
+|夢|ゆめ|dream|noun|N4|私の夢は医者になることです。|My dream is to become a doctor.
+|話|はなし|story; talk|noun|N5|面白い話を聞きました。|I heard an interesting story.
+|会話|かいわ|conversation|noun|N4|日本語の会話を練習します。|I practice Japanese conversation.
+|意見|いけん|opinion|noun|N4|あなたの意見を聞かせてください。|Please tell me your opinion.
+|理由|りゆう|reason|noun|N4|遅れた理由を説明してください。|Please explain why you were late.
+|関係|かんけい|relationship; connection|noun|N4|二人はどんな関係ですか。|What's the relationship between those two?
+|文化|ぶんか|culture|noun|N4|日本の文化を学びたいです。|I want to learn about Japanese culture.
+|習慣|しゅうかん|custom; habit|noun|N4|早起きの習慣があります。|I have a habit of getting up early.
+|経験|けいけん|experience|noun|N4|いい経験になりました。|It was a good experience.
+|お礼|おれい|thanks; gratitude gift|noun|N4|お礼を言いたいです。|I want to say thank you.
+|お祝い|おいわい|celebration; congratulatory gift|noun|N4|結婚のお祝いを送りました。|I sent a wedding gift.
+|プレゼント|プレゼント|present; gift|noun|N5|誕生日のプレゼントをもらいました。|I got a birthday present.
+|贈り物|おくりもの|gift|noun|N4|素敵な贈り物をありがとう。|Thank you for the lovely gift.
+|メール|メール|email; message|noun|N5|後でメールを送ります。|I'll send you an email later.
+|返事|へんじ|reply|noun|N4|すぐに返事をください。|Please reply soon.
+|挨拶|あいさつ|greeting|noun|N4|朝、近所の人に挨拶します。|I greet my neighbors in the morning.
+|冗談|じょうだん|joke|noun|N4|冗談を言わないでください。|Please don't joke around.
+|嘘|うそ|lie|noun|N4|嘘をつかないでください。|Please don't lie.
+|本当|ほんとう|truth; real|noun|N5|それは本当ですか。|Is that true?
+|秘密|ひみつ|secret|noun|N4|これは秘密です。|This is a secret.
+|喧嘩|けんか|quarrel; fight|noun|N4|兄と喧嘩しました。|I had a fight with my older brother.
+|仲がいい|なかがいい|to be on good terms|expression|N4|二人はとても仲がいいです。|Those two get along very well.
+|人気|にんき|popularity|noun|N4|この歌手は人気があります。|This singer is popular.
+|安心|あんしん|relief; peace of mind|noun|N4|それを聞いて安心しました。|I'm relieved to hear that.
+|感謝|かんしゃ|gratitude|noun|N4|皆さんに感謝しています。|I'm grateful to everyone.
+|楽しみ|たのしみ|looking forward to|noun|N4|旅行が楽しみです。|I'm looking forward to the trip.
+|びっくり|びっくり|surprised|adverb|N4|大きい音にびっくりしました。|I was startled by the loud noise.
+|がっかり|がっかり|disappointed|adverb|N4|試合に負けてがっかりしました。|I was disappointed we lost the match.
+|ほっとする|ほっとする|to feel relieved|verb|N4|試験が終わってほっとしました。|I was relieved the exam was over.
+|幸せ|しあわせ|happiness; happy|na-adjective|N4|毎日幸せです。|I'm happy every day.
+|心配な|しんぱいな|worried|na-adjective|N4|心配なことがあります。|There's something I'm worried about.
+|失礼|しつれい|rude; impolite|na-adjective|N4|それは失礼ですよ。|That's rude.
+|迷惑|めいわく|trouble; nuisance|noun|N4|ご迷惑をおかけしました。|Sorry for the trouble.
+|～と思う|～とおもう|I think that ~|expression|N4|いい考えだと思います。|I think it's a good idea.
+|そう思う|そうおもう|to think so|expression|N4|私もそう思います。|I think so too.
+|なるほど|なるほど|I see; indeed|expression|N4|なるほど、わかりました。|I see, I understand.
+|本当ですか|ほんとうですか|really?|expression|N5|え、本当ですか。|What, really?
+|いいですね|いいですね|that sounds good|expression|N5|週末に海？いいですね。|The beach this weekend? Sounds good.

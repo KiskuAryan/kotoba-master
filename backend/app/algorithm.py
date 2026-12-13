@@ -39,6 +39,19 @@ def derive_star_rating(interval_days: float, repetitions: int) -> int:
         return 5
 
 
+def compute_mastery_percentage(star_ratings, total_words: int) -> float:
+    """
+    Mastery % for a group of words (deck or lesson).
+    Each word contributes 0 (1★ / never studied) up to 1 (5★ mastered), so an
+    untouched deck reads 0% and a fully mastered one reads 100%.
+    Words with no progress row simply contribute 0.
+    """
+    if total_words <= 0:
+        return 0.0
+    earned = sum(max(0, int(s) - 1) for s in star_ratings)
+    return round((earned / (total_words * 4.0)) * 100, 1)
+
+
 def calculate_sm2_schedule(
     rating: str | int,
     current_reps: int = 0,

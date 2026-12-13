@@ -1,0 +1,153 @@
+@deck core-verbs-essential | Essential Verbs | 基本動詞 | 🏃 | N5 | The everyday action verbs you will use in almost every conversation.
+|行く|いく|to go|verb|N5|明日、学校へ行きます。|I'm going to school tomorrow.
+|来る|くる|to come|verb|N5|友達が家に来ます。|A friend is coming to my house.
+|帰る|かえる|to go home; to return|verb|N5|六時に家に帰ります。|I go home at six.
+|する|する|to do|verb|N5|週末は何をしますか。|What do you do on weekends?
+|ある|ある|to exist (things); to have|verb|N5|時間がありますか。|Do you have time?
+|いる|いる|to exist (people/animals); to be|verb|N5|教室に先生がいます。|The teacher is in the classroom.
+|なる|なる|to become|verb|N5|医者になりたいです。|I want to become a doctor.
+|見る|みる|to see; to watch|verb|N5|テレビを見ます。|I watch TV.
+|聞く|きく|to listen; to ask|verb|N5|音楽を聞きます。|I listen to music.
+|話す|はなす|to speak; to talk|verb|N5|日本語で話しましょう。|Let's talk in Japanese.
+|言う|いう|to say|verb|N5|もう一度言ってください。|Please say it once more.
+|読む|よむ|to read|verb|N5|毎日新聞を読みます。|I read the newspaper every day.
+|書く|かく|to write|verb|N5|手紙を書きます。|I write a letter.
+|会う|あう|to meet|verb|N5|駅で友達に会います。|I'm meeting a friend at the station.
+|待つ|まつ|to wait|verb|N5|ちょっと待ってください。|Please wait a moment.
+|持つ|もつ|to hold; to have|verb|N5|傘を持っていますか。|Do you have an umbrella?
+|使う|つかう|to use|verb|N5|このパソコンを使ってもいいですか。|May I use this computer?
+|入る|はいる|to enter|verb|N5|部屋に入ってください。|Please come into the room.
+|出る|でる|to leave; to go out|verb|N5|八時に家を出ます。|I leave home at eight.
+|出かける|でかける|to go out|verb|N5|日曜日は出かけます。|I go out on Sundays.
+|あげる|あげる|to give|verb|N5|友達にプレゼントをあげました。|I gave a present to a friend.
+|もらう|もらう|to receive|verb|N5|母から手紙をもらいました。|I received a letter from my mother.
+|くれる|くれる|to give (to me)|verb|N5|友達が本をくれました。|A friend gave me a book.
+|送る|おくる|to send|verb|N5|メールを送りました。|I sent an email.
+|開ける|あける|to open (something)|verb|N5|窓を開けてもいいですか。|May I open the window?
+|閉める|しめる|to close (something)|verb|N5|ドアを閉めてください。|Please close the door.
+|付ける|つける|to turn on; to attach|verb|N5|電気をつけてください。|Please turn on the light.
+|消す|けす|to turn off; to erase|verb|N5|テレビを消してください。|Please turn off the TV.
+|置く|おく|to put; to place|verb|N5|かばんをここに置いてください。|Please put your bag here.
+|取る|とる|to take; to pick up|verb|N5|塩を取ってください。|Please pass me the salt.
+|洗う|あらう|to wash|verb|N5|手を洗いましょう。|Let's wash our hands.
+|磨く|みがく|to brush; to polish|verb|N5|毎晩歯を磨きます。|I brush my teeth every night.
+|浴びる|あびる|to take (a shower)|verb|N5|朝シャワーを浴びます。|I take a shower in the morning.
+|立つ|たつ|to stand|verb|N5|立ってください。|Please stand up.
+|座る|すわる|to sit|verb|N5|ここに座ってもいいですか。|May I sit here?
+|呼ぶ|よぶ|to call; to invite|verb|N5|タクシーを呼びました。|I called a taxi.
+|見せる|みせる|to show|verb|N5|写真を見せてください。|Please show me the photo.
+|思う|おもう|to think|verb|N5|明日は雨だと思います。|I think it will rain tomorrow.
+|頼む|たのむ|to ask a favor; to order|verb|N4|友達に手伝いを頼みました。|I asked a friend for help.
+|手伝う|てつだう|to help|verb|N4|宿題を手伝ってください。|Please help me with my homework.
+|困る|こまる|to be in trouble|verb|N4|道がわからなくて困りました。|I was in trouble because I didn't know the way.
+|入れる|いれる|to put in|verb|N5|砂糖を入れますか。|Do you put sugar in?
+|出す|だす|to take out; to submit|verb|N5|宿題を出してください。|Please hand in your homework.
+|始まる|はじまる|to begin|verb|N5|映画は七時に始まります。|The movie starts at seven.
+|止まる|とまる|to stop|verb|N5|電車が止まりました。|The train stopped.
+|止める|とめる|to stop (something); to park|verb|N4|ここに車を止めないでください。|Please don't park here.
+|掛ける|かける|to hang; to call (phone)|verb|N5|友達に電話を掛けました。|I called a friend.
+|生まれる|うまれる|to be born|verb|N5|大阪で生まれました。|I was born in Osaka.
+|死ぬ|しぬ|to die|verb|N5|祖父は去年死にました。|My grandfather died last year.
+|結婚|けっこん|marriage|noun|N5|姉は来月結婚します。|My older sister is getting married next month.
+|知らせる|しらせる|to notify|verb|N4|結果を知らせてください。|Please let me know the result.
+|答える|こたえる|to answer|verb|N5|質問に答えてください。|Please answer the question.
+|並ぶ|ならぶ|to line up|verb|N5|店の前に人が並んでいます。|People are lined up in front of the shop.
+|押す|おす|to push; to press|verb|N5|このボタンを押してください。|Please press this button.
+|引く|ひく|to pull; to catch (a cold)|verb|N5|ドアを引いてください。|Please pull the door.
+|落とす|おとす|to drop|verb|N4|財布を落としました。|I dropped my wallet.
+|なくす|なくす|to lose|verb|N4|鍵をなくしました。|I lost my key.
+|探す|さがす|to look for|verb|N4|仕事を探しています。|I'm looking for a job.
+|見つける|みつける|to find|verb|N4|いいレストランを見つけました。|I found a good restaurant.
+|捨てる|すてる|to throw away|verb|N4|ゴミを捨ててください。|Please throw away the garbage.
+|拾う|ひろう|to pick up|verb|N4|道で財布を拾いました。|I picked up a wallet on the street.
+|飼う|かう|to keep (a pet)|verb|N4|犬を飼っています。|I have a dog.
+|登る|のぼる|to climb|verb|N5|富士山に登りました。|I climbed Mt. Fuji.
+|上がる|あがる|to go up; to rise|verb|N5|どうぞ、上がってください。|Please come in.
+|下がる|さがる|to go down; to fall|verb|N4|熱が下がりました。|My fever went down.
+|頑張る|がんばる|to do one's best|verb|N4|試験を頑張ってください。|Good luck on your exam.
+|笑う|わらう|to laugh; to smile|verb|N4|みんなが笑いました。|Everyone laughed.
+|泣く|なく|to cry|verb|N4|赤ちゃんが泣いています。|The baby is crying.
+|怒る|おこる|to get angry|verb|N4|先生が怒りました。|The teacher got angry.
+|弾く|ひく|to play (instrument)|verb|N5|ギターを弾きます。|I play the guitar.
+|貼る|はる|to stick; to paste|verb|N4|切手を貼ってください。|Please put a stamp on it.
+|飛ぶ|とぶ|to fly|verb|N5|鳥が空を飛んでいます。|Birds are flying in the sky.
+|住む|すむ|to live|verb|N5|どこに住んでいますか。|Where do you live?
+|吸う|すう|to smoke; to inhale|verb|N5|ここでたばこを吸わないでください。|Please don't smoke here.
+|働く|はたらく|to work|verb|N5|父は病院で働いています。|My father works at a hospital.
+|勤める|つとめる|to work for|verb|N4|貿易会社に勤めています。|I work for a trading company.
+|作る|つくる|to make|verb|N5|友達と料理を作りました。|I cooked with a friend.
+|運ぶ|はこぶ|to carry|verb|N4|荷物を運んでください。|Please carry the luggage.
+|集める|あつめる|to collect|verb|N4|切手を集めています。|I collect stamps.
+
+@deck core-verbs-more | More Useful Verbs | 便利な動詞 | 🔁 | N4 | Verbs for change, feelings, thinking and getting things done.
+|考える|かんがえる|to think about; to consider|verb|N4|よく考えてください。|Please think it over carefully.
+|決める|きめる|to decide|verb|N4|旅行の日を決めました。|I decided the date of the trip.
+|決まる|きまる|to be decided|verb|N4|会議の日が決まりました。|The meeting date has been decided.
+|続ける|つづける|to continue|verb|N4|日本語の勉強を続けます。|I'll keep studying Japanese.
+|続く|つづく|to go on; to last|verb|N4|雨が三日続いています。|It's been raining for three days.
+|変える|かえる|to change (something)|verb|N4|髪型を変えました。|I changed my hairstyle.
+|変わる|かわる|to change|verb|N4|町がずいぶん変わりました。|The town has changed a lot.
+|動く|うごく|to move; to work (machine)|verb|N4|この時計は動きません。|This clock doesn't work.
+|落ちる|おちる|to fall; to fail (exam)|verb|N4|木から葉が落ちました。|Leaves fell from the tree.
+|壊れる|こわれる|to break (intransitive)|verb|N4|パソコンが壊れました。|My computer broke.
+|壊す|こわす|to break (something)|verb|N4|弟がおもちゃを壊しました。|My little brother broke the toy.
+|直す|なおす|to fix; to correct|verb|N4|間違いを直してください。|Please correct the mistakes.
+|増える|ふえる|to increase|verb|N4|外国人の観光客が増えました。|Foreign tourists have increased.
+|減る|へる|to decrease|verb|N4|最近体重が減りました。|My weight has gone down recently.
+|育てる|そだてる|to raise; to grow|verb|N4|庭で野菜を育てています。|I'm growing vegetables in the garden.
+|植える|うえる|to plant|verb|N4|庭に花を植えました。|I planted flowers in the garden.
+|比べる|くらべる|to compare|verb|N4|二つの値段を比べます。|I compare the two prices.
+|届く|とどく|to arrive (delivery)|verb|N4|荷物が届きました。|The package arrived.
+|届ける|とどける|to deliver|verb|N4|この書類を部長に届けてください。|Please deliver this document to the manager.
+|迎える|むかえる|to meet; to welcome|verb|N4|駅まで迎えに行きます。|I'll come to meet you at the station.
+|見える|みえる|to be visible|verb|N4|ここから富士山が見えます。|You can see Mt. Fuji from here.
+|聞こえる|きこえる|to be audible|verb|N4|音楽が聞こえます。|I can hear music.
+|気がつく|きがつく|to notice|expression|N4|間違いに気がつきました。|I noticed the mistake.
+|心配|しんぱい|worry|noun|N4|心配しないでください。|Please don't worry.
+|用意|ようい|preparation|noun|N4|晩ご飯の用意ができました。|Dinner is ready.
+|案内する|あんないする|to guide; to show around|verb|N4|京都を案内しましょう。|Let me show you around Kyoto.
+|招待|しょうたい|invitation|noun|N4|パーティーに招待されました。|I was invited to a party.
+|誘う|さそう|to invite; to ask out|verb|N4|友達を映画に誘いました。|I invited a friend to a movie.
+|謝る|あやまる|to apologize|verb|N4|すぐに謝りました。|I apologized right away.
+|褒める|ほめる|to praise|verb|N4|先生に褒められました。|I was praised by the teacher.
+|叱る|しかる|to scold|verb|N4|母に叱られました。|I was scolded by my mother.
+|喜ぶ|よろこぶ|to be glad|verb|N4|母はプレゼントを喜びました。|My mother was happy with the present.
+|驚く|おどろく|to be surprised|verb|N4|ニュースを聞いて驚きました。|I was surprised to hear the news.
+|慣れる|なれる|to get used to|verb|N4|日本の生活に慣れました。|I've gotten used to life in Japan.
+|間違える|まちがえる|to make a mistake|verb|N4|名前を間違えました。|I got the name wrong.
+|失敗|しっぱい|failure; mistake|noun|N4|失敗しても大丈夫です。|It's okay to fail.
+|成功|せいこう|success|noun|N4|計画は成功しました。|The plan succeeded.
+|勝つ|かつ|to win|verb|N4|試合に勝ちました。|We won the match.
+|負ける|まける|to lose (a match)|verb|N4|試合に負けました。|We lost the match.
+|守る|まもる|to protect; to keep (a promise)|verb|N4|約束を守ってください。|Please keep your promise.
+|信じる|しんじる|to believe|verb|N4|あなたを信じています。|I believe in you.
+|伝える|つたえる|to convey; to tell|verb|N4|田中さんによろしく伝えてください。|Please give my regards to Mr. Tanaka.
+|話し合う|はなしあう|to discuss|verb|N4|みんなで話し合いましょう。|Let's discuss it together.
+|相談|そうだん|consultation; advice|noun|N4|先生に相談しました。|I consulted my teacher.
+|約束する|やくそくする|to promise|verb|N4|明日来ると約束しました。|I promised to come tomorrow.
+|予約する|よやくする|to make a reservation|verb|N4|レストランを予約しました。|I reserved a restaurant.
+|払い戻す|はらいもどす|to refund|verb|N4|切符を払い戻しました。|I got a refund for the ticket.
+|起こす|おこす|to wake (someone) up|verb|N4|七時に起こしてください。|Please wake me up at seven.
+|起こる|おこる|to happen|verb|N4|何が起こったのですか。|What happened?
+|寄る|よる|to drop by|verb|N4|帰りにスーパーに寄ります。|I'll drop by the supermarket on the way home.
+|通う|かよう|to commute; to attend regularly|verb|N4|毎日バスで学校に通っています。|I go to school by bus every day.
+|通る|とおる|to pass through|verb|N4|この道は車がたくさん通ります。|Lots of cars pass along this road.
+|片付く|かたづく|to be tidied|verb|N4|部屋が片付きました。|The room is tidy now.
+|空ける|あける|to empty; to make room|verb|N4|席を空けてください。|Please make room.
+|足す|たす|to add|verb|N4|塩を少し足してください。|Please add a little salt.
+|払い込む|はらいこむ|to pay in (deposit)|verb|N4|銀行で料金を払い込みました。|I paid the fee at the bank.
+|乾く|かわく|to dry|verb|N4|洗濯物が乾きました。|The laundry is dry.
+|濡れる|ぬれる|to get wet|verb|N4|雨で服が濡れました。|My clothes got wet in the rain.
+|沸く|わく|to boil|verb|N4|お湯が沸きました。|The water has boiled.
+|焼ける|やける|to be grilled; to burn|verb|N4|パンが焼けました。|The bread is baked.
+|冷える|ひえる|to get cold|verb|N4|ビールが冷えています。|The beer is chilled.
+|温める|あたためる|to warm up|verb|N4|スープを温めます。|I'll heat up the soup.
+|閉じる|とじる|to close (eyes, book)|verb|N4|目を閉じてください。|Please close your eyes.
+|隠す|かくす|to hide|verb|N4|プレゼントを隠しました。|I hid the present.
+|貸し出す|かしだす|to lend out|verb|N4|図書館は本を貸し出しています。|The library lends out books.
+|写す|うつす|to copy; to photograph|verb|N4|ノートを写させてください。|Please let me copy your notes.
+|残る|のこる|to remain|verb|N4|ケーキが少し残っています。|There's a little cake left.
+|残す|のこす|to leave behind|verb|N4|ご飯を残さないでください。|Please don't leave food uneaten.
+|すむ|すむ|to finish; to be settled|verb|N4|用事がすみました。|My errand is done.
+|向かう|むかう|to head toward|verb|N4|今、駅に向かっています。|I'm heading to the station now.
+|知り合う|しりあう|to get acquainted|verb|N4|大学で彼と知り合いました。|I got to know him at university.

@@ -26,7 +26,7 @@ export default function LandingPage({ onStartGuest, onOpenAuth, onExploreDecks }
       {/* Top Banner Bar */}
       <header className="border-b border-nobunaga-dark/15 px-6 py-4 flex items-center justify-between relative z-10 bg-nobunaga-cream/90 backdrop-blur-sm">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 bg-nobunaga-red text-white flex items-center justify-center font-display text-xl font-bold shadow-sm">
+          <div className="w-9 h-9 bg-nobunaga-red text-white flex items-center justify-center font-kanji text-xl font-bold shadow-sm">
             言
           </div>
           <div>
@@ -81,7 +81,7 @@ export default function LandingPage({ onStartGuest, onOpenAuth, onExploreDecks }
           </h2>
 
           <p className="text-slate-700 text-base sm:text-lg leading-relaxed max-w-xl font-medium">
-            Master over 1,000 essential JLPT N5 and N4 words with ironclad retention. Built with 
+            Master essential JLPT N5 and N4 vocabulary with ironclad retention. Built with 
             the SM-2 scheduling engine, intuitive 5-star mastery tiers, and context-rich AI mnemonics.
           </p>
 
@@ -112,7 +112,7 @@ export default function LandingPage({ onStartGuest, onOpenAuth, onExploreDecks }
             </div>
             <div className="flex items-center gap-2">
               <Award size={16} className="text-nobunaga-red" />
-              <span>14 Themed JLPT decks</span>
+              <span>Core 1000 daily-life words</span>
             </div>
           </div>
         </div>
@@ -262,13 +262,13 @@ export default function LandingPage({ onStartGuest, onOpenAuth, onExploreDecks }
               <div className="w-10 h-10 bg-nobunaga-red/10 border border-nobunaga-red/30 flex items-center justify-center text-nobunaga-red mb-4">
                 <Sparkles size={22} />
               </div>
-              <h3 className="font-display text-xl font-bold tracking-tight mb-2">14 Themed JLPT Decks</h3>
+              <h3 className="font-display text-xl font-bold tracking-tight mb-2">Core 1000 Daily Course</h3>
               <p className="text-sm text-slate-700 leading-relaxed">
-                Curated into thematic modules: Food & Dining, Daily Life, Travel, Office, Emotions, Nature, and more. Complete with AI sentence explanations and audio.
+                1,000+ everyday words for real conversation, in 20 themed decks: greetings, food, travel, work, feelings and more. Each comes with an example sentence and audio, a few new words a day.
               </p>
             </div>
             <div className="mt-4 pt-3 border-t border-slate-200 text-xs font-mono font-bold text-nobunaga-red">
-              JLPT N5 & N4 COMPLETE
+              10 NEW WORDS A DAY
             </div>
           </div>
         </div>

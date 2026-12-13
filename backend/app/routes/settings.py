@@ -3,7 +3,7 @@ from typing import Dict, Any
 from fastapi import APIRouter, Depends, Body, HTTPException, status
 from sqlalchemy.orm import Session
 from app.database import get_db
-from app.models import User, UserSettings, UserProgress, ReviewLog
+from app.models import User, UserSettings, UserProgress, ReviewLog, Word
 from app.auth import get_current_user_optional, get_current_user_required
 from app.schemas import UserSettingsOut, UserSettingsUpdate, MessageResponse
 
@@ -17,7 +17,7 @@ def get_user_settings(
     """Returns the current user's study and display settings."""
     settings = db.query(UserSettings).filter_by(user_id=user.id).first()
     if not settings:
-        settings = UserSettings(user_id=user.id, daily_goal=20, furigana_mode="always")
+        settings = UserSettings(user_id=user.id, daily_goal=20, furigana_mode="always", onboarding_completed=False, preferred_level="N5")
         db.add(settings)
         db.commit()
         db.refresh(settings)
@@ -31,7 +31,7 @@ def update_user_settings(
     user: User = Depends(get_current_user_optional),
     db: Session = Depends(get_db)
 ):
-    """Updates the user's daily study goal, furigana display, audio autoplay, or theme."""
+    """Updates the user's daily study goal, furigana display, audio autoplay, theme, or onboarding status."""
     settings = db.query(UserSettings).filter_by(user_id=user.id).first()
     if not settings:
         settings = UserSettings(user_id=user.id)
@@ -40,12 +40,23 @@ def update_user_settings(
     if payload.daily_goal is not None:
         settings.daily_goal = payload.daily_goal
     if payload.furigana_mode is not None:
-        if payload.furigana_mode in ("always", "hover", "off"):
-            settings.furigana_mode = payload.furigana_mode
+        mode = "off" if payload.furigana_mode == "never" else payload.furigana_mode
+        if mode not in ("always", "hover", "off"):
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="furigana_mode must be 'always', 'hover' or 'off'.")
+        settings.furigana_mode = mode
     if payload.audio_autoplay is not None:
         settings.audio_autoplay = payload.audio_autoplay
     if payload.theme is not None:
         settings.theme = payload.theme
+    if payload.onboarding_completed is not None:
+        settings.onboarding_completed = payload.onboarding_completed
+    if payload.preferred_level is not None:
+        level = payload.preferred_level.upper()
+        if level not in ("N5", "N4"):
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="preferred_level must be 'N5' or 'N4'.")
+        settings.preferred_level = level
+    if payload.daily_new_words is not None:
+        settings.daily_new_words = payload.daily_new_words
 
     db.commit()
     db.refresh(settings)
@@ -107,7 +118,10 @@ def export_user_data(
             "daily_goal": settings.daily_goal if settings else 20,
             "furigana_mode": settings.furigana_mode if settings else "always",
             "audio_autoplay": settings.audio_autoplay if settings else True,
-            "theme": settings.theme if settings else "dark"
+            "theme": settings.theme if settings else "dark",
+            "onboarding_completed": settings.onboarding_completed if settings else False,
+            "preferred_level": settings.preferred_level if settings else "N5",
+            "daily_new_words": settings.daily_new_words if settings else 10
         },
         "progress_count": len(progress_data),
         "review_logs_count": len(logs_data),
@@ -125,12 +139,30 @@ def import_user_data(
     """
     Restores learning progress from a valid Kotoba Master JSON backup file.
     """
+    if not isinstance(payload, dict) or not isinstance(payload.get("progress", []), list):
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="This file is not a Kotoba Master backup.")
+
     progress_items = payload.get("progress", [])
+    valid_word_ids = {row[0] for row in db.query(Word.id).all()}
     imported_count = 0
+    skipped_count = 0
+
+    def _parse_dt(value):
+        if not value:
+            return None
+        try:
+            dt = datetime.fromisoformat(value)
+            return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+        except (TypeError, ValueError):
+            return None
 
     for item in progress_items:
+        if not isinstance(item, dict):
+            skipped_count += 1
+            continue
         word_id = item.get("word_id")
-        if not word_id:
+        if word_id not in valid_word_ids:
+            skipped_count += 1
             continue
 
         prog = db.query(UserProgress).filter_by(user_id=user.id, word_id=word_id).first()
@@ -138,22 +170,28 @@ def import_user_data(
             prog = UserProgress(user_id=user.id, word_id=word_id)
             db.add(prog)
 
-        prog.is_in_review = item.get("is_in_review", True)
-        prog.star_rating = item.get("star_rating", 1)
-        prog.repetitions = item.get("repetitions", 0)
-        prog.interval_days = float(item.get("interval_days", 0.0))
-        prog.ease_factor = float(item.get("ease_factor", 2.5))
-        prog.streak = item.get("streak", 0)
-        prog.total_attempts = item.get("total_attempts", 0)
-        prog.correct_attempts = item.get("correct_attempts", 0)
+        try:
+            prog.is_in_review = bool(item.get("is_in_review", True))
+            prog.star_rating = min(5, max(1, int(item.get("star_rating", 1))))
+            prog.repetitions = max(0, int(item.get("repetitions", 0)))
+            prog.interval_days = max(0.0, float(item.get("interval_days", 0.0)))
+            prog.ease_factor = max(1.3, float(item.get("ease_factor", 2.5)))
+            prog.streak = max(0, int(item.get("streak", 0)))
+            prog.correct_streak = prog.streak
+            prog.total_attempts = max(0, int(item.get("total_attempts", 0)))
+            prog.correct_attempts = max(0, int(item.get("correct_attempts", 0)))
+        except (TypeError, ValueError):
+            skipped_count += 1
+            continue
         if item.get("user_notes"):
-            prog.user_notes = item.get("user_notes")
+            prog.user_notes = str(item.get("user_notes"))
 
-        if item.get("next_review_due"):
-            try:
-                prog.next_review_due = datetime.fromisoformat(item["next_review_due"])
-            except Exception:
-                pass
+        due = _parse_dt(item.get("next_review_due"))
+        if due:
+            prog.next_review_due = due
+        last = _parse_dt(item.get("last_reviewed_at"))
+        if last:
+            prog.last_reviewed_at = last
 
         imported_count += 1
 
@@ -164,15 +202,24 @@ def import_user_data(
         if not st:
             st = UserSettings(user_id=user.id)
             db.add(st)
-        if "daily_goal" in settings_data:
+        if isinstance(settings_data.get("daily_goal"), int) and 5 <= settings_data["daily_goal"] <= 100:
             st.daily_goal = settings_data["daily_goal"]
-        if "furigana_mode" in settings_data:
+        if settings_data.get("furigana_mode") in ("always", "hover", "off"):
             st.furigana_mode = settings_data["furigana_mode"]
+        if isinstance(settings_data.get("audio_autoplay"), bool):
+            st.audio_autoplay = settings_data["audio_autoplay"]
         if "theme" in settings_data:
             st.theme = settings_data["theme"]
+        if "onboarding_completed" in settings_data:
+            st.onboarding_completed = settings_data["onboarding_completed"]
+        if "preferred_level" in settings_data:
+            st.preferred_level = settings_data["preferred_level"]
+        if isinstance(settings_data.get("daily_new_words"), int) and 0 <= settings_data["daily_new_words"] <= 50:
+            st.daily_new_words = settings_data["daily_new_words"]
 
     db.commit()
     return MessageResponse(
-        message=f"Successfully imported progress for {imported_count} words!",
+        message=f"Successfully imported progress for {imported_count} words!"
+                + (f" ({skipped_count} entries skipped)" if skipped_count else ""),
         success=True
     )

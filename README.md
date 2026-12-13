@@ -4,13 +4,29 @@
 [![FastAPI](https://img.shields.io/badge/Backend-FastAPI-009688.svg?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![React](https://img.shields.io/badge/Frontend-React%20%2B%20Vite%20%2B%20Tailwind-61DAFB.svg?logo=react&logoColor=black)](https://vitejs.dev/)
 [![Algorithm](https://img.shields.io/badge/Algorithm-SuperMemo%20SM--2-crimson.svg)](#-sm-2-scheduling-engine)
-[![Tests](https://img.shields.io/badge/Tests-33%20Passing-brightgreen.svg)](#-running-the-automated-test-suite)
+[![Tests](https://img.shields.io/badge/Tests-60%20Passing-brightgreen.svg)](#-running-the-automated-test-suite)
 [![Docker](https://img.shields.io/badge/Docker-Multi--Stage%20Build-2496ED.svg?logo=docker&logoColor=white)](Dockerfile)
 [![JLPT](https://img.shields.io/badge/Target-JLPT%20N5%20%2F%20N4-ff69b4.svg)](#)
 
 ---
 
 ## 📌 Overview
+
+### 📚 Kotoba Core 1000: daily-life vocabulary course
+
+A built-in course of **1,033 everyday words** for real conversation (638 N5 + 395 N4), split into **20 themed decks**
+(greetings, people & family, numbers, time, food, home, places, transport, health, weather, school & work, shopping,
+hobbies, clothes, essential and useful verbs, adjectives, adverbs & connectors, feelings & social life).
+Every word has a reading, Hepburn romaji (generated from the kana), a meaning, a part of speech and an example sentence
+with translation.
+
+- **Daily Learn flow:** each day you meet a few new words (5 / 10 / 15 / 20, set in Settings) on intro cards with audio,
+  get a recap, and then they join the SM-2 review queue.
+- Words are introduced **N5 first, then N4**, mixing the decks so each day covers several topics.
+- The lists are plain text in `backend/app/data/core_vocab/*.txt` (`|kanji|kana|meaning|pos|level|example_ja|example_en`),
+  so they are easy to correct or extend. Seeding is idempotent and runs at startup; words that already existed are linked, not duplicated.
+- API: `GET /api/study/today`, `POST /api/study/add-new`.
+
 
 **Kotoba Master (言葉マスター)** is a Japanese vocabulary learning platform designed for learners tackling **JLPT N5 and N4**. Inspired by AHA Lab's kanji flashcard design, it replaces simple linear quizzes with a **SuperMemo SM-2 Spaced Repetition (SRS) due-date scheduling engine**, an intuitive **1–5 Star visual mastery tier**, and a bespoke Japanese historical design language.
 
@@ -23,10 +39,9 @@
  (0-click trial session)                 (JWT + Password Recovery)
             └──────────────────┬──────────────────┘
                                ▼
-        Onboarding (Fumayo Notebook Grid Paper & Mascot)
-         [ Level Select -> Daily Target -> First Deck ]
+        Onboarding (Level -> Daily Pace -> Learn or Add a Deck)
                                ▼
-            Dashboard (Due Queue, Streak, 5★ Breakdown)
+   Today's Plan (Step 1: Learn new Core words, Step 2: Review)
                                ▼
      Calm Review Session (3D Card Flip, 4 SM-2 Ratings, Audio)
                                ▼
@@ -161,7 +176,7 @@ source backend/venv/bin/activate
 # Install dependencies
 pip install -r backend/requirements.txt
 
-# Start backend server (auto-seeds 14 themed decks)
+# Start backend server (auto-seeds the themed decks and the Core 1000 course)
 PYTHONPATH=backend uvicorn app.main:app --reload --port 8000
 ```
 
@@ -228,10 +243,11 @@ backend/tests/test_algorithm.py .....                                    [ 15%]
 backend/tests/test_api.py ........                                       [ 39%]
 backend/tests/test_auth.py .....                                         [ 54%]
 backend/tests/test_database.py ...                                       [ 63%]
-backend/tests/test_new_api_endpoints.py ......                           [ 81%]
+backend/tests/test_new_api_endpoints.py ......                           [ 60%]
+backend/tests/test_revisions.py ..........                               [ 86%]
 backend/tests/test_sm2_scheduling.py ......                              [100%]
 
-======================== 33 passed in 5.09s =========================
+======================== 60 passed in 10.93s ========================
 ```
 
 ---

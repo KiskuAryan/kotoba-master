@@ -1,11 +1,11 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { createPortal } from 'react-dom';
-import { X, Plus, Volume2, Lock, AlertCircle } from 'lucide-react';
+import { X, Plus, Volume2, Lock, Check } from 'lucide-react';
 import { api } from '../api';
 import { useToast } from '../context/ToastContext';
 import { speakJapanese } from '../utils/audio';
 
-export default function DeckDetailModal({ deckId, lessonData, isOpen, onClose, onWordClick, onDeckQueued }) {
+export default function DeckDetailModal({ deckId, lessonData, isOpen, onClose, onWordClick, onDeckQueued, escapeDisabled = false, reloadKey = 0 }) {
   const [deck, setDeck] = useState(null);
   const [loading, setLoading] = useState(true);
   const [addingQueue, setAddingQueue] = useState(false);
@@ -20,7 +20,8 @@ export default function DeckDetailModal({ deckId, lessonData, isOpen, onClose, o
     document.body.style.overflow = 'hidden';
 
     const handleKeyDown = (e) => {
-      if (e.key === 'Escape') {
+      // When a word card is open on top, Escape should only close that card
+      if (e.key === 'Escape' && !escapeDisabled) {
         onClose();
       }
     };
@@ -30,7 +31,32 @@ export default function DeckDetailModal({ deckId, lessonData, isOpen, onClose, o
       document.body.style.overflow = originalOverflow;
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [isOpen, onClose]);
+  }, [isOpen, onClose, escapeDisabled]);
+
+  const loadDeck = useCallback(async (showSpinner = true) => {
+    setErrorMsg(null);
+    if (showSpinner) setLoading(true);
+    try {
+      if (lessonData) {
+        const words = await api.getChapterWords(lessonData.lesson_number);
+        setDeck({
+          id: `lesson-${lessonData.lesson_number}`,
+          title: lessonData.title,
+          japanese_title: lessonData.description || `第${lessonData.lesson_number}課`,
+          description: `Minna no Nihongo I • Lesson ${lessonData.lesson_number}`,
+          level: 'N5',
+          icon: '📖',
+          words: words || []
+        });
+      } else if (deckId) {
+        setDeck(await api.getDeckDetail(deckId));
+      }
+    } catch (err) {
+      setErrorMsg(err.message || 'Failed to load deck.');
+    } finally {
+      setLoading(false);
+    }
+  }, [deckId, lessonData]);
 
   useEffect(() => {
     if (!isOpen) {
@@ -38,38 +64,14 @@ export default function DeckDetailModal({ deckId, lessonData, isOpen, onClose, o
       setErrorMsg(null);
       return;
     }
+    loadDeck(true);
+  }, [isOpen, loadDeck]);
 
-    setErrorMsg(null);
-    if (lessonData) {
-      setLoading(true);
-      api.getChapterWords(lessonData.lesson_number)
-        .then((words) => {
-          setDeck({
-            id: `lesson-${lessonData.lesson_number}`,
-            title: lessonData.title,
-            japanese_title: lessonData.description || `第${lessonData.lesson_number}課`,
-            description: `Minna no Nihongo I • Lesson ${lessonData.lesson_number}`,
-            level: 'N5',
-            icon: '📖',
-            words: words || []
-          });
-        })
-        .catch((err) => {
-          setErrorMsg(err.message || 'Failed to load lesson words.');
-          showToast(err.message, 'error');
-        })
-        .finally(() => setLoading(false));
-    } else if (deckId) {
-      setLoading(true);
-      api.getDeckDetail(deckId)
-        .then((data) => setDeck(data))
-        .catch((err) => {
-          setErrorMsg(err.message || 'Failed to load deck.');
-          showToast(err.message, 'error');
-        })
-        .finally(() => setLoading(false));
-    }
-  }, [isOpen, deckId, lessonData, showToast]);
+  // Refresh quietly when a word inside this deck was changed (e.g. added to the queue)
+  useEffect(() => {
+    if (isOpen && reloadKey > 0) loadDeck(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [reloadKey]);
 
   if (!isOpen) return null;
 
@@ -83,6 +85,7 @@ export default function DeckDetailModal({ deckId, lessonData, isOpen, onClose, o
         const res = await api.addDeckToQueue(deckId);
         showToast(res.message || 'Deck added to review queue!', 'success');
       }
+      await loadDeck(false);
       onDeckQueued?.();
     } catch (err) {
       showToast(err.message, 'error');
@@ -93,117 +96,128 @@ export default function DeckDetailModal({ deckId, lessonData, isOpen, onClose, o
 
   const modalJSX = (
     <div
-      className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in"
+      className="modal-backdrop z-[9999]"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="relative w-full max-w-2xl bg-slate-900 border border-slate-700 rounded-3xl p-6 sm:p-8 shadow-2xl text-slate-100 max-h-[85vh] flex flex-col my-auto">
-        {/* Close Button */}
-        <button
-          type="button"
-          onClick={onClose}
-          className="absolute top-5 right-5 p-2 text-slate-400 hover:text-white rounded-xl hover:bg-slate-800 transition-colors z-10"
-        >
-          <X size={20} />
-        </button>
+      <div className="modal-panel max-w-3xl flex flex-col !overflow-hidden max-h-[88vh]">
+        <button type="button" onClick={onClose} className="modal-close" aria-label="Close"><X size={18} /></button>
 
         {loading ? (
           <div className="py-24 flex flex-col items-center justify-center">
-            <div className="w-10 h-10 border-4 border-nobunaga-red border-t-transparent rounded-full animate-spin mb-3" />
-            <p className="text-xs text-slate-400">Loading deck details...</p>
+            <div className="w-10 h-10 border-4 border-nobunaga-red border-t-transparent animate-spin mb-3" />
+            <p className="label">Loading deck…</p>
           </div>
         ) : errorMsg ? (
           <div className="py-16 px-6 text-center flex flex-col items-center justify-center space-y-4">
-            <div className="w-14 h-14 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400">
-              <Lock size={28} />
-            </div>
+            <div className="icon-box w-14 h-14"><Lock size={26} /></div>
             <div>
-              <h3 className="font-display text-xl font-bold text-white mb-2">Lesson Locked</h3>
-              <p className="text-sm text-slate-300 max-w-md mx-auto">{errorMsg}</p>
+              <h3 className="h-display text-3xl mb-2">
+                {errorMsg.toLowerCase().includes('locked') ? 'Lesson locked' : 'Could not load'}
+              </h3>
+              <p className="text-sm text-slate-600 max-w-md mx-auto">{errorMsg}</p>
             </div>
-            <button
-              onClick={onClose}
-              className="px-5 py-2.5 bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold rounded-xl transition-all"
-            >
-              Back to Catalog
-            </button>
+            <button onClick={onClose} className="btn-outline">Back to Library</button>
           </div>
         ) : !deck ? (
-          <div className="py-16 text-center text-slate-400">Deck not found.</div>
+          <div className="py-16 text-center text-slate-500">Deck not found.</div>
         ) : (
           <>
-            {/* Deck Header */}
-            <div className="flex items-start gap-4 pb-4 border-b border-slate-800 pr-10">
-              <div className="text-4xl p-3 bg-slate-800 rounded-2xl border border-slate-700 shrink-0">
-                {deck.icon || '🎌'}
+            {/* Header */}
+            <div className="shrink-0 p-6 sm:p-8 pb-5 border-b-2 border-nobunaga-dark bg-white pr-16 relative overflow-hidden">
+              <div className="absolute right-12 -bottom-8 font-kanji text-[110px] font-black text-nobunaga-red/[0.07] leading-none select-none pointer-events-none">
+                {(deck.japanese_title || deck.name_ja || '語').slice(0, 2)}
               </div>
-              <div className="flex-1">
-                <div className="flex items-center gap-2 mb-1">
-                  <span className="px-2 py-0.5 bg-nobunaga-red/20 border border-nobunaga-red/40 text-red-300 rounded text-[11px] font-bold">
-                    {deck.level || deck.jlpt_level || 'JLPT'}
-                  </span>
-                  <span className="text-xs text-slate-400 font-mono">
-                    {deck.word_count ?? deck.total_words ?? deck.words?.length ?? 0} vocabulary items
-                  </span>
+              <div className="relative flex items-start gap-4">
+                <div className="w-14 h-14 text-3xl border border-nobunaga-dark/15 bg-nobunaga-cream flex items-center justify-center shrink-0">
+                  {deck.icon || '🎌'}
                 </div>
-                <h2 className="font-display text-2xl font-black text-white">{deck.title || deck.name}</h2>
-                <p className="text-xs text-slate-400">
-                  {(deck.japanese_title || deck.name_ja) ? `${deck.japanese_title || deck.name_ja} • ` : ''}
-                  {deck.description}
-                </p>
-              </div>
-            </div>
-
-            {/* Action Bar */}
-            <div className="py-3 flex items-center justify-between">
-              <span className="text-xs text-slate-400 font-bold uppercase tracking-wider">
-                Word List ({deck.words?.length || 0})
-              </span>
-              <button
-                disabled={addingQueue}
-                onClick={handleAddToQueue}
-                className="px-4 py-2 bg-nobunaga-red hover:bg-nobunaga-crimson disabled:opacity-50 text-white text-xs font-bold uppercase tracking-wider rounded-xl transition-all shadow-md shadow-nobunaga-red/20 flex items-center gap-1.5"
-              >
-                <Plus size={14} />
-                <span>{addingQueue ? 'Adding...' : 'Add All to Review Queue'}</span>
-              </button>
-            </div>
-
-            {/* Words Scroll List */}
-            <div className="flex-1 overflow-y-auto space-y-2 pr-1 my-2">
-              {deck.words?.map((word) => (
-                <div
-                  key={word.id}
-                  onClick={() => onWordClick?.(word.id)}
-                  className="p-3 bg-slate-800/60 hover:bg-slate-800 border border-slate-700/60 rounded-xl flex items-center justify-between cursor-pointer transition-colors group"
-                >
-                  <div className="flex items-center gap-3">
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        speakJapanese(word.kanji || word.kana);
-                      }}
-                      className="p-2 rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-300 group-hover:text-amber-400 transition-colors"
-                    >
-                      <Volume2 size={16} />
-                    </button>
-                    <div>
-                      <div className="flex items-baseline gap-2">
-                        <span className="font-kanji text-lg font-bold text-white">{word.kanji || word.kana}</span>
-                        <span className="text-xs text-amber-300">{word.kana}</span>
-                      </div>
-                      <div className="text-xs text-slate-300">{word.meaning}</div>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-2">
-                    <span className="text-xs text-amber-400 font-mono font-bold">
-                      {'★'.repeat(word.stars ?? word.progress?.star_rating ?? 1)}
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center gap-2 mb-1.5">
+                    <span className="chip-red">JLPT {deck.level || deck.jlpt_level || 'N5'}</span>
+                    <span className="text-xs text-slate-500 font-mono">
+                      {deck.word_count ?? deck.total_words ?? deck.words?.length ?? 0} words
                     </span>
                   </div>
+                  <h2 className="h-display text-3xl sm:text-4xl">{deck.title || deck.name}</h2>
+                  <p className="text-xs text-slate-600 mt-1">
+                    {(deck.japanese_title || deck.name_ja) && <span className="font-kanji text-nobunaga-red">{deck.japanese_title || deck.name_ja} • </span>}
+                    {deck.description}
+                  </p>
                 </div>
-              ))}
+              </div>
+            </div>
+
+            {/* Action bar */}
+            {(() => {
+              const total = deck.words?.length || 0;
+              const queued = (deck.words || []).filter((w) => w.is_in_review).length;
+              const allQueued = total > 0 && queued === total;
+              return (
+                <div className="shrink-0 px-6 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-3 border-b border-nobunaga-dark/10">
+                  <div className="flex items-center gap-3 flex-1 min-w-[180px]">
+                    <span className="label whitespace-nowrap">{queued} / {total} in reviews</span>
+                    <div className="bar flex-1 max-w-[160px]"><div className="bar-fill" style={{ width: `${total ? (queued / total) * 100 : 0}%` }} /></div>
+                  </div>
+                  <button
+                    disabled={addingQueue || allQueued || total === 0}
+                    onClick={handleAddToQueue}
+                    className={allQueued ? 'btn-ghost !text-emerald-700 !border-emerald-600/40' : 'btn-red !py-2 !text-xs'}
+                  >
+                    {allQueued ? <Check size={14} /> : <Plus size={14} />}
+                    <span>
+                      {addingQueue ? 'Adding…' : allQueued ? 'All in reviews' : queued > 0 ? 'Add remaining' : 'Add all to reviews'}
+                    </span>
+                  </button>
+                </div>
+              );
+            })()}
+
+            {/* Word list */}
+            <div className="flex-1 overflow-y-auto px-6 sm:px-8 py-4">
+              {(deck.words?.length || 0) === 0 && (
+                <div className="p-6 text-center text-sm text-slate-500 panel-paper">No vocabulary has been added to this lesson yet.</div>
+              )}
+              <div className="divide-y divide-nobunaga-dark/10 border-y border-nobunaga-dark/10">
+                {deck.words?.map((word, i) => {
+                  const st = word.stars ?? word.progress?.star_rating ?? 1;
+                  return (
+                    <div
+                      key={word.id}
+                      onClick={() => onWordClick?.(word.id)}
+                      className="py-2.5 px-2 flex items-center justify-between gap-3 cursor-pointer hover:bg-white transition-colors group"
+                    >
+                      <div className="flex items-center gap-3 min-w-0">
+                        <span className="font-mono text-[10px] text-slate-400 w-6 shrink-0">{String(i + 1).padStart(2, '0')}</span>
+                        <button
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            speakJapanese(word.kana || word.kanji);
+                          }}
+                          className="w-8 h-8 flex items-center justify-center border border-nobunaga-dark/15 text-slate-500 hover:bg-nobunaga-red hover:text-white hover:border-nobunaga-red transition-colors shrink-0"
+                          title="Hear it"
+                        >
+                          <Volume2 size={14} />
+                        </button>
+                        <div className="min-w-0">
+                          <div className="flex items-baseline gap-2 flex-wrap">
+                            <span className="font-kanji text-lg font-bold group-hover:text-nobunaga-red transition-colors">{word.kanji || word.kana}</span>
+                            {word.kanji && word.kanji !== word.kana && <span className="font-kanji text-xs text-nobunaga-red">{word.kana}</span>}
+                          </div>
+                          <div className="text-xs text-slate-600 truncate">{word.meaning}</div>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-2 shrink-0">
+                        {word.is_in_review && <span className="chip-green">In reviews</span>}
+                        <span className="text-xs text-nobunaga-red font-mono tracking-tighter hidden sm:inline">
+                          {'★'.repeat(st)}<span className="text-nobunaga-dark/15">{'★'.repeat(5 - st)}</span>
+                        </span>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
           </>
         )}
