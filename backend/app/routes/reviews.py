@@ -15,12 +15,14 @@ router = APIRouter(prefix="/reviews", tags=["Reviews"])
 def get_due_reviews(
     deck_id: Optional[int] = Query(None, description="Optional deck filter"),
     limit: int = Query(20, ge=1, le=100, description="Max session cards"),
+    practice_ahead: bool = Query(False, description="Whether to include upcoming cards for early review"),
     user: User = Depends(get_current_user_optional),
     db: Session = Depends(get_db)
 ):
     """
     Returns items currently due for review according to SM-2 scheduling,
     prioritizing overdue items and new cards in the queue, populated with 4-choice MCQ options.
+    Also returns earliest next review timestamp and minutes remaining.
     """
     now = datetime.now(timezone.utc)
 
@@ -44,6 +46,33 @@ def get_due_reviews(
         )
     )
     total_due_count = due_query.count()
+
+    # Find earliest upcoming review across all words in review
+    next_due_prog = queue_query.filter(UserProgress.next_review_due > now).order_by(
+        UserProgress.next_review_due.asc()
+    ).first()
+
+    next_review_due_iso = None
+    next_due_in_minutes = None
+    if next_due_prog and next_due_prog.next_review_due:
+        dt = next_due_prog.next_review_due
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        next_review_due_iso = dt.isoformat()
+        diff = (dt - now).total_seconds()
+        next_due_in_minutes = max(1, int(diff // 60))
+
+    # If practice_ahead is requested and no cards are currently due, load earliest upcoming cards
+    if practice_ahead and not due_pairs:
+        ahead_query = db.query(Word, UserProgress).join(
+            UserProgress,
+            (Word.id == UserProgress.word_id) & (UserProgress.user_id == user.id)
+        ).filter(
+            UserProgress.is_in_review == True
+        )
+        if deck_id is not None:
+            ahead_query = ahead_query.filter(Word.deck_id == deck_id)
+        due_pairs = ahead_query.order_by(UserProgress.next_review_due.asc()).limit(limit).all()
 
     due_items = []
     for word, prog in due_pairs:
@@ -85,6 +114,8 @@ def get_due_reviews(
         "due_count": total_due_count,
         "queue_size": total_in_queue,
         "session_size": len(due_items),
+        "next_review_due": next_review_due_iso,
+        "next_due_in_minutes": next_due_in_minutes,
         "cards": due_items
     }
 

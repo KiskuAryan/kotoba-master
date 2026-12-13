@@ -28,8 +28,9 @@ async function request(endpoint, options = {}) {
   });
 
   if (res.status === 401 && token) {
-    // If token expired, clear it
+    // Token expired or account gone: clear it and tell the app to return to the landing page
     setToken(null);
+    window.dispatchEvent(new Event('kotoba:session-expired'));
   }
 
   const data = await res.json().catch(() => ({}));
@@ -158,6 +159,8 @@ export const api = {
     }));
     cards.due_count = data?.due_count ?? cards.length;
     cards.queue_size = data?.queue_size ?? cards.length;
+    cards.next_review_due = data?.next_review_due || null;
+    cards.next_due_in_minutes = data?.next_due_in_minutes ?? null;
     return cards;
   },
   submitReview: async (wordId, payloadOrRating, responseTimeMs = 0) => {
@@ -181,6 +184,14 @@ export const api = {
   // Stats
   getStats: () =>
     request('/stats'),
+  getSummary: () =>
+    request('/stats/summary'),
+
+  // Core 1000 daily course
+  getStudyToday: () =>
+    request('/study/today'),
+  addNewStudyWords: (wordIds) =>
+    request('/study/add-new', { method: 'POST', body: JSON.stringify({ word_ids: wordIds }) }),
 
   // Settings
   getSettings: () =>
@@ -193,9 +204,18 @@ export const api = {
     request('/settings/import', { method: 'POST', body: JSON.stringify(payload) }),
 
   // AI Sentence & Mnemonic Generator
-  getAiExplanation: (word, kana, meaning, level = 'N5') =>
-    request('/ai/explain', {
+  getAiExplanation: async (word, kana, meaning, level = 'N5') => {
+    const res = await request('/ai/explain', {
       method: 'POST',
-      body: JSON.stringify({ word, kana, meaning, level })
-    })
+      body: JSON.stringify({ word: word || kana, kana, meaning, level })
+    });
+    return {
+      ...res,
+      example_sentence: res.japanese_sentence || '',
+      example_translation: res.english_translation || '',
+      example_romaji: res.romaji || '',
+      grammar: res.grammar_breakdown || '',
+      mnemonic: res.mnemonic || ''
+    };
+  }
 };

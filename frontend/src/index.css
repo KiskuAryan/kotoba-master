@@ -2,6 +2,93 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ============================================================
+   Kotoba "Nobunaga" design system: cream paper, ink, vermilion.
+   Square corners, thin ink rules, giant display type.
+   ============================================================ */
+@layer base {
+  body {
+    @apply bg-nobunaga-cream text-nobunaga-dark;
+  }
+}
+
+@layer components {
+  /* Layout */
+  .page { @apply min-h-screen bg-nobunaga-cream text-nobunaga-dark relative overflow-hidden; }
+  .page-wrap { @apply max-w-7xl mx-auto px-4 sm:px-6 pt-8 pb-28 md:pb-12 relative z-10; }
+  .watermark {
+    @apply fixed inset-0 pointer-events-none select-none flex items-center justify-center
+           font-display font-black text-nobunaga-red opacity-[0.04] text-[28vw] leading-none z-0 overflow-hidden whitespace-nowrap;
+  }
+
+  /* Type */
+  .kicker {
+    @apply inline-flex items-center gap-2 px-3 py-1 border border-nobunaga-red/30 bg-nobunaga-red/10
+           text-nobunaga-red text-[11px] font-bold uppercase tracking-[0.18em];
+  }
+  .h-display { @apply font-display font-black uppercase tracking-tight leading-[0.95] text-nobunaga-dark; }
+  .h-section { @apply font-display text-xl sm:text-2xl uppercase tracking-wide text-nobunaga-dark; }
+  .label { @apply text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500; }
+  .rule-red { @apply w-12 h-1 bg-nobunaga-red; }
+
+  /* Surfaces */
+  .panel { @apply bg-white border border-nobunaga-dark/20 shadow-sm; }
+  .panel-paper { @apply bg-nobunaga-parchment/60 border border-nobunaga-dark/15; }
+  .panel-ink { @apply bg-nobunaga-dark text-white border-2 border-nobunaga-red shadow-xl; }
+  .panel-hover { @apply transition-all hover:-translate-y-0.5 hover:shadow-lg hover:border-nobunaga-dark/50; }
+  .icon-box {
+    @apply w-10 h-10 shrink-0 bg-nobunaga-red/10 border border-nobunaga-red/30 flex items-center justify-center text-nobunaga-red;
+  }
+
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 font-display uppercase tracking-wider text-sm
+           transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0;
+  }
+  .btn-red { @apply btn bg-nobunaga-red text-white border-2 border-nobunaga-red shadow-md hover:bg-nobunaga-crimson hover:border-nobunaga-crimson hover:-translate-y-0.5 hover:shadow-lg; }
+  .btn-ink { @apply btn bg-nobunaga-dark text-white border-2 border-nobunaga-dark hover:bg-black hover:-translate-y-0.5; }
+  .btn-outline { @apply btn bg-transparent text-nobunaga-dark border-2 border-nobunaga-dark hover:bg-nobunaga-dark hover:text-white; }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-bold uppercase tracking-wider
+           border border-nobunaga-dark/25 text-nobunaga-dark hover:border-nobunaga-red hover:text-nobunaga-red transition-all
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-lg { @apply px-8 py-4 text-lg; }
+
+  /* Forms */
+  .field {
+    @apply w-full bg-white border border-nobunaga-dark/25 px-3.5 py-2.5 text-sm text-nobunaga-dark placeholder:text-slate-400
+           outline-none focus:border-nobunaga-red focus:ring-2 focus:ring-nobunaga-red/15 transition-all;
+  }
+  .field-label { @apply block text-[11px] font-bold uppercase tracking-[0.15em] text-slate-600 mb-1.5; }
+
+  /* Tags & tabs */
+  .chip { @apply inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider border; }
+  .chip-red { @apply chip border-nobunaga-red/40 bg-nobunaga-red/10 text-nobunaga-red; }
+  .chip-ink { @apply chip border-nobunaga-dark/25 bg-nobunaga-dark/5 text-nobunaga-dark; }
+  .chip-green { @apply chip border-emerald-600/30 bg-emerald-50 text-emerald-700; }
+  .tab {
+    @apply px-4 py-2.5 text-xs font-bold uppercase tracking-[0.15em] border-b-2 border-transparent text-slate-500
+           hover:text-nobunaga-dark transition-colors;
+  }
+  .tab-active { @apply border-nobunaga-red text-nobunaga-red; }
+
+  /* Modals */
+  .modal-backdrop { @apply fixed inset-0 flex items-center justify-center p-4 bg-nobunaga-dark/70 backdrop-blur-sm animate-fade-in; }
+  .modal-panel {
+    @apply relative w-full bg-nobunaga-cream text-nobunaga-dark border-2 border-nobunaga-dark shadow-2xl animate-scale-in
+           max-h-[92vh] overflow-y-auto;
+  }
+  .modal-close {
+    @apply absolute top-3 right-3 w-9 h-9 flex items-center justify-center border border-nobunaga-dark/20
+           text-slate-600 hover:text-white hover:bg-nobunaga-red hover:border-nobunaga-red transition-all z-10;
+  }
+
+  /* Progress bar */
+  .bar { @apply h-2 bg-nobunaga-dark/10 overflow-hidden; }
+  .bar-fill { @apply h-full bg-nobunaga-red transition-all duration-500; }
+}
+
 /* 3D Card Flip Perspectives */
 .perspective-1000 {
   perspective: 1000px;
@@ -58,12 +145,11 @@
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: rgba(0, 0, 0, 0.1);
+  background: rgba(17, 24, 39, 0.05);
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(150, 150, 150, 0.25);
-  border-radius: 9999px;
+  background: rgba(17, 24, 39, 0.25);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(150, 150, 150, 0.4);
+  background: #D8003A;
 }

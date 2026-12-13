@@ -2,50 +2,83 @@ import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { api } from '../api';
-import { Check, ArrowRight, BookOpen, Target, Sparkles, Smile } from 'lucide-react';
+import { Check, ArrowRight, ArrowLeft, GraduationCap, Library, X } from 'lucide-react';
+
+const PACES = [
+  { id: 'light', newWords: 5, goal: 15, label: 'Light', time: '~5 min a day', days: 200 },
+  { id: 'steady', newWords: 10, goal: 25, label: 'Steady', time: '~12 min a day', days: 100, recommended: true },
+  { id: 'intense', newWords: 20, goal: 50, label: 'Intense', time: '~25 min a day', days: 50 },
+];
+
+const STEP_TITLES = {
+  1: <>Where are you <span className="text-nobunaga-red">starting</span>?</>,
+  2: <>Pick your <span className="text-nobunaga-red">pace</span>.</>,
+  3: <>How do you want to <span className="text-nobunaga-red">begin</span>?</>,
+};
 
 export default function OnboardingModal({ isOpen, onClose, onComplete }) {
   const [step, setStep] = useState(1);
   const [level, setLevel] = useState('N5');
-  const [dailyGoal, setDailyGoal] = useState(20);
+  const [pace, setPace] = useState('steady');
+  const [startMode, setStartMode] = useState('core'); // 'core' | 'deck'
   const [decks, setDecks] = useState([]);
   const [selectedDeckId, setSelectedDeckId] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
 
-  const { updateSettings } = useAuth();
+  const { settings, updateSettings } = useAuth();
   const { showToast } = useToast();
 
+  // Reset each time the guide opens, starting from the saved preferences
   useEffect(() => {
-    if (isOpen) {
-      api.getDecks(level).then((res) => {
-        setDecks(res);
-        if (res.length > 0) {
-          setSelectedDeckId(res[0].id);
-        }
-      }).catch(console.error);
-    }
-  }, [isOpen, level]);
+    if (!isOpen) return;
+    setStep(1);
+    setStartMode('core');
+    if (settings?.preferred_level) setLevel(settings.preferred_level);
+    const match = PACES.find((p) => p.newWords === settings?.daily_new_words);
+    if (match) setPace(match.id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isOpen]);
+
+  // Themed starter decks for the chosen level (Core decks are handled by the Learn flow)
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    let cancelled = false;
+    api.getDecks(level).then((res) => {
+      if (cancelled) return;
+      const themed = (res || []).filter((d) => !(d.slug || '').startsWith('core-'));
+      setDecks(themed);
+      setSelectedDeckId(themed.length > 0 ? themed[0].id : null);
+    }).catch((err) => showToast('Could not load decks: ' + err.message, 'error'));
+    return () => { cancelled = true; };
+  }, [isOpen, level, showToast]);
+
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const onKey = (e) => { if (e.key === 'Escape') handleSkipOrClose(); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  });
 
   if (!isOpen) return null;
+
+  const chosenPace = PACES.find((p) => p.id === pace) || PACES[1];
 
   const handleFinish = async () => {
     setIsLoading(true);
     try {
-      // 1. Update user settings
       await updateSettings({
         preferred_level: level,
-        daily_goal: dailyGoal,
+        daily_goal: chosenPace.goal,
+        daily_new_words: chosenPace.newWords,
         onboarding_completed: true
       });
-
-      // 2. Add initial deck to review queue
-      if (selectedDeckId) {
+      if (startMode === 'deck' && selectedDeckId) {
         await api.addDeckToQueue(selectedDeckId);
+        showToast('All set! Your first deck is in the review queue.', 'success');
+      } else {
+        showToast(`All set! Here are your first ${chosenPace.newWords} words.`, 'success');
       }
-
-      showToast('Onboarding complete! Your personalized deck is ready.', 'success');
-      onComplete?.();
-      onClose();
+      onComplete?.(startMode === 'core');
     } catch (err) {
       showToast(err.message, 'error');
     } finally {
@@ -53,203 +86,155 @@ export default function OnboardingModal({ isOpen, onClose, onComplete }) {
     }
   };
 
+  function handleSkipOrClose() {
+    updateSettings({ onboarding_completed: true }).catch(() => {});
+    onClose();
+  }
+
+  const option = (active) =>
+    `p-5 border-2 text-left transition-all ${active ? 'border-nobunaga-red bg-white shadow-md' : 'border-nobunaga-dark/15 bg-white/60 hover:border-nobunaga-dark/50'}`;
+
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-fade-in">
-      <div className="relative w-full max-w-xl bg-notebook-paper border-4 border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl bg-notebook-grid text-slate-800">
-        {/* Mascot & Sticker header */}
-        <div className="flex items-center gap-4 mb-6 bg-white/90 p-4 rounded-2xl border-2 border-slate-800 shadow-sm">
-          {/* Friendly Tanuki / Mascot Avatar */}
-          <div className="w-16 h-16 rounded-2xl bg-notebook-yellow border-2 border-slate-800 flex items-center justify-center text-3xl shadow-sm rotate-[-3deg]">
-            🦊
+    <div className="modal-backdrop z-50">
+      <div className="modal-panel max-w-2xl">
+        <button type="button" onClick={handleSkipOrClose} className="modal-close" title="Skip setup" aria-label="Skip setup"><X size={18} /></button>
+
+        {/* Header */}
+        <div className="p-6 sm:p-8 pb-5 border-b-2 border-nobunaga-dark bg-white relative overflow-hidden">
+          <div className="absolute right-10 -bottom-10 font-kanji text-[130px] font-black text-nobunaga-red/[0.07] leading-none select-none pointer-events-none">
+            {step === 1 ? '始' : step === 2 ? '歩' : '道'}
           </div>
-          <div className="flex-1">
-            <div className="inline-block px-2.5 py-0.5 rounded-md bg-notebook-pink text-white text-[10px] font-black uppercase tracking-wider mb-1 rotate-1">
-              Fumayo Guide
-            </div>
-            <h3 className="font-display text-xl font-bold tracking-tight text-slate-900 leading-snug">
-              {step === 1 && "Konnichiwa! Let's set your starting point."}
-              {step === 2 && "How many words would you like to master a day?"}
-              {step === 3 && "Pick your first themed deck to begin."}
-            </h3>
-          </div>
-        </div>
-
-        {/* Step Progress Pill */}
-        <div className="flex items-center justify-between mb-6 px-1">
-          <div className="flex gap-2">
-            {[1, 2, 3].map((s) => (
-              <div
-                key={s}
-                className={`w-8 h-2.5 rounded-full transition-all ${
-                  step === s ? 'bg-nobunaga-red w-12' : step > s ? 'bg-emerald-500' : 'bg-slate-300'
-                }`}
-              />
-            ))}
-          </div>
-          <span className="text-xs font-mono font-bold text-slate-500">Step {step} of 3</span>
-        </div>
-
-        {/* STEP 1: JLPT LEVEL */}
-        {step === 1 && (
-          <div className="space-y-4">
-            <p className="text-xs text-slate-600 font-medium">
-              Choose your current Japanese knowledge level. You can explore both levels anytime!
-            </p>
-            <div className="grid grid-cols-2 gap-4">
-              <button
-                type="button"
-                onClick={() => setLevel('N5')}
-                className={`p-5 rounded-2xl border-3 text-left transition-all ${
-                  level === 'N5'
-                    ? 'border-nobunaga-red bg-white shadow-md scale-[1.02]'
-                    : 'border-slate-300 bg-white/60 hover:bg-white'
-                }`}
-              >
-                <div className="flex justify-between items-center mb-2">
-                  <span className="font-display text-2xl font-black text-nobunaga-red">JLPT N5</span>
-                  {level === 'N5' && <Check size={20} className="text-nobunaga-red" />}
-                </div>
-                <div className="text-xs font-bold text-slate-800">Complete Beginner</div>
-                <div className="text-[11px] text-slate-500 mt-1">Greetings, daily food, basics, numbers & travel basics.</div>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setLevel('N4')}
-                className={`p-5 rounded-2xl border-3 text-left transition-all ${
-                  level === 'N4'
-                    ? 'border-nobunaga-red bg-white shadow-md scale-[1.02]'
-                    : 'border-slate-300 bg-white/60 hover:bg-white'
-                }`}
-              >
-                <div className="flex justify-between items-center mb-2">
-                  <span className="font-display text-2xl font-black text-nobunaga-red">JLPT N4</span>
-                  {level === 'N4' && <Check size={20} className="text-nobunaga-red" />}
-                </div>
-                <div className="text-xs font-bold text-slate-800">Elementary Learner</div>
-                <div className="text-[11px] text-slate-500 mt-1">Workplace, society, emotions, compound verbs & expressions.</div>
-              </button>
-            </div>
-
-            <div className="pt-4 flex justify-end">
-              <button
-                type="button"
-                onClick={() => setStep(2)}
-                className="px-6 py-3 bg-slate-900 text-white font-display text-sm tracking-wider uppercase rounded-xl hover:bg-nobunaga-red transition-all flex items-center gap-2"
-              >
-                <span>Next: Daily Goal</span>
-                <ArrowRight size={16} />
-              </button>
-            </div>
-          </div>
-        )}
-
-        {/* STEP 2: DAILY GOAL */}
-        {step === 2 && (
-          <div className="space-y-4">
-            <p className="text-xs text-slate-600 font-medium">
-              Consistency is key in Japanese spaced repetition. What pace feels sustainable?
-            </p>
-            <div className="grid grid-cols-3 gap-3">
-              {[
-                { count: 10, label: 'Casual', desc: '5 min / day' },
-                { count: 20, label: 'Recommended', desc: '10 min / day' },
-                { count: 30, label: 'Intensive', desc: '15 min / day' }
-              ].map((item) => (
-                <button
-                  key={item.count}
-                  type="button"
-                  onClick={() => setDailyGoal(item.count)}
-                  className={`p-4 rounded-2xl border-2 text-center transition-all ${
-                    dailyGoal === item.count
-                      ? 'border-nobunaga-red bg-white shadow-md scale-[1.03]'
-                      : 'border-slate-300 bg-white/60 hover:bg-white'
-                  }`}
-                >
-                  <div className="font-display text-3xl font-black text-slate-900 mb-1">{item.count}</div>
-                  <div className="text-xs font-bold text-slate-800">{item.label}</div>
-                  <div className="text-[10px] text-slate-500 mt-0.5">{item.desc}</div>
-                </button>
+          <div className="relative flex items-center gap-3 mb-4">
+            <div className="w-9 h-9 bg-nobunaga-red text-white flex items-center justify-center font-kanji text-xl font-bold">言</div>
+            <div className="flex gap-1.5">
+              {[1, 2, 3].map((s) => (
+                <div key={s} className={`h-1.5 transition-all ${step === s ? 'w-10 bg-nobunaga-red' : step > s ? 'w-6 bg-nobunaga-dark' : 'w-6 bg-nobunaga-dark/15'}`} />
               ))}
             </div>
-
-            <div className="pt-4 flex justify-between">
-              <button
-                type="button"
-                onClick={() => setStep(1)}
-                className="px-4 py-2.5 text-xs font-bold text-slate-600 hover:text-slate-900"
-              >
-                Back
-              </button>
-              <button
-                type="button"
-                onClick={() => setStep(3)}
-                className="px-6 py-3 bg-slate-900 text-white font-display text-sm tracking-wider uppercase rounded-xl hover:bg-nobunaga-red transition-all flex items-center gap-2"
-              >
-                <span>Next: Choose First Deck</span>
-                <ArrowRight size={16} />
-              </button>
-            </div>
+            <span className="label ml-auto mr-10">Step {step} / 3</span>
           </div>
-        )}
+          <h3 className="relative h-display text-3xl sm:text-4xl">{STEP_TITLES[step]}</h3>
+        </div>
 
-        {/* STEP 3: PICK FIRST DECK */}
-        {step === 3 && (
-          <div className="space-y-4">
-            <p className="text-xs text-slate-600 font-medium">
-              Choose your first starter deck to immediately activate:
-            </p>
-            <div className="max-h-60 overflow-y-auto space-y-2 pr-1">
-              {decks.map((deck) => (
-                <button
-                  key={deck.id}
-                  type="button"
-                  onClick={() => setSelectedDeckId(deck.id)}
-                  className={`w-full p-3 rounded-2xl border-2 text-left flex items-center justify-between transition-all ${
-                    selectedDeckId === deck.id
-                      ? 'border-nobunaga-red bg-white shadow-sm'
-                      : 'border-slate-300 bg-white/60 hover:bg-white'
-                  }`}
-                >
-                  <div className="flex items-center gap-3">
-                    <span className="text-2xl p-2 bg-slate-100 rounded-xl">{deck.icon || '📖'}</span>
-                    <div>
-                      <div className="text-xs font-bold text-slate-900">{deck.title || deck.name || 'Starter Deck'}</div>
-                      <div className="text-[10px] text-slate-500">
-                        {(deck.japanese_title || deck.name_ja) ? `${deck.japanese_title || deck.name_ja} • ` : ''}
-                        {deck.word_count ?? deck.total_words ?? 0} words
-                      </div>
+        <div className="p-6 sm:p-8 space-y-5">
+          {step === 1 && (
+            <>
+              <p className="text-sm text-slate-600">Choose your current level. You can study both levels any time.</p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {[
+                  { id: 'N5', title: 'Complete beginner', text: 'Greetings, numbers, food, family, everyday verbs.' },
+                  { id: 'N4', title: 'Elementary', text: 'You know the basics. Ready for work, feelings and more verbs.' },
+                ].map((l) => (
+                  <button key={l.id} type="button" onClick={() => setLevel(l.id)} className={option(level === l.id)}>
+                    <div className="flex justify-between items-center mb-2">
+                      <span className="font-display text-3xl text-nobunaga-red">JLPT {l.id}</span>
+                      {level === l.id && <Check size={20} className="text-nobunaga-red" />}
                     </div>
+                    <div className="text-sm font-bold">{l.title}</div>
+                    <div className="text-xs text-slate-500 mt-1">{l.text}</div>
+                  </button>
+                ))}
+              </div>
+            </>
+          )}
+
+          {step === 2 && (
+            <>
+              <p className="text-sm text-slate-600">
+                Each day you learn a few new words from the <strong>Core 1000</strong> daily-life course, then review the ones that are due.
+              </p>
+              <div className="grid grid-cols-3 gap-3">
+                {PACES.map((p) => (
+                  <button key={p.id} type="button" onClick={() => setPace(p.id)} className={`${option(pace === p.id)} text-center relative`}>
+                    {p.recommended && <span className="absolute -top-2.5 left-1/2 -translate-x-1/2 chip-red bg-nobunaga-cream whitespace-nowrap">Recommended</span>}
+                    <div className="font-display text-4xl">{p.newWords}</div>
+                    <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500">new / day</div>
+                    <div className="text-sm font-bold mt-2">{p.label}</div>
+                    <div className="text-[11px] text-slate-500">{p.time}</div>
+                  </button>
+                ))}
+              </div>
+              <p className="text-xs text-slate-600 border-l-2 border-nobunaga-red pl-3">
+                At this pace you'll meet all 1,000 words in about <strong>{chosenPace.days} days</strong>. You can change it any time in Settings.
+              </p>
+            </>
+          )}
+
+          {step === 3 && (
+            <>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <button type="button" onClick={() => setStartMode('core')} className={option(startMode === 'core')}>
+                  <div className="flex justify-between items-center mb-2">
+                    <div className="icon-box"><GraduationCap size={20} /></div>
+                    {startMode === 'core' && <Check size={20} className="text-nobunaga-red" />}
                   </div>
-                  {selectedDeckId === deck.id && (
-                    <div className="w-6 h-6 rounded-full bg-nobunaga-red text-white flex items-center justify-center">
-                      <Check size={14} />
-                    </div>
-                  )}
+                  <div className="font-display text-xl uppercase tracking-wide">Learn today's words</div>
+                  <div className="text-xs text-slate-500 mt-1">Meet your first {chosenPace.newWords} Core 1000 words now, one by one, with audio and examples.</div>
                 </button>
-              ))}
-            </div>
+                <button type="button" onClick={() => setStartMode('deck')} className={option(startMode === 'deck')}>
+                  <div className="flex justify-between items-center mb-2">
+                    <div className="icon-box"><Library size={20} /></div>
+                    {startMode === 'deck' && <Check size={20} className="text-nobunaga-red" />}
+                  </div>
+                  <div className="font-display text-xl uppercase tracking-wide">Add a themed deck</div>
+                  <div className="text-xs text-slate-500 mt-1">Already know some words? Put a whole topic straight into your reviews.</div>
+                </button>
+              </div>
 
-            <div className="pt-4 flex justify-between">
-              <button
-                type="button"
-                onClick={() => setStep(2)}
-                className="px-4 py-2.5 text-xs font-bold text-slate-600 hover:text-slate-900"
-              >
-                Back
+              {startMode === 'deck' && (
+                <div className="max-h-52 overflow-y-auto border border-nobunaga-dark/15 bg-white divide-y divide-nobunaga-dark/10">
+                  {decks.length === 0 && <div className="p-4 text-center text-xs text-slate-500">Loading decks…</div>}
+                  {decks.map((deck) => (
+                    <button
+                      key={deck.id}
+                      type="button"
+                      onClick={() => setSelectedDeckId(deck.id)}
+                      className={`w-full p-3 text-left flex items-center justify-between transition-colors ${
+                        selectedDeckId === deck.id ? 'bg-nobunaga-red/10' : 'hover:bg-nobunaga-cream'
+                      }`}
+                    >
+                      <div className="flex items-center gap-3">
+                        <span className="text-xl">{deck.icon || '📖'}</span>
+                        <div>
+                          <div className="text-sm font-bold">{deck.title || deck.name}</div>
+                          <div className="text-[11px] text-slate-500">
+                            {(deck.japanese_title || deck.name_ja) && <span className="font-kanji">{deck.japanese_title || deck.name_ja} • </span>}
+                            {deck.word_count ?? deck.total_words ?? 0} words
+                          </div>
+                        </div>
+                      </div>
+                      {selectedDeckId === deck.id && <Check size={16} className="text-nobunaga-red" />}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </>
+          )}
+
+          <div className="pt-2 flex justify-between items-center gap-3">
+            {step > 1 ? (
+              <button type="button" onClick={() => setStep(step - 1)} className="btn-ghost"><ArrowLeft size={14} /> Back</button>
+            ) : (
+              <button type="button" onClick={handleSkipOrClose} className="text-xs font-bold uppercase tracking-wider text-slate-500 hover:text-nobunaga-red">Skip setup</button>
+            )}
+            {step < 3 ? (
+              <button type="button" onClick={() => setStep(step + 1)} className="btn-ink">
+                <span>Next</span>
+                <ArrowRight size={16} />
               </button>
+            ) : (
               <button
                 type="button"
-                disabled={isLoading}
+                disabled={isLoading || (startMode === 'deck' && !selectedDeckId)}
                 onClick={handleFinish}
-                className="px-6 py-3 bg-nobunaga-red text-white font-display text-sm tracking-wider uppercase rounded-xl hover:bg-nobunaga-crimson transition-all flex items-center gap-2 shadow-lg shadow-nobunaga-red/30"
+                className="btn-red"
               >
-                <span>{isLoading ? 'Setting up...' : 'Start Learning!'}</span>
-                <Sparkles size={16} />
+                <span>{isLoading ? 'Setting up…' : startMode === 'core' ? 'Start Learning' : 'Add Deck & Start'}</span>
+                <ArrowRight size={16} />
               </button>
-            </div>
+            )}
           </div>
-        )}
+        </div>
       </div>
     </div>
   );

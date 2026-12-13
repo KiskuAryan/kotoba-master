@@ -3,6 +3,51 @@ from typing import Optional, List, Dict, Any
 from pydantic import BaseModel, Field, ConfigDict
 
 # ==================== AUTH SCHEMAS ====================
+class UserSummaryOut(BaseModel):
+    due_count: int
+    queue_size: int
+    reviewed_today: int
+    current_streak: int
+    daily_goal: int
+
+
+# ==================== CORE 1000 DAILY STUDY ====================
+class StudyWordOut(BaseModel):
+    id: int
+    kanji: Optional[str] = None
+    kana: str
+    romaji: str
+    meaning: str
+    part_of_speech: str
+    jlpt_level: str
+    example_ja: Optional[str] = None
+    example_en: Optional[str] = None
+    core_rank: Optional[int] = None
+    deck_name: Optional[str] = None
+    deck_icon: Optional[str] = None
+
+class StudyTodayOut(BaseModel):
+    new_limit: int
+    new_today: int
+    new_remaining_today: int
+    due_count: int
+    reviewed_today: int
+    daily_goal: int
+    core_total: int
+    core_introduced: int
+    core_mastered: int
+    next_words: List[StudyWordOut] = []
+
+class StudyAddNewIn(BaseModel):
+    word_ids: Optional[List[int]] = None
+    count: Optional[int] = Field(None, ge=1, le=50)
+
+class StudyAddNewOut(BaseModel):
+    added_count: int
+    word_ids: List[int]
+    message: str
+
+
 class UserRegister(BaseModel):
     username: str = Field(min_length=3, max_length=50)
     email: str = Field(min_length=5, max_length=100)
@@ -50,12 +95,18 @@ class UserSettingsOut(BaseModel):
     furigana_mode: str = "always"
     audio_autoplay: bool = True
     theme: str = "dark"
+    onboarding_completed: bool = False
+    preferred_level: str = "N5"
+    daily_new_words: int = 10
 
 class UserSettingsUpdate(BaseModel):
     daily_goal: Optional[int] = Field(None, ge=5, le=100)
     furigana_mode: Optional[str] = None  # 'always', 'hover', 'off'
     audio_autoplay: Optional[bool] = None
     theme: Optional[str] = None
+    onboarding_completed: Optional[bool] = None
+    preferred_level: Optional[str] = None
+    daily_new_words: Optional[int] = Field(None, ge=0, le=50)
 
 
 # ==================== DECK SCHEMAS ====================
@@ -100,6 +151,7 @@ class WordBase(BaseModel):
     example_sentence: Optional[str] = None
     example_translation: Optional[str] = None
     mnemonic: Optional[str] = None
+    core_rank: Optional[int] = None
 
 class WordCreate(WordBase):
     pass
@@ -205,6 +257,8 @@ class StatsResponse(BaseModel):
     mastered_count: int
     overall_accuracy: float
     total_reviews_done: int
+    reviewed_today: int = 0
+    due_now: int = 0
     current_streak: int
     longest_streak: int
     star_distribution: Dict[int, int]
@@ -223,8 +277,9 @@ class ChapterOut(BaseModel):
     words_in_review: int
     mastery_percentage: float
     can_unlock: bool
-    required_mastery: float = 70.0
+    required_mastery: float = 50.0
     prev_lesson_mastery: Optional[float] = None
+    prerequisite_lesson: Optional[int] = None
 
 class ToggleReviewRequest(BaseModel):
     word_id: int

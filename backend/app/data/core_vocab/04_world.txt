@@ -1,0 +1,192 @@
+@deck core-places | Places & Directions | 場所・方向 | 🗺️ | N5 | Getting around town, asking the way and describing where things are.
+|駅|えき|station|noun|N5|駅で待っています。|I'm waiting at the station.
+|店|みせ|shop; store|noun|N5|あの店は安いです。|That shop is cheap.
+|銀行|ぎんこう|bank|noun|N5|銀行でお金をおろします。|I withdraw money at the bank.
+|郵便局|ゆうびんきょく|post office|noun|N5|郵便局で切手を買いました。|I bought stamps at the post office.
+|病院|びょういん|hospital|noun|N5|病院へ行きました。|I went to the hospital.
+|学校|がっこう|school|noun|N5|学校は八時半に始まります。|School starts at 8:30.
+|大学|だいがく|university|noun|N5|大学で経済を勉強しています。|I study economics at university.
+|図書館|としょかん|library|noun|N5|図書館で勉強します。|I study at the library.
+|公園|こうえん|park|noun|N5|公園を散歩しました。|I took a walk in the park.
+|会社|かいしゃ|company; office|noun|N5|会社まで電車で行きます。|I go to the office by train.
+|スーパー|スーパー|supermarket|noun|N5|スーパーで野菜を買います。|I buy vegetables at the supermarket.
+|コンビニ|コンビニ|convenience store|noun|N5|コンビニは二十四時間開いています。|Convenience stores are open 24 hours.
+|デパート|デパート|department store|noun|N5|デパートでかばんを買いました。|I bought a bag at the department store.
+|本屋|ほんや|bookstore|noun|N5|本屋で辞書を買いました。|I bought a dictionary at the bookstore.
+|映画館|えいがかん|movie theater|noun|N5|映画館で映画を見ました。|I saw a movie at the theater.
+|ホテル|ホテル|hotel|noun|N5|駅の前のホテルに泊まります。|I'll stay at the hotel in front of the station.
+|空港|くうこう|airport|noun|N4|空港まで迎えに行きます。|I'll pick you up at the airport.
+|交番|こうばん|police box|noun|N5|交番で道を聞きました。|I asked for directions at the police box.
+|お寺|おてら|temple|noun|N4|京都にはお寺が多いです。|There are many temples in Kyoto.
+|神社|じんじゃ|shrine|noun|N4|お正月に神社へ行きます。|We go to a shrine at New Year.
+|町|まち|town|noun|N5|この町は静かです。|This town is quiet.
+|村|むら|village|noun|N4|祖母は小さい村に住んでいます。|My grandmother lives in a small village.
+|国|くに|country|noun|N5|お国はどちらですか。|Which country are you from?
+|外国|がいこく|foreign country|noun|N5|外国に行ったことがありますか。|Have you been abroad?
+|田舎|いなか|countryside; hometown|noun|N4|夏休みに田舎へ帰ります。|I go back to my hometown in summer.
+|道|みち|road; way|noun|N5|道を教えてください。|Please tell me the way.
+|角|かど|corner|noun|N5|次の角を右に曲がってください。|Please turn right at the next corner.
+|信号|しんごう|traffic light|noun|N4|信号を渡ってください。|Please cross at the traffic light.
+|橋|はし|bridge|noun|N5|橋を渡ると駅があります。|Cross the bridge and there's the station.
+|入口|いりぐち|entrance|noun|N5|入口はあちらです。|The entrance is over there.
+|出口|でぐち|exit|noun|N5|東口の出口で会いましょう。|Let's meet at the east exit.
+|右|みぎ|right|noun|N5|右に曲がってください。|Please turn right.
+|左|ひだり|left|noun|N5|銀行は左側にあります。|The bank is on the left.
+|上|うえ|above; on top|noun|N5|机の上に本があります。|There's a book on the desk.
+|下|した|below; under|noun|N5|椅子の下に猫がいます。|There's a cat under the chair.
+|中|なか|inside|noun|N5|かばんの中に財布があります。|There's a wallet inside the bag.
+|外|そと|outside|noun|N5|外は寒いです。|It's cold outside.
+|前|まえ|front|noun|N5|駅の前で待っています。|I'm waiting in front of the station.
+|後ろ|うしろ|behind; back|noun|N5|後ろを見てください。|Please look behind you.
+|横|よこ|side; beside|noun|N5|本屋の横に銀行があります。|There's a bank beside the bookstore.
+|近く|ちかく|nearby|noun|N5|近くにコンビニがありますか。|Is there a convenience store nearby?
+|間|あいだ|between|noun|N5|銀行と本屋の間に花屋があります。|There's a florist between the bank and the bookstore.
+|向こう|むこう|over there; the other side|noun|N5|川の向こうに山があります。|There's a mountain across the river.
+|東|ひがし|east|noun|N5|太陽は東から出ます。|The sun rises in the east.
+|西|にし|west|noun|N5|西の空が赤いです。|The western sky is red.
+|南|みなみ|south|noun|N5|南の島へ行きたいです。|I want to go to a southern island.
+|北|きた|north|noun|N5|北海道は日本の北にあります。|Hokkaido is in the north of Japan.
+|真っ直ぐ|まっすぐ|straight ahead|adverb|N4|この道を真っ直ぐ行ってください。|Please go straight along this road.
+|場所|ばしょ|place; location|noun|N4|会議の場所はどこですか。|Where is the meeting?
+|所|ところ|place|noun|N5|静かな所に住みたいです。|I want to live in a quiet place.
+
+@deck core-transport | Transport & Travel | 交通・旅行 | 🚃 | N5 | Trains, tickets, sightseeing and getting from A to B.
+|電車|でんしゃ|train|noun|N5|電車で会社に行きます。|I go to work by train.
+|地下鉄|ちかてつ|subway|noun|N5|地下鉄は便利です。|The subway is convenient.
+|新幹線|しんかんせん|bullet train|noun|N4|新幹線で大阪へ行きます。|I'll go to Osaka by bullet train.
+|バス|バス|bus|noun|N5|バスで学校へ行きます。|I go to school by bus.
+|タクシー|タクシー|taxi|noun|N5|タクシーを呼んでください。|Please call a taxi.
+|車|くるま|car|noun|N5|車を運転します。|I drive a car.
+|自転車|じてんしゃ|bicycle|noun|N5|自転車で駅まで行きます。|I ride my bike to the station.
+|飛行機|ひこうき|airplane|noun|N5|飛行機で沖縄に行きました。|I went to Okinawa by plane.
+|船|ふね|ship; boat|noun|N5|船で島へ行きます。|We go to the island by boat.
+|切符|きっぷ|ticket|noun|N5|切符を買ってください。|Please buy a ticket.
+|～行き|～いき|bound for ~|suffix|N4|東京行きの電車に乗ります。|I'll take the train bound for Tokyo.
+|乗る|のる|to ride; to get on|verb|N5|電車に乗りましょう。|Let's get on the train.
+|降りる|おりる|to get off|verb|N5|次の駅で降ります。|I get off at the next station.
+|乗り換える|のりかえる|to transfer (trains)|verb|N4|新宿で乗り換えます。|I transfer at Shinjuku.
+|着く|つく|to arrive|verb|N5|何時に着きますか。|What time will you arrive?
+|出発|しゅっぱつ|departure|noun|N4|出発は九時です。|Departure is at nine.
+|到着|とうちゃく|arrival|noun|N4|飛行機の到着が遅れています。|The plane's arrival is delayed.
+|旅行|りょこう|trip; travel|noun|N5|来月旅行に行きます。|I'm going on a trip next month.
+|観光|かんこう|sightseeing|noun|N4|京都で観光しました。|I went sightseeing in Kyoto.
+|荷物|にもつ|luggage; package|noun|N5|荷物が重いです。|The luggage is heavy.
+|パスポート|パスポート|passport|noun|N5|パスポートを見せてください。|Please show your passport.
+|予約|よやく|reservation|noun|N4|ホテルを予約しました。|I booked a hotel.
+|運転|うんてん|driving|noun|N4|運転ができますか。|Can you drive?
+|道路|どうろ|road|noun|N4|道路が込んでいます。|The road is congested.
+|込む|こむ|to be crowded|verb|N4|朝の電車は込んでいます。|Morning trains are crowded.
+|空く|あく|to become vacant|verb|N4|この席は空いていますか。|Is this seat free?
+|席|せき|seat|noun|N4|窓側の席をお願いします。|A window seat, please.
+|遅れる|おくれる|to be late; to be delayed|verb|N4|電車が遅れています。|The train is delayed.
+|間に合う|まにあう|to be in time|verb|N4|急げば間に合います。|If we hurry we'll make it.
+|ホーム|ホーム|platform|noun|N4|三番ホームから出ます。|It leaves from platform three.
+|改札|かいさつ|ticket gate|noun|N4|改札の前で会いましょう。|Let's meet in front of the ticket gate.
+|駐車場|ちゅうしゃじょう|parking lot|noun|N4|駐車場はどこですか。|Where's the parking lot?
+|お土産|おみやげ|souvenir|noun|N4|家族にお土産を買いました。|I bought souvenirs for my family.
+|案内|あんない|guidance; information|noun|N4|町を案内します。|I'll show you around town.
+|見物|けんぶつ|sightseeing; watching|noun|N4|祭りを見物しました。|We watched the festival.
+|歩く|あるく|to walk|verb|N5|駅まで歩きます。|I walk to the station.
+|走る|はしる|to run|verb|N5|毎朝公園を走ります。|I run in the park every morning.
+|急ぐ|いそぐ|to hurry|verb|N4|急いでください。|Please hurry.
+|曲がる|まがる|to turn|verb|N5|あの角を左に曲がってください。|Please turn left at that corner.
+|渡る|わたる|to cross|verb|N5|橋を渡ります。|I cross the bridge.
+|戻る|もどる|to return; to go back|verb|N4|すぐ戻ります。|I'll be right back.
+|泊まる|とまる|to stay overnight|verb|N4|旅館に泊まりました。|We stayed at a Japanese inn.
+|地下|ちか|underground; basement|noun|N4|地下に食料品売り場があります。|The food floor is in the basement.
+|事故|じこ|accident|noun|N4|事故で電車が止まりました。|The train stopped due to an accident.
+|遠い|とおい|far|i-adjective|N5|駅は遠いですか。|Is the station far?
+
+@deck core-body-health | Body & Health | 体・健康 | 🩺 | N5 | Body parts, feeling sick and visiting the doctor.
+|体|からだ|body|noun|N5|体に気をつけてください。|Please take care of yourself.
+|頭|あたま|head|noun|N5|頭が痛いです。|I have a headache.
+|顔|かお|face|noun|N5|顔を洗います。|I wash my face.
+|目|め|eye|noun|N5|目が疲れました。|My eyes are tired.
+|耳|みみ|ear|noun|N5|耳が痛いです。|My ear hurts.
+|鼻|はな|nose|noun|N5|鼻水が出ます。|I have a runny nose.
+|口|くち|mouth|noun|N5|口を開けてください。|Please open your mouth.
+|歯|は|tooth|noun|N5|歯を磨きます。|I brush my teeth.
+|手|て|hand|noun|N5|手を洗ってください。|Please wash your hands.
+|足|あし|leg; foot|noun|N5|足が痛いです。|My leg hurts.
+|指|ゆび|finger|noun|N4|指を切りました。|I cut my finger.
+|首|くび|neck|noun|N4|首が痛いです。|My neck hurts.
+|背|せ|height; back|noun|N5|兄は背が高いです。|My older brother is tall.
+|髪|かみ|hair|noun|N4|髪を切りました。|I got a haircut.
+|喉|のど|throat|noun|N4|喉が痛いです。|My throat hurts.
+|お腹|おなか|stomach|noun|N5|お腹が痛いです。|I have a stomachache.
+|心|こころ|heart; mind|noun|N4|心が温かい人です。|He's a warm-hearted person.
+|声|こえ|voice|noun|N5|大きい声で話してください。|Please speak in a loud voice.
+|病気|びょうき|illness|noun|N5|病気で学校を休みました。|I missed school because I was sick.
+|風邪|かぜ|cold (illness)|noun|N5|風邪をひきました。|I caught a cold.
+|熱|ねつ|fever; heat|noun|N4|熱があります。|I have a fever.
+|薬|くすり|medicine|noun|N5|薬を飲んでください。|Please take your medicine.
+|痛い|いたい|painful|i-adjective|N5|どこが痛いですか。|Where does it hurt?
+|怪我|けが|injury|noun|N4|足に怪我をしました。|I injured my leg.
+|元気|げんき|healthy; energetic|na-adjective|N5|お元気ですか。|How are you?
+|健康|けんこう|health|noun|N4|健康のために運動します。|I exercise for my health.
+|疲れる|つかれる|to get tired|verb|N5|今日はとても疲れました。|I'm very tired today.
+|休む|やすむ|to rest; to be absent|verb|N5|少し休みましょう。|Let's rest a bit.
+|寝る|ねる|to sleep; to go to bed|verb|N5|十一時に寝ます。|I go to bed at eleven.
+|起きる|おきる|to get up; to wake up|verb|N5|毎朝六時に起きます。|I get up at six every morning.
+|治る|なおる|to get better; to heal|verb|N4|風邪が治りました。|My cold got better.
+|入院|にゅういん|hospitalization|noun|N4|父は入院しています。|My father is in the hospital.
+|看護師|かんごし|nurse|noun|N4|看護師さんに聞いてください。|Please ask the nurse.
+|運動|うんどう|exercise|noun|N4|毎日運動しています。|I exercise every day.
+|気分|きぶん|feeling; mood|noun|N4|気分が悪いです。|I feel sick.
+|具合|ぐあい|condition; health|noun|N4|具合はどうですか。|How are you feeling?
+|太る|ふとる|to gain weight|verb|N4|最近太りました。|I've gained weight lately.
+|痩せる|やせる|to lose weight|verb|N4|少し痩せたいです。|I want to lose a little weight.
+|汗|あせ|sweat|noun|N4|汗をかきました。|I sweated.
+|血|ち|blood|noun|N4|指から血が出ています。|My finger is bleeding.
+|眠い|ねむい|sleepy|i-adjective|N4|昨日遅く寝たので眠いです。|I'm sleepy because I went to bed late.
+|咳|せき|cough|noun|N4|咳が止まりません。|I can't stop coughing.
+|保険証|ほけんしょう|health insurance card|noun|N4|保険証を持ってきてください。|Please bring your insurance card.
+|歯医者|はいしゃ|dentist|noun|N4|明日歯医者に行きます。|I'm going to the dentist tomorrow.
+|救急車|きゅうきゅうしゃ|ambulance|noun|N4|救急車を呼んでください。|Please call an ambulance.
+
+@deck core-nature-weather | Nature & Weather | 自然・天気 | ⛅ | N5 | Talking about the weather, seasons and the natural world.
+|天気|てんき|weather|noun|N5|今日はいい天気ですね。|Nice weather today, isn't it?
+|天気予報|てんきよほう|weather forecast|noun|N4|天気予報によると明日は雨です。|According to the forecast it will rain tomorrow.
+|雨|あめ|rain|noun|N5|雨が降っています。|It's raining.
+|雪|ゆき|snow|noun|N5|雪が降りました。|It snowed.
+|風|かぜ|wind|noun|N5|今日は風が強いです。|The wind is strong today.
+|雲|くも|cloud|noun|N5|空に雲がありません。|There are no clouds in the sky.
+|晴れ|はれ|clear weather|noun|N5|明日は晴れです。|Tomorrow will be sunny.
+|曇り|くもり|cloudy weather|noun|N5|今日は曇りです。|It's cloudy today.
+|台風|たいふう|typhoon|noun|N4|台風が来ます。|A typhoon is coming.
+|地震|じしん|earthquake|noun|N4|昨日地震がありました。|There was an earthquake yesterday.
+|暑い|あつい|hot (weather)|i-adjective|N5|今日はとても暑いです。|It's very hot today.
+|寒い|さむい|cold (weather)|i-adjective|N5|北海道の冬は寒いです。|Winter in Hokkaido is cold.
+|暖かい|あたたかい|warm (weather)|i-adjective|N5|春は暖かいです。|Spring is warm.
+|涼しい|すずしい|cool; refreshing|i-adjective|N5|秋は涼しいです。|Autumn is cool.
+|降る|ふる|to fall (rain, snow)|verb|N5|雨が降りそうです。|It looks like it will rain.
+|晴れる|はれる|to clear up|verb|N4|午後から晴れるでしょう。|It will probably clear up in the afternoon.
+|吹く|ふく|to blow|verb|N5|強い風が吹いています。|A strong wind is blowing.
+|空|そら|sky|noun|N5|空が青いです。|The sky is blue.
+|太陽|たいよう|sun|noun|N4|太陽が出ました。|The sun came out.
+|星|ほし|star|noun|N5|星がきれいですね。|The stars are beautiful.
+|山|やま|mountain|noun|N5|週末山に登ります。|I'm climbing a mountain this weekend.
+|川|かわ|river|noun|N5|川で泳ぎました。|I swam in the river.
+|海|うみ|sea; ocean|noun|N5|夏は海へ行きます。|I go to the sea in summer.
+|池|いけ|pond|noun|N5|池に魚がいます。|There are fish in the pond.
+|島|しま|island|noun|N4|日本は島国です。|Japan is an island nation.
+|森|もり|forest|noun|N4|森を散歩しました。|I walked in the forest.
+|木|き|tree; wood|noun|N5|庭に大きい木があります。|There's a big tree in the garden.
+|花|はな|flower|noun|N5|花をもらいました。|I received flowers.
+|桜|さくら|cherry blossom|noun|N4|桜が咲きました。|The cherry blossoms have bloomed.
+|草|くさ|grass|noun|N4|庭の草を取りました。|I weeded the garden.
+|石|いし|stone|noun|N4|石を投げないでください。|Please don't throw stones.
+|動物|どうぶつ|animal|noun|N5|動物が好きです。|I like animals.
+|犬|いぬ|dog|noun|N5|犬を飼っています。|I have a dog.
+|猫|ねこ|cat|noun|N5|猫が寝ています。|The cat is sleeping.
+|鳥|とり|bird|noun|N5|鳥が鳴いています。|Birds are singing.
+|虫|むし|insect; bug|noun|N4|部屋に虫がいます。|There's a bug in the room.
+|馬|うま|horse|noun|N4|馬に乗ったことがあります。|I've ridden a horse.
+|牛|うし|cow|noun|N4|牛が草を食べています。|The cow is eating grass.
+|自然|しぜん|nature|noun|N4|田舎は自然が多いです。|There's lots of nature in the countryside.
+|空気|くうき|air|noun|N4|山の空気はきれいです。|The mountain air is clean.
+|光|ひかり|light|noun|N4|窓から光が入ります。|Light comes in through the window.
+|火|ひ|fire|noun|N4|火に気をつけてください。|Be careful with fire.
+|湖|みずうみ|lake|noun|N4|湖でボートに乗りました。|We rode a boat on the lake.
+|景色|けしき|scenery; view|noun|N4|ここからの景色はすばらしいです。|The view from here is wonderful.
+|咲く|さく|to bloom|verb|N4|花が咲いています。|The flowers are blooming.

@@ -38,6 +38,12 @@ export function AuthProvider({ children }) {
 
   useEffect(() => {
     loadUser();
+    const handleExpired = () => {
+      setUser(null);
+      setSettings(null);
+    };
+    window.addEventListener('kotoba:session-expired', handleExpired);
+    return () => window.removeEventListener('kotoba:session-expired', handleExpired);
   }, []);
 
   const login = async (usernameOrEmail, password) => {
@@ -95,6 +101,16 @@ export function AuthProvider({ children }) {
     await loadUser();
   };
 
+  const refreshSettings = async () => {
+    try {
+      const s = await api.getSettings();
+      setSettings(s);
+      return s;
+    } catch (e) {
+      return null;
+    }
+  };
+
   return (
     <AuthContext.Provider
       value={{
@@ -107,7 +123,8 @@ export function AuthProvider({ children }) {
         loginGuest,
         logout,
         updateSettings,
-        refreshUser
+        refreshUser,
+        refreshSettings
       }}
     >
       {children}

@@ -1,0 +1,133 @@
+@deck core-food | Food, Drink & Eating Out | 食べ物・飲み物 | 🍱 | N5 | Ordering at restaurants, cooking at home and everything on the table.
+|食べ物|たべもの|food|noun|N5|好きな食べ物は何ですか。|What's your favorite food?
+|飲み物|のみもの|drink; beverage|noun|N5|飲み物は何にしますか。|What would you like to drink?
+|ご飯|ごはん|rice; meal|noun|N5|ご飯を食べましょう。|Let's eat.
+|朝ご飯|あさごはん|breakfast|noun|N5|朝ご飯にパンを食べます。|I eat bread for breakfast.
+|昼ご飯|ひるごはん|lunch|noun|N5|昼ご飯はどこで食べますか。|Where will you eat lunch?
+|晩ご飯|ばんごはん|dinner|noun|N5|晩ご飯を作ります。|I'll make dinner.
+|料理|りょうり|cooking; cuisine; dish|noun|N5|日本料理が好きです。|I like Japanese cuisine.
+|水|みず|water|noun|N5|水を一杯ください。|A glass of water, please.
+|お茶|おちゃ|tea; green tea|noun|N5|お茶をどうぞ。|Here's some tea.
+|コーヒー|コーヒー|coffee|noun|N5|毎朝コーヒーを飲みます。|I drink coffee every morning.
+|牛乳|ぎゅうにゅう|milk|noun|N5|牛乳を買ってきてください。|Please go buy some milk.
+|ジュース|ジュース|juice|noun|N5|オレンジジュースをください。|Orange juice, please.
+|お酒|おさけ|alcohol; sake|noun|N5|お酒は飲みますか。|Do you drink alcohol?
+|ビール|ビール|beer|noun|N5|冷たいビールが飲みたいです。|I want to drink a cold beer.
+|肉|にく|meat|noun|N5|肉と魚とどちらが好きですか。|Which do you prefer, meat or fish?
+|牛肉|ぎゅうにく|beef|noun|N5|牛肉を五百グラムください。|500 grams of beef, please.
+|豚肉|ぶたにく|pork|noun|N5|豚肉で料理を作ります。|I'll cook with pork.
+|鶏肉|とりにく|chicken (meat)|noun|N5|鶏肉は安いです。|Chicken is cheap.
+|魚|さかな|fish|noun|N5|この魚は新鮮です。|This fish is fresh.
+|野菜|やさい|vegetable|noun|N5|野菜をたくさん食べてください。|Please eat lots of vegetables.
+|果物|くだもの|fruit|noun|N5|果物が好きです。|I like fruit.
+|卵|たまご|egg|noun|N5|卵を二つ使います。|I use two eggs.
+|パン|パン|bread|noun|N5|パン屋でパンを買いました。|I bought bread at the bakery.
+|米|こめ|(uncooked) rice|noun|N4|米を五キロ買いました。|I bought five kilos of rice.
+|りんご|りんご|apple|noun|N5|りんごを一つ食べました。|I ate an apple.
+|みかん|みかん|mandarin orange|noun|N5|冬はみかんがおいしいです。|Mandarins are tasty in winter.
+|バナナ|バナナ|banana|noun|N5|バナナを三本買いました。|I bought three bananas.
+|お菓子|おかし|sweets; snacks|noun|N5|子供はお菓子が好きです。|Kids love sweets.
+|ケーキ|ケーキ|cake|noun|N5|誕生日にケーキを食べました。|We ate cake on my birthday.
+|弁当|べんとう|boxed lunch|noun|N5|コンビニで弁当を買いました。|I bought a boxed lunch at the convenience store.
+|寿司|すし|sushi|noun|N5|寿司を食べに行きましょう。|Let's go eat sushi.
+|ラーメン|ラーメン|ramen|noun|N5|このラーメンはおいしいです。|This ramen is delicious.
+|カレー|カレー|curry|noun|N5|カレーは辛いですか。|Is the curry spicy?
+|塩|しお|salt|noun|N5|塩を少し入れてください。|Please add a little salt.
+|砂糖|さとう|sugar|noun|N5|コーヒーに砂糖を入れますか。|Do you put sugar in your coffee?
+|醤油|しょうゆ|soy sauce|noun|N5|醤油をとってください。|Please pass the soy sauce.
+|味|あじ|taste; flavor|noun|N4|この料理は味が薄いです。|This dish is bland.
+|美味しい|おいしい|delicious|i-adjective|N5|このケーキはおいしいです。|This cake is delicious.
+|まずい|まずい|tastes bad|i-adjective|N5|このコーヒーはまずいです。|This coffee tastes bad.
+|甘い|あまい|sweet|i-adjective|N5|このお菓子は甘いです。|This snack is sweet.
+|辛い|からい|spicy; salty|i-adjective|N5|カレーが辛すぎます。|The curry is too spicy.
+|苦い|にがい|bitter|i-adjective|N4|この薬は苦いです。|This medicine is bitter.
+|お腹|おなか|stomach; belly|noun|N5|お腹がすきました。|I'm hungry.
+|空く|すく|to become empty (hungry)|verb|N5|お腹がすいています。|I'm hungry.
+|喉が渇く|のどがかわく|to be thirsty|expression|N4|喉が渇きました。|I'm thirsty.
+|レストラン|レストラン|restaurant|noun|N5|駅の近くのレストランに行きました。|I went to a restaurant near the station.
+|食堂|しょくどう|cafeteria; dining hall|noun|N5|学校の食堂で食べます。|I eat in the school cafeteria.
+|喫茶店|きっさてん|coffee shop|noun|N5|喫茶店で友達を待ちます。|I'll wait for my friend at a coffee shop.
+|メニュー|メニュー|menu|noun|N5|メニューを見せてください。|Please show me the menu.
+|注文|ちゅうもん|order|noun|N4|注文はお決まりですか。|Are you ready to order?
+|お箸|おはし|chopsticks|noun|N5|お箸で食べます。|I eat with chopsticks.
+|スプーン|スプーン|spoon|noun|N5|スプーンをください。|A spoon, please.
+|フォーク|フォーク|fork|noun|N5|フォークとナイフを使います。|I use a fork and knife.
+|皿|さら|plate; dish|noun|N5|お皿を洗いました。|I washed the dishes.
+|茶碗|ちゃわん|rice bowl|noun|N5|茶碗にご飯を入れます。|I put rice in the bowl.
+|コップ|コップ|cup; glass|noun|N5|コップに水を入れてください。|Please put water in the glass.
+|お会計|おかいけい|the bill; check|noun|N4|すみません、お会計をお願いします。|Excuse me, the check please.
+|食事|しょくじ|meal|noun|N4|一緒に食事をしませんか。|Would you like to have a meal together?
+|飲む|のむ|to drink; to take (medicine)|verb|N5|毎朝牛乳を飲みます。|I drink milk every morning.
+|食べる|たべる|to eat|verb|N5|一緒に食べましょう。|Let's eat together.
+|作る|つくる|to make; to cook|verb|N5|母がケーキを作りました。|My mother made a cake.
+|焼く|やく|to bake; to grill|verb|N4|魚を焼きます。|I grill fish.
+|切る|きる|to cut|verb|N5|野菜を切ってください。|Please cut the vegetables.
+|味噌汁|みそしる|miso soup|noun|N5|毎朝味噌汁を飲みます。|I have miso soup every morning.
+|おにぎり|おにぎり|rice ball|noun|N5|おにぎりを二つ買いました。|I bought two rice balls.
+|豆腐|とうふ|tofu|noun|N4|豆腐は体にいいです。|Tofu is good for your health.
+|食料品|しょくりょうひん|groceries|noun|N4|スーパーで食料品を買います。|I buy groceries at the supermarket.
+|冷たい|つめたい|cold (to touch)|i-adjective|N5|冷たい水が飲みたいです。|I want to drink cold water.
+|温かい|あたたかい|warm|i-adjective|N4|温かいスープを飲みました。|I had warm soup.
+|お代わり|おかわり|second helping; refill|noun|N4|ご飯のおかわりをください。|Another bowl of rice, please.
+
+@deck core-home | Home & Everyday Objects | 家・身の回りの物 | 🏠 | N5 | Rooms, furniture and the things you use every day.
+|家|いえ|house; home|noun|N5|家に帰ります。|I'm going home.
+|うち|うち|home; my house|noun|N5|うちに遊びに来てください。|Please come visit my place.
+|部屋|へや|room|noun|N5|私の部屋は狭いです。|My room is small.
+|台所|だいどころ|kitchen|noun|N5|母は台所にいます。|Mom is in the kitchen.
+|お風呂|おふろ|bath|noun|N5|毎晩お風呂に入ります。|I take a bath every night.
+|トイレ|トイレ|toilet; restroom|noun|N5|トイレはどこですか。|Where is the restroom?
+|玄関|げんかん|entrance hall|noun|N4|玄関で靴を脱ぎます。|You take off your shoes at the entrance.
+|窓|まど|window|noun|N5|窓を開けてください。|Please open the window.
+|ドア|ドア|door|noun|N5|ドアを閉めてください。|Please close the door.
+|戸|と|door (sliding)|noun|N5|戸を開けました。|I opened the door.
+|階段|かいだん|stairs|noun|N5|階段を上がってください。|Please go up the stairs.
+|庭|にわ|garden; yard|noun|N5|庭に花が咲いています。|Flowers are blooming in the garden.
+|机|つくえ|desk|noun|N5|机の上に本があります。|There's a book on the desk.
+|椅子|いす|chair|noun|N5|椅子に座ってください。|Please sit on the chair.
+|ベッド|ベッド|bed|noun|N5|ベッドで寝ます。|I sleep in a bed.
+|テーブル|テーブル|table|noun|N5|テーブルの上を片付けます。|I'll clear the table.
+|冷蔵庫|れいぞうこ|refrigerator|noun|N5|牛乳は冷蔵庫にあります。|The milk is in the fridge.
+|テレビ|テレビ|television|noun|N5|夜テレビを見ます。|I watch TV at night.
+|電気|でんき|electricity; light|noun|N5|電気を消してください。|Please turn off the light.
+|エアコン|エアコン|air conditioner|noun|N4|エアコンをつけましょう。|Let's turn on the AC.
+|洗濯機|せんたくき|washing machine|noun|N4|洗濯機が壊れました。|The washing machine broke.
+|鍵|かぎ|key; lock|noun|N5|鍵をなくしました。|I lost my key.
+|本|ほん|book|noun|N5|毎晩本を読みます。|I read a book every night.
+|新聞|しんぶん|newspaper|noun|N5|父は毎朝新聞を読みます。|My father reads the newspaper every morning.
+|雑誌|ざっし|magazine|noun|N5|雑誌を買いました。|I bought a magazine.
+|手紙|てがみ|letter|noun|N5|友達に手紙を書きました。|I wrote a letter to a friend.
+|紙|かみ|paper|noun|N5|紙に名前を書いてください。|Please write your name on the paper.
+|ペン|ペン|pen|noun|N5|ペンを貸してください。|Please lend me a pen.
+|鉛筆|えんぴつ|pencil|noun|N5|鉛筆で書いてください。|Please write in pencil.
+|かばん|かばん|bag|noun|N5|かばんの中に何がありますか。|What's in your bag?
+|傘|かさ|umbrella|noun|N5|雨なので傘を持って行きます。|It's raining, so I'll take an umbrella.
+|財布|さいふ|wallet|noun|N5|財布を忘れました。|I forgot my wallet.
+|携帯電話|けいたいでんわ|mobile phone|noun|N4|携帯電話の番号を教えてください。|Please tell me your cell number.
+|スマホ|スマホ|smartphone|noun|N4|スマホで写真を撮ります。|I take photos with my smartphone.
+|電話|でんわ|telephone; phone call|noun|N5|後で電話します。|I'll call you later.
+|パソコン|パソコン|personal computer|noun|N4|パソコンで仕事をします。|I work on my computer.
+|写真|しゃしん|photograph|noun|N5|写真を撮ってもいいですか。|May I take a photo?
+|カメラ|カメラ|camera|noun|N5|新しいカメラが欲しいです。|I want a new camera.
+|箱|はこ|box|noun|N5|箱の中に何がありますか。|What's in the box?
+|物|もの|thing; object|noun|N5|大事な物はかばんに入れてください。|Put important things in your bag.
+|ゴミ|ゴミ|garbage|noun|N4|ゴミを出してください。|Please take out the trash.
+|タオル|タオル|towel|noun|N5|タオルを貸してください。|Please lend me a towel.
+|石鹸|せっけん|soap|noun|N5|石鹸で手を洗います。|I wash my hands with soap.
+|歯ブラシ|はブラシ|toothbrush|noun|N5|新しい歯ブラシを買いました。|I bought a new toothbrush.
+|布団|ふとん|futon|noun|N4|布団を干しました。|I aired out the futon.
+|棚|たな|shelf|noun|N4|本を棚に戻してください。|Please put the book back on the shelf.
+|鏡|かがみ|mirror|noun|N4|鏡を見ます。|I look in the mirror.
+|時計|とけい|clock; watch|noun|N5|時計が止まっています。|The clock has stopped.
+|ポケット|ポケット|pocket|noun|N5|ポケットに鍵があります。|There's a key in my pocket.
+|眼鏡|めがね|glasses|noun|N5|眼鏡をかけています。|I wear glasses.
+|地図|ちず|map|noun|N5|地図を見せてください。|Please show me the map.
+|家賃|やちん|rent|noun|N4|家賃は月八万円です。|The rent is 80,000 yen a month.
+|引っ越す|ひっこす|to move (house)|verb|N4|来月大阪に引っ越します。|I'm moving to Osaka next month.
+|住む|すむ|to live (reside)|verb|N5|東京に住んでいます。|I live in Tokyo.
+|掃除|そうじ|cleaning|noun|N5|週末に部屋を掃除します。|I clean my room on weekends.
+|洗濯|せんたく|laundry|noun|N5|日曜日に洗濯をします。|I do laundry on Sunday.
+|片付ける|かたづける|to tidy up|verb|N4|部屋を片付けてください。|Please tidy up your room.
+|アパート|アパート|apartment|noun|N5|駅の近くのアパートに住んでいます。|I live in an apartment near the station.
+|マンション|マンション|condominium|noun|N4|新しいマンションに引っ越しました。|I moved into a new condo.
+|壁|かべ|wall|noun|N4|壁に絵をかけました。|I hung a picture on the wall.

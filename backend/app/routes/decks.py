@@ -7,6 +7,7 @@ from app.database import get_db
 from app.models import Deck, Word, UserProgress, User
 from app.auth import get_current_user_optional, get_current_user_required
 from app.schemas import DeckOut, WordOut, ProgressOut, DeckStats, MessageResponse
+from app.algorithm import compute_mastery_percentage
 
 def is_card_due(next_review_due, now: datetime) -> bool:
     if next_review_due is None:
@@ -56,10 +57,7 @@ def list_decks(
             if p.is_in_review and is_card_due(p.next_review_due, now)
         )
 
-        total_stars = sum(p.star_rating for p in user_progs)
-        mastery_pct = 0.0
-        if total_words > 0:
-            mastery_pct = round((total_stars / (total_words * 5.0)) * 100, 1)
+        mastery_pct = compute_mastery_percentage((p.star_rating for p in user_progs), total_words)
 
         deck_dict = {
             "id": d.id,
@@ -84,6 +82,66 @@ def list_decks(
         results.append(DeckOut(**deck_dict))
 
     return results
+
+
+# Summary endpoint (must be declared before /{deck_id} so "summary" is not parsed as an id)
+@router.get("/summary", response_model=DeckStats)
+def get_deck_summary(
+    level: Optional[str] = Query(None, description="Optional filter by 'N5' or 'N4'"),
+    user: User = Depends(get_current_user_optional),
+    db: Session = Depends(get_db)
+):
+    query = db.query(Word, UserProgress).join(
+        UserProgress,
+        (Word.id == UserProgress.word_id) & (UserProgress.user_id == user.id)
+    )
+    if level:
+        query = query.filter(Word.jlpt_level == level.upper())
+
+    all_pairs = query.all()
+    total_words = len(all_pairs)
+    star_distribution = {1: 0, 2: 0, 3: 0, 4: 0, 5: 0}
+    mastered = familiar = learning = unfamiliar = 0
+    total_attempts = correct_attempts = words_in_review = 0
+
+    for word, prog in all_pairs:
+        s = prog.star_rating
+        star_distribution[s] = star_distribution.get(s, 0) + 1
+        if s == 5:
+            mastered += 1
+        elif s in (3, 4):
+            familiar += 1
+        elif s == 2:
+            learning += 1
+        else:
+            unfamiliar += 1
+
+        if prog.is_in_review:
+            words_in_review += 1
+
+        total_attempts += prog.total_attempts
+        correct_attempts += prog.correct_attempts
+
+    overall_accuracy = round((correct_attempts / total_attempts) * 100, 1) if total_attempts > 0 else 0.0
+
+    level_counts = {}
+    level_query = db.query(Word.jlpt_level, func.count(Word.id)).group_by(Word.jlpt_level).all()
+    for lvl, count in level_query:
+        level_counts[lvl] = count
+
+    return DeckStats(
+        total_words=total_words,
+        words_in_review=words_in_review,
+        mastered_count=mastered,
+        familiar_count=familiar,
+        learning_count=learning,
+        unfamiliar_count=unfamiliar,
+        overall_accuracy=overall_accuracy,
+        total_reviews_done=total_attempts,
+        star_distribution=star_distribution,
+        level_counts=level_counts,
+        chapter_mastery={}
+    )
 
 
 @router.get("/{deck_id}")
@@ -142,8 +200,7 @@ def get_deck_detail(
     words_in_review = sum(1 for p in progs if p.is_in_review)
     mastered = sum(1 for p in progs if p.star_rating == 5)
     due_count = sum(1 for p in progs if p.is_in_review and is_card_due(p.next_review_due, now))
-    total_stars = sum(p.star_rating for p in progs)
-    mastery_pct = round((total_stars / (len(words) * 5.0)) * 100, 1) if words else 0.0
+    mastery_pct = compute_mastery_percentage((p.star_rating for p in progs), len(words))
 
     return {
         "id": deck.id,
@@ -211,66 +268,6 @@ def add_deck_to_review_queue(
     return MessageResponse(
         message=f"Added {count} new words from '{deck.name}' to your review queue!",
         success=True
-    )
-
-
-# Backward compatible summary endpoint
-@router.get("/summary", response_model=DeckStats)
-def get_deck_summary(
-    level: Optional[str] = Query(None, description="Optional filter by 'N5' or 'N4'"),
-    user: User = Depends(get_current_user_optional),
-    db: Session = Depends(get_db)
-):
-    query = db.query(Word, UserProgress).join(
-        UserProgress,
-        (Word.id == UserProgress.word_id) & (UserProgress.user_id == user.id)
-    )
-    if level:
-        query = query.filter(Word.jlpt_level == level.upper())
-
-    all_pairs = query.all()
-    total_words = len(all_pairs)
-    star_distribution = {1: 0, 2: 0, 3: 0, 4: 0, 5: 0}
-    mastered = familiar = learning = unfamiliar = 0
-    total_attempts = correct_attempts = words_in_review = 0
-
-    for word, prog in all_pairs:
-        s = prog.star_rating
-        star_distribution[s] = star_distribution.get(s, 0) + 1
-        if s == 5:
-            mastered += 1
-        elif s in (3, 4):
-            familiar += 1
-        elif s == 2:
-            learning += 1
-        else:
-            unfamiliar += 1
-
-        if prog.is_in_review:
-            words_in_review += 1
-
-        total_attempts += prog.total_attempts
-        correct_attempts += prog.correct_attempts
-
-    overall_accuracy = round((correct_attempts / total_attempts) * 100, 1) if total_attempts > 0 else 0.0
-
-    level_counts = {}
-    level_query = db.query(Word.jlpt_level, func.count(Word.id)).group_by(Word.jlpt_level).all()
-    for lvl, count in level_query:
-        level_counts[lvl] = count
-
-    return DeckStats(
-        total_words=total_words,
-        words_in_review=words_in_review,
-        mastered_count=mastered,
-        familiar_count=familiar,
-        learning_count=learning,
-        unfamiliar_count=unfamiliar,
-        overall_accuracy=overall_accuracy,
-        total_reviews_done=total_attempts,
-        star_distribution=star_distribution,
-        level_counts=level_counts,
-        chapter_mastery={}
     )
 
 

@@ -8,8 +8,9 @@ from app.config import settings
 from app.database import engine, SessionLocal, Base
 from app.seed import init_db, seed_vocab, seed_chapters
 from app.seed_themed import seed_database
+from app.core_vocab import seed_core_vocab
 from app.auth import ensure_demo_user
-from app.routes import quiz, decks, words, ai, chapters, auth, reviews, stats, settings as settings_route
+from app.routes import quiz, decks, words, ai, chapters, auth, reviews, stats, settings as settings_route, study
 
 FRONTEND_DIR = Path(__file__).resolve().parent.parent.parent / "frontend"
 
@@ -26,6 +27,12 @@ async def lifespan(app: FastAPI):
         ensure_demo_user(db)
         seed_chapters(db, user_id=1)
         seed_vocab(db, user_id=1)
+        try:
+            counts = seed_core_vocab(db)
+            print(f"Core 1000 ready: {counts}")
+        except Exception as e:
+            db.rollback()
+            print(f"Warning during Core 1000 seed: {e}")
     finally:
         db.close()
     yield
@@ -57,6 +64,7 @@ app.include_router(settings_route.router, prefix="/api")
 app.include_router(quiz.router, prefix="/api")
 app.include_router(chapters.router, prefix="/api")
 app.include_router(ai.router, prefix="/api")
+app.include_router(study.router, prefix="/api")
 
 FRONTEND_DIR = Path(__file__).resolve().parent.parent.parent / "frontend"
 FRONTEND_DIST = FRONTEND_DIR / "dist"

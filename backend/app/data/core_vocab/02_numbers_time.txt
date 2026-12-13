@@ -1,0 +1,123 @@
+@deck core-numbers | Numbers & Counters | 数・助数詞 | 🔢 | N5 | Counting people, things, money and age the Japanese way.
+|一|いち|one|noun|N5|一から十まで数えてください。|Please count from one to ten.
+|二|に|two|noun|N5|二時に会いましょう。|Let's meet at two o'clock.
+|三|さん|three|noun|N5|三階に行きます。|I'm going to the third floor.
+|四|よん|four|noun|N5|四月に日本へ行きます。|I'm going to Japan in April.
+|五|ご|five|noun|N5|五分待ってください。|Please wait five minutes.
+|六|ろく|six|noun|N5|六時に起きます。|I get up at six.
+|七|なな|seven|noun|N5|一週間は七日です。|A week has seven days.
+|八|はち|eight|noun|N5|八百円です。|It's 800 yen.
+|九|きゅう|nine|noun|N5|九時から授業です。|Class starts at nine.
+|十|じゅう|ten|noun|N5|十人来ました。|Ten people came.
+|百|ひゃく|hundred|noun|N5|このペンは百円です。|This pen is 100 yen.
+|千|せん|thousand|noun|N5|千円札を持っていますか。|Do you have a 1,000-yen bill?
+|万|まん|ten thousand|noun|N5|このカメラは三万円です。|This camera is 30,000 yen.
+|零|れい|zero|noun|N5|電話番号は〇三の…です。|The phone number is 03...
+|一つ|ひとつ|one (thing)|noun|N5|りんごを一つください。|One apple, please.
+|二つ|ふたつ|two (things)|noun|N5|卵を二つ買いました。|I bought two eggs.
+|三つ|みっつ|three (things)|noun|N5|質問が三つあります。|I have three questions.
+|四つ|よっつ|four (things)|noun|N5|椅子が四つあります。|There are four chairs.
+|五つ|いつつ|five (things)|noun|N5|お皿を五つ出してください。|Please put out five plates.
+|六つ|むっつ|six (things)|noun|N5|ケーキを六つ買いました。|I bought six cakes.
+|七つ|ななつ|seven (things)|noun|N5|七つの海を旅したい。|I want to travel the seven seas.
+|八つ|やっつ|eight (things)|noun|N5|みかんが八つあります。|There are eight mandarins.
+|九つ|ここのつ|nine (things)|noun|N5|箱が九つあります。|There are nine boxes.
+|十|とお|ten (things)|noun|N5|ボールが十あります。|There are ten balls.
+|一人|ひとり|one person; alone|noun|N5|一人で旅行します。|I travel alone.
+|二人|ふたり|two people|noun|N5|二人で映画を見ました。|The two of us watched a movie.
+|何人|なんにん|how many people|noun|N5|家族は何人ですか。|How many people are in your family?
+|～枚|～まい|counter for flat things|counter|N5|切手を三枚ください。|Three stamps, please.
+|～本|～ほん|counter for long things|counter|N5|鉛筆が二本あります。|There are two pencils.
+|～冊|～さつ|counter for books|counter|N5|本を五冊借りました。|I borrowed five books.
+|～台|～だい|counter for machines/cars|counter|N5|車が二台あります。|There are two cars.
+|～匹|～ひき|counter for small animals|counter|N5|猫を一匹飼っています。|I have one cat.
+|～個|～こ|counter for small objects|counter|N5|卵を十個買いました。|I bought ten eggs.
+|～杯|～はい|counter for cups/glasses|counter|N5|コーヒーを一杯飲みました。|I drank a cup of coffee.
+|～階|～かい|counter for floors|counter|N5|トイレは二階です。|The toilet is on the second floor.
+|～回|～かい|counter for times|counter|N5|一日に三回薬を飲みます。|I take medicine three times a day.
+|～歳|～さい|counter for age|counter|N5|弟は十歳です。|My younger brother is ten years old.
+|～円|～えん|yen|counter|N5|全部で五百円です。|It's 500 yen in total.
+|番号|ばんごう|number|noun|N5|電話番号を教えてください。|Please tell me your phone number.
+|～番|～ばん|number ~ (order)|counter|N5|三番のバスに乗ってください。|Please take bus number three.
+|半分|はんぶん|half|noun|N5|ケーキを半分食べました。|I ate half of the cake.
+|全部|ぜんぶ|all; everything|noun|N5|全部でいくらですか。|How much is it altogether?
+|少し|すこし|a little; a few|adverb|N5|少し日本語が話せます。|I can speak a little Japanese.
+|たくさん|たくさん|a lot; many|adverb|N5|宿題がたくさんあります。|I have a lot of homework.
+|多い|おおい|many; numerous|i-adjective|N5|東京は人が多いです。|Tokyo has a lot of people.
+|少ない|すくない|few; scarce|i-adjective|N5|この町は店が少ないです。|This town has few shops.
+|～ぐらい|～ぐらい|about; approximately|suffix|N5|駅まで十分ぐらいです。|It's about ten minutes to the station.
+|～だけ|～だけ|only; just|particle|N5|水だけ飲みました。|I only drank water.
+|数字|すうじ|numeral; digit|noun|N4|この数字は何ですか。|What is this number?
+|大勢|おおぜい|many people; a crowd|noun|N4|駅に大勢の人がいました。|There were crowds of people at the station.
+
+@deck core-time | Time & Calendar | 時間・暦 | 🗓️ | N5 | Days, months, clock time and talking about when things happen.
+|今|いま|now|noun|N5|今、何時ですか。|What time is it now?
+|今日|きょう|today|noun|N5|今日は暑いですね。|It's hot today, isn't it?
+|明日|あした|tomorrow|noun|N5|明日、テストがあります。|There's a test tomorrow.
+|昨日|きのう|yesterday|noun|N5|昨日は雨でした。|It rained yesterday.
+|あさって|あさって|day after tomorrow|noun|N5|あさって東京へ行きます。|I'm going to Tokyo the day after tomorrow.
+|一昨日|おととい|day before yesterday|noun|N5|おととい友達に会いました。|I met a friend the day before yesterday.
+|毎日|まいにち|every day|noun|N5|毎日日本語を勉強します。|I study Japanese every day.
+|朝|あさ|morning|noun|N5|朝ごはんを食べましたか。|Did you eat breakfast?
+|昼|ひる|noon; daytime|noun|N5|昼に会いましょう。|Let's meet at noon.
+|夜|よる|night; evening|noun|N5|夜はテレビを見ます。|I watch TV at night.
+|晩|ばん|evening|noun|N5|今晩、電話します。|I'll call you this evening.
+|今朝|けさ|this morning|noun|N5|今朝は早く起きました。|I got up early this morning.
+|今晩|こんばん|tonight|noun|N5|今晩は何を食べますか。|What will you eat tonight?
+|午前|ごぜん|a.m.; morning|noun|N5|午前九時に始まります。|It starts at 9 a.m.
+|午後|ごご|p.m.; afternoon|noun|N5|午後は暇です。|I'm free in the afternoon.
+|～時|～じ|~ o'clock|counter|N5|三時に会いましょう。|Let's meet at three.
+|～分|～ふん|~ minutes|counter|N5|あと五分で着きます。|I'll arrive in five more minutes.
+|半|はん|half past|noun|N5|七時半に起きます。|I get up at 7:30.
+|時間|じかん|time; hour(s)|noun|N5|時間がありません。|I don't have time.
+|時計|とけい|clock; watch|noun|N5|新しい時計を買いました。|I bought a new watch.
+|週|しゅう|week|noun|N5|一週に二回ジムに行きます。|I go to the gym twice a week.
+|今週|こんしゅう|this week|noun|N5|今週は忙しいです。|I'm busy this week.
+|来週|らいしゅう|next week|noun|N5|来週、旅行に行きます。|I'm going on a trip next week.
+|先週|せんしゅう|last week|noun|N5|先週、京都に行きました。|I went to Kyoto last week.
+|毎週|まいしゅう|every week|noun|N5|毎週日曜日に掃除します。|I clean every Sunday.
+|週末|しゅうまつ|weekend|noun|N4|週末は何をしますか。|What do you do on weekends?
+|月曜日|げつようび|Monday|noun|N5|月曜日は仕事です。|I work on Monday.
+|火曜日|かようび|Tuesday|noun|N5|火曜日にテストがあります。|There's a test on Tuesday.
+|水曜日|すいようび|Wednesday|noun|N5|水曜日は休みです。|Wednesday is my day off.
+|木曜日|もくようび|Thursday|noun|N5|木曜日に会議があります。|There's a meeting on Thursday.
+|金曜日|きんようび|Friday|noun|N5|金曜日の夜は飲みに行きます。|I go drinking on Friday night.
+|土曜日|どようび|Saturday|noun|N5|土曜日に買い物をします。|I go shopping on Saturday.
+|日曜日|にちようび|Sunday|noun|N5|日曜日は家で休みます。|I rest at home on Sunday.
+|月|つき|month; moon|noun|N5|月がきれいですね。|The moon is beautiful, isn't it?
+|今月|こんげつ|this month|noun|N5|今月は忙しいです。|This month is busy.
+|来月|らいげつ|next month|noun|N5|来月引っ越します。|I'm moving next month.
+|先月|せんげつ|last month|noun|N5|先月日本に来ました。|I came to Japan last month.
+|毎月|まいつき|every month|noun|N5|毎月家賃を払います。|I pay rent every month.
+|年|とし|year; age|noun|N5|年をとりました。|I've grown older.
+|今年|ことし|this year|noun|N5|今年は日本に行きたいです。|I want to go to Japan this year.
+|来年|らいねん|next year|noun|N5|来年大学に入ります。|I'll enter university next year.
+|去年|きょねん|last year|noun|N5|去年結婚しました。|I got married last year.
+|毎年|まいとし|every year|noun|N5|毎年花見をします。|We do cherry-blossom viewing every year.
+|誕生日|たんじょうび|birthday|noun|N5|誕生日はいつですか。|When is your birthday?
+|休み|やすみ|holiday; day off; break|noun|N5|明日は休みです。|Tomorrow is a day off.
+|夏休み|なつやすみ|summer vacation|noun|N5|夏休みに海へ行きました。|I went to the sea in summer vacation.
+|春|はる|spring|noun|N5|春は桜がきれいです。|Cherry blossoms are pretty in spring.
+|夏|なつ|summer|noun|N5|日本の夏は暑いです。|Summer in Japan is hot.
+|秋|あき|autumn|noun|N5|秋は紅葉がきれいです。|The autumn leaves are beautiful in fall.
+|冬|ふゆ|winter|noun|N5|冬はスキーをします。|I ski in winter.
+|季節|きせつ|season|noun|N4|どの季節が好きですか。|Which season do you like?
+|前|まえ|before; in front|noun|N5|寝る前に歯を磨きます。|I brush my teeth before bed.
+|後|あと|after; later|noun|N5|後で電話します。|I'll call you later.
+|～中|～じゅう|throughout ~|suffix|N4|一日中寝ていました。|I slept all day long.
+|最近|さいきん|recently; lately|noun|N4|最近忙しいです。|I've been busy lately.
+|最初|さいしょ|first; beginning|noun|N4|最初は難しかったです。|It was difficult at first.
+|最後|さいご|last; end|noun|N4|最後まで頑張ります。|I'll do my best until the end.
+|将来|しょうらい|future|noun|N4|将来、先生になりたいです。|I want to become a teacher in the future.
+|昔|むかし|long ago; old days|noun|N4|昔、ここは海でした。|Long ago, this was the sea.
+|予定|よてい|plan; schedule|noun|N4|週末の予定はありますか。|Do you have plans for the weekend?
+|約束|やくそく|promise; appointment|noun|N4|友達と約束があります。|I have plans with a friend.
+|時々|ときどき|sometimes|adverb|N5|時々映画を見ます。|I sometimes watch movies.
+|いつも|いつも|always|adverb|N5|いつも七時に起きます。|I always get up at seven.
+|もう|もう|already; anymore|adverb|N5|もう昼ごはんを食べました。|I already ate lunch.
+|まだ|まだ|still; not yet|adverb|N5|まだ宿題が終わっていません。|I haven't finished my homework yet.
+|すぐ|すぐ|immediately; soon|adverb|N5|すぐ行きます。|I'll go right away.
+|これから|これから|from now on|adverb|N5|これから出かけます。|I'm going out now.
+|今度|こんど|next time; this time|noun|N4|今度一緒に行きましょう。|Let's go together next time.
+|この間|このあいだ|the other day|noun|N4|この間はありがとうございました。|Thank you for the other day.
+|日|ひ|day; sun|noun|N5|その日は雨でした。|It rained that day.

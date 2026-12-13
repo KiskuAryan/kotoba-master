@@ -51,6 +51,9 @@ class UserSettings(Base):
     furigana_mode = Column(String(20), nullable=False, default="always")  # 'always', 'hover', 'off'
     audio_autoplay = Column(Boolean, nullable=False, default=True)
     theme = Column(String(20), nullable=False, default="dark")  # 'dark', 'light', 'nobunaga'
+    onboarding_completed = Column(Boolean, nullable=False, default=False)
+    preferred_level = Column(String(10), nullable=False, default="N5")
+    daily_new_words = Column(Integer, nullable=False, default=10)  # Core 1000: new words introduced per day
     created_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))
     updated_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), onupdate=lambda: datetime.now(timezone.utc))
 
@@ -93,6 +96,7 @@ class Word(Base):
     example_ja = Column(Text, nullable=True)
     example_en = Column(Text, nullable=True)
     mnemonic = Column(Text, nullable=True)
+    core_rank = Column(Integer, nullable=True, index=True)  # Position in the Kotoba Core 1000 daily course
 
     # Relationships
     deck = relationship("Deck", back_populates="words")

@@ -1,7 +1,7 @@
 import secrets
 from datetime import datetime, timezone, timedelta
-from typing import List, Dict, Any
-from fastapi import APIRouter, Depends, HTTPException, status, Request
+from typing import List, Dict, Any, Optional
+from fastapi import APIRouter, Depends, HTTPException, status, Request, Header
 from sqlalchemy.orm import Session
 from sqlalchemy import or_
 from app.database import get_db
@@ -20,6 +20,7 @@ from app.auth import (
     hash_password,
     verify_password,
     create_access_token,
+    decode_access_token,
     get_current_user_required,
     get_current_user_optional
 )
@@ -52,10 +53,22 @@ def init_user_chapters(db: Session, user_id: int):
 
 
 @router.post("/register", response_model=TokenResponse, status_code=status.HTTP_201_CREATED)
-def register_user(payload: UserRegister, db: Session = Depends(get_db)):
-    """Registers a new user, sends a welcome/confirmation email, and returns their JWT access token."""
+def register_user(
+    payload: UserRegister,
+    authorization: Optional[str] = Header(None),
+    db: Session = Depends(get_db)
+):
+    """
+    Registers a new user, sends a welcome/confirmation email, and returns their JWT access token.
+
+    If the request comes from a signed-in *guest*, the guest account is upgraded in place
+    so every review, star and note they earned as a guest is kept.
+    """
     username = payload.username.strip().lower()
     email = payload.email.strip().lower()
+
+    if "@" not in email or "." not in email.split("@")[-1]:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Please enter a valid email address.")
 
     if db.query(User).filter(User.username == username).first():
         raise HTTPException(
@@ -69,24 +82,47 @@ def register_user(payload: UserRegister, db: Session = Depends(get_db)):
             detail="Email address is already registered. Please sign in."
         )
 
+    # Detect a signed-in guest who wants to keep their progress
+    guest_user = None
+    if authorization and authorization.startswith("Bearer "):
+        claims = decode_access_token(authorization.split("Bearer ", 1)[1].strip())
+        if claims and "sub" in claims:
+            try:
+                candidate = db.query(User).filter(User.id == int(claims["sub"])).first()
+                if candidate and candidate.is_guest:
+                    guest_user = candidate
+            except (ValueError, TypeError):
+                pass
+
     verification_token = secrets.token_urlsafe(32)
-    user = User(
-        username=username,
-        email=email,
-        hashed_password=hash_password(payload.password),
-        verification_token=verification_token,
-        is_verified=False
-    )
-    db.add(user)
-    db.flush()
+    if guest_user:
+        user = guest_user
+        user.username = username
+        user.email = email
+        user.hashed_password = hash_password(payload.password)
+        user.is_guest = False
+        user.is_verified = False
+        user.verification_token = verification_token
+        db.commit()
+        db.refresh(user)
+    else:
+        user = User(
+            username=username,
+            email=email,
+            hashed_password=hash_password(payload.password),
+            verification_token=verification_token,
+            is_verified=False
+        )
+        db.add(user)
+        db.flush()
 
-    # Create default user settings
-    user_settings = UserSettings(user_id=user.id, daily_goal=20, furigana_mode="always")
-    db.add(user_settings)
-    db.commit()
-    db.refresh(user)
+        # Create default user settings
+        user_settings = UserSettings(user_id=user.id, daily_goal=20, furigana_mode="always")
+        db.add(user_settings)
+        db.commit()
+        db.refresh(user)
 
-    # Initialize this user's 25 chapters
+    # Initialize this user's 25 chapters (no-op for existing rows)
     init_user_chapters(db, user.id)
 
     # Send welcome / confirmation email
